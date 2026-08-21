@@ -1,13 +1,28 @@
-# Mastermind Learning App — Deployment Guide
+# Mastermind Learning — Deployment Guide
 
-This app is fully built. What's left is **three steps you do yourself** because
-they require your own accounts: create a Supabase project, push the code to
-GitHub, and deploy on Vercel. This takes about 10–15 minutes total.
+This is the Mastermind Learning brand hub: a homepage that introduces the
+brand and routes visitors into two programmes — **Ansys Simulation Mastery**
+(a separate, already-deployed LMS this site links out to) and **Mastermind
+(PERRIO)** (the learning-skills programme, whose portal lives in this same
+app). The app is fully built. What's left is **three steps you do yourself**
+because they require your own accounts: create a Supabase project, push the
+code to GitHub, and deploy on Vercel. This takes about 10–15 minutes total.
 
 ---
 
+## Site structure
+
+- `/` — brand homepage
+- `/ansys-simulation-mastery` — Ansys programme landing page, links out to the live Ansys LMS
+- `/mastermind` — Mastermind (PERRIO) programme landing page, links into this app's own portal
+- `/about` — brand story, mission, founder
+- `/contact` — contact form
+- `/login`, `/signup`, `/dashboard`, `/modules/*` — the Mastermind (PERRIO) programme portal itself
+
 ## What's already built
 
+- A brand-level marketing site (homepage, both programme pages, about, contact)
+  with a shared sticky nav and footer, per the write-up brief
 - Email/password auth (sign up, log in, log out) via Supabase Auth
 - Protected routes (`/dashboard`, `/modules/*`) that redirect to `/login` if not signed in
 - A contact form at `/contact` that POSTs to `/api/contact`, which validates and
@@ -19,6 +34,9 @@ GitHub, and deploy on Vercel. This takes about 10–15 minutes total.
   ties them together — each structured **practice-first**: the exercise comes
   before the explanation, every time
 - Navy blue / white branding with animated transitions, matching your logo
+- The Ansys Simulation Mastery programme page links directly to your separate,
+  already-live Ansys LMS (`ansys-tutorial-lms` repo) — its request-access and
+  login pages, not rebuilt here
 
 ---
 
@@ -74,6 +92,7 @@ git push -u origin main
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | (from Step 1.4) |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | (from Step 1.4) |
+   | `NEXT_PUBLIC_ANSYS_LMS_URL` | The live URL of your deployed `ansys-tutorial-lms` site (e.g. `https://ansys-tutorial-lms.vercel.app`). Optional — defaults to that URL if you skip it, but set it explicitly if the Ansys LMS ever moves to a different domain. |
 
 4. Click **Deploy**. In about a minute, you'll get a public URL like
    `https://mastermind-learning.vercel.app` — this is your public URL for submission.
@@ -82,15 +101,19 @@ git push -u origin main
 
 ## Step 5 — Test the checklist before submitting
 
-- [ ] Visit your public URL — landing page loads
-- [ ] Sign up with a new email — you land on `/dashboard`
-- [ ] Log out — you're returned to the landing page
+- [ ] Visit your public URL — the brand homepage loads at `/`
+- [ ] Click through to `/ansys-simulation-mastery` and `/mastermind` from the "Our Programmes" cards
+- [ ] On the Ansys page, "Request access" and "Already enrolled — log in" open your live Ansys LMS in a new tab
+- [ ] Visit `/about` and `/contact` — both load with the same nav/footer
+- [ ] Sign up with a new email from `/mastermind` — you land on `/dashboard`
+- [ ] Log out — you're returned to the homepage
 - [ ] Try visiting `/dashboard` while logged out — you're redirected to `/login`
 - [ ] Log back in — you return to `/dashboard`
 - [ ] Open a module, fill the practice exercise, click "Mark module complete"
 - [ ] Refresh the page — your answer and completed state are still there (data persists)
 - [ ] Go to `/contact`, submit the form — you see "Message sent"
 - [ ] In Supabase → Table Editor → `contact_messages`, confirm your message is there
+- [ ] On mobile width, open the hamburger menu and confirm it opens/closes and links work
 
 If every box checks, all four grading requirements are satisfied:
 auth + protected routes, working contact form with backend storage, a persistent
