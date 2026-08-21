@@ -66,6 +66,14 @@ body {
   transform: translateX(3px);
 }
 
+.row-hover-dark {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.row-hover-dark:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(3px);
+}
+
 .gradient-text {
   background: linear-gradient(100deg, #ffffff 10%, #C9DAEC 50%, #ffffff 90%);
   -webkit-background-clip: text;
