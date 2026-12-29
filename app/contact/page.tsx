@@ -38,12 +38,27 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="animate-fadeUp max-w-xl mx-auto px-5 py-16 sm:py-24">
-      <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">Get in touch</h1>
-      <p className="text-navy-500 mb-8">
-        Questions, feedback, or partnership ideas &mdash; send a message and it goes straight to the Mastermind team.
-      </p>
+    <div>
+      <section
+        className="relative overflow-hidden px-5 sm:px-8 -mt-16"
+        style={{
+          background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
+          padding: "156px 0 80px",
+        }}
+      >
+        <div className="max-w-xl mx-auto relative">
+          <p className="text-navy-200 font-semibold text-sm uppercase tracking-wider mb-4">Contact</p>
+          <h1 className="gradient-text font-display font-semibold leading-[1.1]" style={{ fontSize: "clamp(32px, 5vw, 48px)" }}>
+            Get in touch
+          </h1>
+          <p className="text-navy-200 mt-4 leading-relaxed">
+            Questions, feedback, or partnership ideas &mdash; send a message and it goes straight
+            to the Mastermind team.
+          </p>
+        </div>
+      </section>
 
+      <div className="animate-fadeUp max-w-xl mx-auto px-5 py-16 sm:py-24">
       {status === "success" ? (
         <div className="rounded-2xl border-[1.5px] border-navy-100 bg-navy-50 p-7 text-center">
           <div
@@ -126,6 +141,7 @@ export default function ContactPage() {
           </button>
         </form>
       )}
+      </div>
     </div>
   );
 }
