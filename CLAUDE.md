@@ -24,7 +24,25 @@ says.
    Mastermind Solutions and its three children. Until the owner fills this
    in, everything is `EXAMPLE` placeholder content, tracked in
    `TODO-CLIENT.md`.
-6. `PROGRESS.md`, if it exists — where the work stopped.
+6. **`mastermind-scaleup-playbook` (separate repo, same owner)** — the
+   canonical, fully-sourced deep-reference docs this project's own specs
+   summarize and apply:
+   - `docs/Security-Protocols.md` — OWASP Top 10:2025, ASVS 5.0, NIST
+     auth standard, CSP, **and the anti-hacking technical protocol**
+     (§11: WAF/rate limiting, canary tokens, incident response). Follow
+     this for anything `docs/Launch-Shield.md` references but doesn't
+     spell out in full.
+   - `docs/Design-Rules.md` and `docs/Animation-and-Motion-Rules.md` —
+     the full technical grounding (WCAG 2.2, OKLCH, fluid type, Material
+     3 motion tokens, GSAP/View-Transitions/FLIP) behind every concrete
+     choice made in `docs/1-Product-and-Design-Specification.md`'s
+     design system section.
+   - `docs/Tested-Core-Logic-Suite.md` — the pattern to follow for
+     `submitLead`/routing logic: pure, dependency-free, unit-tested
+     functions, not logic buried inline in a route handler.
+   Read these when a decision in this project's own docs needs tracing
+   back to its source or extending beyond what's written here.
+7. `PROGRESS.md`, if it exists — where the work stopped.
 
 ## The shape of this project
 

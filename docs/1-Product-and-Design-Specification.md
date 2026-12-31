@@ -144,40 +144,86 @@ homepage lead form.
 
 ## Design system
 
+This section makes concrete decisions using the fully-sourced techniques
+in `mastermind-scaleup-playbook`'s `docs/Design-Rules.md` and
+`docs/Animation-and-Motion-Rules.md` — read those for the "why" and the
+primary sources; this is the "what, specifically, for this project."
+
 ### Colour
 
-Keep the existing navy (`navy-950` etc.) and white base. Add **one new
-accent colour** that "deepens the feel" — a richer, more saturated
-complement to navy rather than a second pastel. Derive it the way
-Launch-Shield's worked example does: pick a hue roughly 137.5° round the
-wheel from the navy's hue, then darken/desaturate until it reads as premium
-rather than playful (think deep amber/bronze or a deep teal — decide during
-the build and record the exact hex + contrast ratios in
-`SECURITY-STATUS.md`/`PROGRESS.md`, not guessed at here). Check every
-text/background pairing against the 4.5:1 (normal text) / 3:1 (large text)
-minimums before using it on real content, exactly as Launch-Shield requires.
+Keep the existing navy and white base, defined in **OKLCH** so the whole
+scale (tints/shades/dark-mode surfaces) stays perceptually predictable
+instead of hand-picked per shade:
+
+```css
+:root {
+  color-scheme: light dark;
+  --navy: oklch(28% 0.06 255);              /* the existing navy-950, re-expressed */
+  --accent: oklch(62% 0.16 117.5);          /* 255 - 137.5 ≈ 117.5: the golden-angle accent */
+  --surface: light-dark(oklch(99% 0.003 255), oklch(16% 0.02 255));
+  --text: light-dark(oklch(18% 0.02 255), oklch(96% 0.005 255));
+}
+```
+
+The accent (`--accent`, hue ≈117.5°, a deep amber/bronze) is derived by
+the golden-angle method from Design-Rules.md — 137.5° round the wheel
+from navy's hue (255°), then held at moderate lightness/chroma so it
+reads as premium rather than playful. **This is a proposed starting
+value, not a guessed final one** — during the build, render it against
+real navy and white, check every text/background pairing against 4.5:1
+(normal text) / 3:1 (large text) using the WCAG method in Design-Rules.md
+§2, adjust lightness/chroma if any pairing fails, and record the final
+hex/OKLCH values and their measured ratios in `SECURITY-STATUS.md`.
+
+A true dark mode is **not required this phase** (`color-scheme: light
+dark` and the `light-dark()` tokens above are future-proofing, cheap to
+include now, expensive to retrofit later) — ship light only, but define
+tokens this way so dark mode is a follow-on content pass, not a rebuild.
 
 ### Animation
 
-The user has asked explicitly for animation to be a first-class part of the
-UX, not an afterthought. Within Launch-Shield's movement rules (explains
-something, finishes under 300ms, respects reduced-motion, one thing moves at
-a time):
+The user has asked explicitly for animation to be a first-class strength.
+Within Launch-Shield's movement rules (explains something, finishes under
+300ms, respects reduced-motion, one thing moves at a time) and
+Animation-and-Motion-Rules.md's advanced-techniques section, this project
+uses these specific techniques:
 
-- **Hero entrances:** staggered fade/slide-up on first load for the parent
-  landing and each programme page, once per visit (not replayed on scroll
-  back up).
-- **Vertical cards:** a subtle lift/scale on hover/focus (desktop) and on
-  tap (mobile) — ties to "where am I about to go."
-- **Scroll-linked reveals:** section-by-section reveal as the visitor
-  scrolls down the long programme pages (module breakdowns, how-it-works
-  steps) — one effect, used consistently, not a different one per section.
+- **Hero entrances:** a staggered fade/slide-up (40–80ms offset per
+  element, center-out on the three-vertical grid) using native CSS
+  `animation-timeline: view()` where supported, with an Intersection
+  Observer class-toggle fallback — see Animation-and-Motion-Rules.md
+  §4.1. Plays once per visit, not replayed on scroll back up.
+- **Vertical cards (the three-vertical grid):** laid out as a **bento
+  grid** (Design-Rules.md §6.3) — the three cards need not be equal size;
+  consider making whichever vertical the business wants to emphasise this
+  month (Learning or ScaleUp, per the Senior Engineering Recommendations'
+  growth priority) visually larger. A subtle lift/scale on hover/focus
+  (desktop) and tap (mobile).
+- **The Solutions ↔ child-page transition:** use the native **View
+  Transitions API** (Animation-and-Motion-Rules.md §4.2) for the
+  navigation from a vertical card on `/` to its programme page — the
+  card's image/icon can share a `view-transition-name` with the
+  programme page's hero mark, so it visually "grows into" the
+  destination instead of a hard cut. Fall back to an instant navigation
+  (no transition) in browsers without support — never block navigation
+  waiting for it.
+- **Scroll-linked reveals:** section-by-section reveal on the long
+  programme pages (module breakdowns, how-it-works steps), via
+  `animation-timeline: view()` per section — one effect, used
+  consistently.
+- **Primary CTAs** ("Tell us what you need", the vertical lead-form
+  submit buttons): a **magnetic hover** on desktop only
+  (Animation-and-Motion-Rules.md §4.5), strength ~0.3 (subtle, not
+  playful — this is a consultancy, not a game studio), disabled entirely
+  on touch, with a clear visible focus ring for keyboard users.
 - **Nav transparency-to-solid on scroll:** keep the existing behaviour,
-  extend it to all new marketing pages.
-- **Placeholder pages:** a small, calm "building" animation (e.g. a
+  extend to all new marketing pages.
+- **Placeholder pages:** a small, calm "building" animation (a
   pulsing/progress-style mark) so "work in progress" feels alive, not
   broken.
-- Respect `prefers-reduced-motion` everywhere; nothing flashes; every
+- Respect `prefers-reduced-motion` everywhere, correctly (two different
+  media-query values, not one switch — see Animation-and-Motion-Rules.md
+  §3's `no-preference` vs `reduce` distinction); nothing flashes; every
   animation can be interrupted by a tap.
 
 ### What makes this not look generated

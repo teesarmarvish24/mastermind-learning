@@ -18,6 +18,15 @@
    needed, open), and proof.
 5. If a rule here conflicts with Document 1 or 2, the stricter one wins.
 
+> **Full depth:** this file is the short, project-specific checklist. The
+> `mastermind-scaleup-playbook` repo's `docs/Security-Protocols.md`,
+> `docs/Design-Rules.md`, and `docs/Animation-and-Motion-Rules.md` carry
+> every rule below back to its primary source (OWASP, NIST, W3C, Apple,
+> Google), **plus a full anti-hacking technical protocol** (WAF/rate
+> limiting with working code, canary tokens, an incident-response
+> runbook) not duplicated here. Read those before implementing anything
+> this file only summarizes.
+
 ### What's different about this project
 
 No money is taken anywhere in this phase — there is no payment section here
@@ -212,4 +221,6 @@ proof, a client's name or figures without their confirmed permission.
 ## Sources
 
 Same sources as the general Launch Shield rule book (OWASP Top 10 2025,
-Supabase and Next.js production checklists). Checked December 2026.
+Supabase and Next.js production checklists) — see
+`mastermind-scaleup-playbook`'s `docs/Security-Protocols.md` for every
+link. Checked December 2026.

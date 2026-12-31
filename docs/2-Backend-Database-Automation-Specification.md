@@ -208,6 +208,76 @@ create policy "Public reads approved testimonials"
    to sell — ScaleUp's lead form should link to a short explanation that
    this exact routing is an example of what it builds for clients.
 
+### Write `submitLead` as pure, tested logic — not inline route-handler code
+
+Follow `mastermind-scaleup-playbook`'s `docs/Tested-Core-Logic-Suite.md`
+pattern: the parts of `submitLead` that decide *what* a submission should
+become (which zod schema applies, what the outbox payload looks like,
+which notification channel/address it routes to) belong in a pure,
+dependency-free function —
+
+```ts
+// lib/leads/route.ts (pure: no database, no network calls inside)
+export function routeLead(input: ValidatedLead): {
+  outboxPayload: NotificationPayload;
+  channel: 'email' | 'whatsapp';
+} {
+  // vertical -> notify-address mapping, subject line, template choice
+  // decided here, as a plain function of its input — testable without
+  // ever touching Supabase or Resend.
+}
+```
+
+— with the actual database insert and Resend call as a thin wrapper
+around it in the server action. Write unit tests for `routeLead` the same
+way the playbook's suite tests `priceLine`/`schedule`: one test per
+vertical, one for the `placeholder_signup` case, one for a submission
+missing optional fields. This keeps the one piece of real "business
+logic" in this project reviewable and testable in isolation, exactly like
+the proven pricing/scheduling code it's modeled on.
+
+### Rate-limit every lead endpoint
+
+Per `Security-Protocols.md` §11.2 in the playbook repo — apply the same
+Upstash sliding-window middleware pattern to every public lead-submitting
+route:
+
+```ts
+// middleware.ts
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+import { NextResponse } from "next/server";
+
+const ratelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, "1 h"), // 5 submissions / hour / IP, per Launch-Shield L1
+  analytics: true,
+});
+
+export async function middleware(request: Request) {
+  const ip = request.headers.get("x-forwarded-for") ?? "127.0.0.1"; // Vercel's trusted header, not client-settable
+  const { success } = await ratelimit.limit(ip);
+  if (!success) return new NextResponse("Too many requests", { status: 429 });
+  return NextResponse.next();
+}
+
+export const config = { matcher: ["/api/leads", "/api/contact"] };
+```
+
+Requires `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` — add both
+to the env var table above and to `TODO-CLIENT.md` if a Redis instance
+isn't provisioned yet.
+
+### A canary row (cheap breach-detection for the leads table)
+
+Per `Security-Protocols.md` §11.4: seed one obviously-fake row into
+`leads` (e.g. `name = '__canary__'`, a distinctive email) that no real
+form ever produces. If it's ever read back via the anon key (which has no
+select policy on this table — see Security below — so it shouldn't be
+readable at all) or shows up anywhere unexpected, that's a near-zero-
+false-positive signal something's wrong with the RLS policy. Check for
+its presence as part of the monthly `launch-check.mjs` run.
+
 ### What this is not (yet)
 
 No CRM, no WhatsApp integration, no multi-step workflow builder, no admin
@@ -228,6 +298,14 @@ phase has no payments and no staff roles beyond the single owner:
   `RESEND_API_KEY`, and `CRON_SECRET` specifically.
 - `leads`, `notifications_outbox` have no public read policy at all — a
   leaked anon key must never expose a competitor's enquiry list.
+- Multi-tenant isolation (`Security-Protocols.md` §11.3) does **not**
+  apply here — Mastermind Solutions is a single organisation's own data,
+  not a shared backend serving several ScaleUp clients. Skip that
+  section for this project; it matters when ScaleUp builds a *client's*
+  system, not this one.
+- The WAF/rate-limiting and canary-token sections of `Security-Protocols.md`
+  §11.1, §11.2, and §11.4 **do** apply — see "Rate-limit every lead
+  endpoint" and "A canary row" above.
 
 ## Tests
 
