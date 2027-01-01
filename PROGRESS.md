@@ -2,20 +2,20 @@
 
 ## Where things stand
 
-Work is on the local branch `build/mastermind-solutions`. Not pushed, not deployed.
+Work is on the local branch `build/mastermind-solutions`. Pushed for preview only; `main` is untouched.
 
 | Step | State |
 |---|---|
 | Upgrade: Next.js 14.2.5 to 16.5.3, React 19 | Done |
 | 1. Routes, redirects, shared menu and footer | Done |
-| 2. Solutions landing page at `/` | Next |
-| 3. ScaleUp placeholder | Page is up; email capture waits for the leads table (step 4) |
+| 2. Solutions landing page at `/` | Built, waiting for the owner's reaction |
+| 3. ScaleUp placeholder | Full page with a form, saved to `contact_messages` until the leads table exists (step 4) |
 | 5. Learning | Tutorials section done: join link, courses, lessons, files, videos. Enquiry form and emailed invites wait for step 4 |
 | 4, 6 to 10 | Not started |
 
 ## Next action
 
-Step 2: replace the homepage at `/`, which still speaks as Mastermind Learning.
+Get the owner's reaction to the redesign, then bring the tutorial, login and dashboard screens to the same look, then step 4.
 
 ## Decisions
 
@@ -37,6 +37,10 @@ Confirmed by the owner:
 - The fashion case study is not confirmed, so it stays a labelled EXAMPLE.
 
 Made during the build:
+
+- The public pages are built around working pieces in `components/live`, using real formulas from `lib/mechanics.ts`.
+- Sections are never hidden until a script runs. The old scroll fade left most of Learning, Simulation and About blank.
+- The testimonials, "250+" and "70%" were removed until the owner confirms them.
 
 - `/login`, `/signup`, `/dashboard` and `/modules/*` keep their addresses.
 - The working Ansys page moved to `/simulation-mastery` as it was, rather than being

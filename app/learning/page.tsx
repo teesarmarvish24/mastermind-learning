@@ -1,305 +1,97 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import Forgetting from "@/components/live/Forgetting";
+import TryFirst from "@/components/live/TryFirst";
+import Questions from "@/components/Questions";
 import { modules } from "@/lib/modules-data";
 import { PERRIO } from "@/lib/site-config";
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return [ref, visible] as const;
-}
+export const metadata: Metadata = {
+  title: "Mastermind Learning: tutorials and study skills",
+  description: "Tutorials with every lesson, file and video in one place, and a practice-first course on how to study.",
+};
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const [ref, visible] = useReveal();
-  return (
-    <div ref={ref} className={`reveal ${visible ? "visible" : ""}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  );
-}
-
-function useCountUp(target: number, duration = 1200, start = false) {
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!start) return;
-    let raf: number;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [start, target, duration]);
-  return val;
-}
-
-const FAQS = [
-  {
-    q: "Who is Mastermind (PERRIO) for?",
-    a: "University students who are already putting in the hours but not seeing it convert into grades or retention — anyone who wants a real system instead of more willpower.",
-  },
-  {
-    q: "Do I need any prior experience with study techniques?",
-    a: "No. The programme starts with a Foundation module that shifts your mindset before introducing any technique, so you don't need to already know what active recall or spaced retrieval are.",
-  },
-  {
-    q: "How long does the programme take?",
-    a: "Five structured modules, designed to be worked through at your own pace — most students complete the full system within a few weeks of consistent, short sessions.",
-  },
-  {
-    q: "Is it free to start?",
-    a: PERRIO.open
-      ? "Yes — you can create a free account and start Module 0 (Foundation) in under two minutes."
-      : "The course is not open yet. Send us a message and we will tell you when it is.",
-  },
+const KEPT = [
+  ["Lessons", "In the order you were taught them, with notes."],
+  ["Videos", "Watch a class again the night before the test."],
+  ["Files", "Slides, question papers and worked solutions to download."],
 ];
 
-export default function MastermindProgrammePage() {
-
-  const [statsRef, statsVisible] = useReveal();
-  const s250 = useCountUp(250, 1400, statsVisible);
-  const s70 = useCountUp(70, 1400, statsVisible);
-  const s5 = useCountUp(5, 1000, statsVisible);
-
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [openModule, setOpenModule] = useState<number | null>(null);
-
+export default function LearningPage() {
   return (
-    <div>
-      {/* HERO */}
-      <section
-        className="relative overflow-hidden px-5 sm:px-8 -mt-16"
-        style={{
-          background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          paddingBlock: "156px 110px",
-        }}
-      >
-        <div className="blob animate-driftA" style={{ width: 420, height: 420, background: "#2B5483", top: -120, left: "8%", opacity: 0.35 }} />
-        <div className="blob animate-driftB" style={{ width: 360, height: 360, background: "#3F6FA3", bottom: -140, right: "6%", opacity: 0.3 }} />
-        <div className="max-w-6xl mx-auto relative">
-          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-            Mastermind Learning — for university students
-          </p>
-          <h1
-            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] max-w-3xl"
-            style={{ animationDelay: "80ms", fontSize: "clamp(38px, 6.4vw, 64px)" }}
-          >
-            Study smarter.
-            <br />
-            Feel the change.
-          </h1>
-          <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
-            Guided tutorials with course materials and videos in one place, and a practice-first
-            course on how to study.
-          </p>
-          <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
-            <Link
-              href={PERRIO.open ? "/signup" : "/contact"}
-              className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
-              style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
-            >
-              {PERRIO.open ? "Start learning free" : "Ask about tutorials"}
-            </Link>
-            <Link
-              href="/login"
-              className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
-              style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
-            >
-              Already enrolled — log in
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* TWO SECTIONS */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 grid md:grid-cols-5 gap-10">
-        <div className="md:col-span-3">
-          <h2 className="font-display text-3xl font-semibold text-navy-950 mb-3">Tutorials</h2>
-          <p className="text-navy-600 leading-relaxed max-w-xl mb-4">
-            For enrolled students. Each course keeps its lessons, notes, files and videos together, so you can go back over a class whenever you need to.
-          </p>
-          <Link href="/tutorials" className="focus-ring font-semibold text-navy-800 underline">Open my tutorials</Link>
-        </div>
-        <div className="md:col-span-2 md:border-l border-navy-100 md:pl-10">
-          <h2 className="font-display text-2xl font-semibold text-navy-950 mb-3">{PERRIO.title}</h2>
-          <p className="text-navy-600 leading-relaxed">{PERRIO.open ? "Five self-paced modules on the PERRIO method." : "Coming soon. Five self-paced modules on the PERRIO method."}</p>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section ref={statsRef} className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
-        <div className="grid sm:grid-cols-3 gap-8">
-          {[
-            [`${s250}+`, "Students already in the Mastermind community, built since year one of teaching this in person."],
-            [`${s70}%`, "Of new information is typically forgotten within 24 hours without the right retrieval system."],
-            [`${s5}`, "Structured modules — a foundation, three pillars, and the system that ties them together."],
-          ].map(([n, d], i) => (
-            <div key={i} className={`reveal ${statsVisible ? "visible" : ""}`} style={{ transitionDelay: `${i * 100}ms` }}>
-              <p className="font-display text-[42px] font-semibold text-navy-900">{n}</p>
-              <p className="mt-2 text-navy-500 text-sm leading-relaxed">{d}</p>
+    <>
+      <section className="-mt-16 bg-navy-950 text-white">
+        <div className="wrap pt-32 pb-16 lg:pt-36 lg:pb-24 grid lg:grid-cols-[6fr_6fr] gap-12 lg:gap-16 items-center">
+          <div>
+            <p className="text-bronze-light font-semibold mb-5">Mastermind Learning</p>
+            <h1 className="title-hero">Study smarter. Feel the change.</h1>
+            <p className="text-navy-200 text-lg sm:text-xl leading-relaxed mt-7 max-w-[32rem]">Tutorials that keep every class in one place, and a course that teaches you how to study for it.</p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-9">
+              <Link href="/contact" className="focus-ring btn-press bg-bronze-light text-navy-950 font-bold px-8 py-4 rounded-md">Ask about tutorials</Link>
+              <Link href="/login" className="focus-ring big-link">Log in</Link>
             </div>
-          ))}
+          </div>
+          <TryFirst />
         </div>
       </section>
 
-      {/* MODULE BREAKDOWN */}
-      <section className="bg-navy-50 py-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">The framework</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">The PERRIO Learning System</h2>
-            <p className="text-navy-500 max-w-2xl mb-12 leading-relaxed">
-              Five stages that cover every dimension of effective learning, taught through a
-              practice-first method — you do the technique before you read the theory.
-            </p>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {modules.map((m, i) => (
-              <Reveal key={m.slug} delay={i * 70}>
-                <div className="hover-lift bg-white rounded-2xl border border-navy-100 p-7 h-full">
-                  <div
-                    className="w-[42px] h-[42px] rounded-[10px] font-display font-bold flex items-center justify-center mb-4 text-white"
-                    style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)" }}
-                  >
-                    {m.number}
-                  </div>
-                  <p className="text-xs font-semibold text-navy-500 uppercase tracking-wide mb-1">{m.stage}</p>
-                  <h3 className="font-bold text-navy-900 mb-1.5">{m.title}</h3>
-                  <p className="text-sm text-navy-500 leading-relaxed">{m.intro}</p>
-                </div>
-              </Reveal>
+      <section className="bg-bronze text-navy-950">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
+          <div>
+            <h2 className="title-big">Tutorials</h2>
+            <p className="text-lg leading-relaxed mt-5 max-w-[30rem]">For enrolled students. Your tutor sends a private link, you join the course, and everything from class is waiting there.</p>
+            <Link href="/tutorials" className="focus-ring big-link mt-6">Open my tutorials</Link>
+          </div>
+          <dl className="border-t-2 border-navy-950">
+            {KEPT.map(([name, text]) => (
+              <div key={name} className="grid sm:grid-cols-[2fr_3fr] gap-x-8 gap-y-1 items-baseline py-6 border-b border-navy-950/40">
+                <dt className="font-display text-3xl sm:text-4xl font-semibold">{name}</dt><dd className="text-lg">{text}</dd>
+              </div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="bg-navy-900 text-white">
+        <div className="wrap py-20 lg:py-28">
+          <h2 className="title-big max-w-3xl mb-12 lg:mb-16">You understood it in class. Then this happens.</h2>
+          <Forgetting />
+        </div>
+      </section>
+
+      <section className="bg-white text-navy-950">
+        <div className="wrap py-20 lg:py-28">
+          <div className="grid lg:grid-cols-[7fr_5fr] gap-6 lg:gap-16 items-end mb-12">
+            <h2 className="title-big">{PERRIO.title.replace("A-Grade", "A\u2011Grade")}</h2>
+            <p className="text-navy-700 text-lg leading-relaxed">{!PERRIO.open && <strong className="text-bronze-dark">Coming soon. </strong>}Five modules on the PERRIO method. In each one you try the technique first, then read why it works.</p>
           </div>
+          <ol className="border-t-2 border-navy-950">
+            {modules.map((m) => (
+              <li key={m.slug} className="grid lg:grid-cols-[5rem_5fr_6fr] gap-x-8 gap-y-3 py-8 border-b border-navy-200">
+                <span className="font-display text-5xl font-semibold text-bronze-dark leading-none">{m.number}</span>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight">{m.title}</h3>
+                <p className="text-navy-700 leading-relaxed">{m.intro}</p>
+              </li>
+            ))}
+          </ol>
+          {PERRIO.open && <Link href="/signup" className="focus-ring btn-press inline-block bg-navy-950 text-white font-bold px-8 py-4 rounded-md mt-10">Start learning</Link>}
         </div>
       </section>
 
-      {/* CURRICULUM ACCORDION */}
-      <section className="max-w-4xl mx-auto px-5 sm:px-8 py-24">
-        <Reveal>
-          <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">Curriculum, in detail</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">What each module covers</h2>
-        </Reveal>
-        <div className="space-y-3">
-          {modules.map((m, i) => {
-            const open = openModule === i;
-            return (
-              <Reveal key={m.slug} delay={i * 40}>
-                <div className="rounded-2xl border border-navy-100 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenModule(open ? null : i)}
-                    aria-expanded={open}
-                    className="focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white hover:bg-navy-50 transition-colors"
-                  >
-                    <div>
-                      <p className="text-xs font-semibold text-navy-500 uppercase tracking-wide mb-1">{m.stage}</p>
-                      <p className="font-bold text-navy-950">{m.title}</p>
-                    </div>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className={`shrink-0 transition-transform duration-200 text-navy-500 ${open ? "rotate-180" : ""}`}
-                    >
-                      <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                  {open && (
-                    <div className="px-6 pb-6 pt-1 bg-white">
-                      <p className="text-sm text-navy-500 leading-relaxed">{m.concept}</p>
-                    </div>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-navy-50 py-24">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">FAQ</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">Common questions</h2>
-          </Reveal>
-          <div className="space-y-3">
-            {FAQS.map((f, i) => {
-              const open = openFaq === i;
-              return (
-                <Reveal key={f.q} delay={i * 50}>
-                  <div className="rounded-2xl border border-navy-100 bg-white overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(open ? null : i)}
-                      aria-expanded={open}
-                      className="focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                    >
-                      <p className="font-semibold text-navy-950 text-sm">{f.q}</p>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className={`shrink-0 transition-transform duration-200 text-navy-500 ${open ? "rotate-180" : ""}`}
-                      >
-                        <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </button>
-                    {open && (
-                      <div className="px-6 pb-5 pt-0">
-                        <p className="text-sm text-navy-500 leading-relaxed">{f.a}</p>
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
-              );
-            })}
+      <section className="bg-navy-100 text-navy-950">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
+          <div>
+            <h2 className="title-big">Before you ask.</h2>
+            <Link href="/contact" className="focus-ring big-link mt-6">Ask something else</Link>
           </div>
+          <Questions items={[
+            ["Who is this for?", "University students who already put in the hours but don’t see it in their grades, and want a system instead of more willpower."],
+            ["How do I join a tutorial?", "Your tutor sends you a private link. Open it, create an account, and the course appears under your tutorials."],
+            ["Do I need to know study techniques already?", "No. The course starts with a foundation module, so you don’t need to have heard of active recall or spaced retrieval."],
+            ["When does the study course open?", PERRIO.open ? "It is open now. Create an account to start the first module." : "There is no date yet. Send us a message and we’ll tell you when it opens."],
+          ]} />
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center">
-        <Reveal>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">
-            Your next study session can be different.
-          </h2>
-          <p className="text-navy-500 max-w-xl mx-auto mb-8">
-            {PERRIO.open
-              ? "Create your free account and start Module 0 in under two minutes."
-              : "Tell us what you are studying and we will explain how the tutorials work."}
-          </p>
-          <Link
-            href={PERRIO.open ? "/signup" : "/contact"}
-            className="focus-ring btn-press inline-block rounded-[9px] text-white font-bold px-9 py-4 text-[15px]"
-            style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 10px 30px -10px rgba(30,63,102,0.7)" }}
-          >
-            {PERRIO.open ? "Join Mastermind" : "Send a message"}
-          </Link>
-        </Reveal>
-      </section>
-    </div>
+    </>
   );
 }

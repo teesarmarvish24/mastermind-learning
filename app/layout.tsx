@@ -19,9 +19,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Mastermind Learning — Ansys Simulation Mastery & Mastermind (PERRIO)",
+  title: "Mastermind Solutions",
   description:
-    "A home for structured learning programmes — from Ansys engineering simulation to the practice-first PERRIO learning system.",
+    "Learning, business systems and engineering simulation from one practice-first consultancy.",
 };
 
 export default function RootLayout({

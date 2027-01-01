@@ -23,6 +23,7 @@ const config: Config = {
           100: "#E4ECF6",
           50: "#F4F8FC",
         },
+        bronze: { DEFAULT: "#C98742", light: "#E9B27A", dark: "#8A5420" },
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],

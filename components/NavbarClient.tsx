@@ -14,7 +14,8 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-const MARKETING_PATHS = ["/", ...NAV_LINKS.map((l) => l.href)];
+// Pages that open on a navy field, where the menu can start transparent.
+const MARKETING_PATHS = ["/", "/learning", "/simulation-mastery", "/about"];
 
 export default function NavbarClient({
   hasLogo,
@@ -71,7 +72,7 @@ export default function NavbarClient({
         solid ? "bg-navy-950/95 backdrop-blur shadow-[0_4px_24px_-8px_rgba(0,0,0,0.5)]" : "bg-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <nav className="max-w-[1240px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 focus-ring rounded-md link-fade">
           {hasLogo ? (
             <Image src="/logo.png" alt="" width={34} height={34} className="object-contain" priority />

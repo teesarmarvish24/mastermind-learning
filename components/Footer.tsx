@@ -17,7 +17,7 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
         <div>
           <div className="flex items-center gap-2.5 mb-3">
             <div
@@ -111,7 +111,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-navy-400">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-navy-400">
           <p>&copy; {new Date().getFullYear()} Mastermind Solutions. All rights reserved.</p>
         </div>
       </div>

@@ -20,15 +20,6 @@ body {
 }
 
 /* Reveal-on-scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(.16,.8,.3,1), transform 0.7s cubic-bezier(.16,.8,.3,1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 /* Hover lift for cards */
 .hover-lift {
@@ -74,22 +65,7 @@ body {
   transform: translateX(3px);
 }
 
-.gradient-text {
-  background: linear-gradient(100deg, #ffffff 10%, #C9DAEC 50%, #ffffff 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.14em; /* room for the tails of g, p and y */
-  background-size: 200% auto;
-  animation: shimmer 6s linear infinite;
-}
 
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  pointer-events: none;
-}
 
 .bar-fill {
   transition: width 1s cubic-bezier(.16,.8,.3,1);
@@ -98,6 +74,111 @@ body {
 ::selection {
   background: #1E3F66;
   color: #fff;
+}
+
+@layer components {
+  .wrap {
+    @apply max-w-[1240px] mx-auto px-5 sm:px-8;
+  }
+  .title-hero {
+    @apply font-display font-semibold;
+    font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .title-big {
+    @apply font-display font-semibold;
+    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+}
+
+/* Homepage headline: each line leads to its practice */
+.hero-line {
+  display: block;
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.hero-line:hover {
+  color: #E9B27A;
+  text-decoration-color: currentColor;
+}
+
+.big-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.2s ease;
+}
+.big-link:hover {
+  text-underline-offset: 0.45em;
+}
+
+/* Order ticket with a torn top and bottom edge */
+.ticket {
+  mask: radial-gradient(circle at 10px 0, transparent 6px, #000 6.5px) 0 0 / 20px 51% repeat-x, radial-gradient(circle at 10px 100%, transparent 6px, #000 6.5px) 0 100% / 20px 51% repeat-x;
+}
+.tick {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+}
+.tick.on {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s ease-out;
+}
+
+/* Ruled exam paper with a margin line */
+.exam-paper {
+  background-image: linear-gradient(90deg, transparent 15px, #E9B27A 15px, #E9B27A 17px, transparent 17px);
+  box-shadow: 10px 10px 0 #E4ECF6;
+}
+.answer {
+  animation: answer 0.22s ease-out;
+}
+@keyframes answer {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.live-range {
+  appearance: none;
+  height: 44px;
+  background: linear-gradient(#3F6FA3, #3F6FA3) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.live-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 4px solid #040A14;
+  outline: 2px solid #E9B27A;
+  background: #E9B27A;
+}
+.live-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid #040A14;
+  outline: 2px solid #E9B27A;
+  background: #E9B27A;
+}
+.live-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.bg-navy-950 .focus-ring:focus-visible {
+  outline-color: #E9B27A;
 }
 
 @media (prefers-reduced-motion: reduce) {

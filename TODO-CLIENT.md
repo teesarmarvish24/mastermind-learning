@@ -38,6 +38,6 @@ placeholders get introduced during the build.
 
 ## Added during the build
 
-- [ ] Are the homepage testimonials from real people who agreed to be quoted?
-- [ ] Are the "250+" and "70%" figures on the Learning page accurate?
+- [ ] Are the old homepage testimonials from real people who agreed to be quoted? (Taken off the site until confirmed.)
+- [ ] Are the "250+" and "70%" figures accurate? (Taken off the Learning page until confirmed.)
 - [ ] Which email will the Learning owner sign up with?

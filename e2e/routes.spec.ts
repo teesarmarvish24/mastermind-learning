@@ -28,6 +28,9 @@ for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about
     const dead = await Promise.all(links.map(async (l) => ((await request.get(l)).ok() ? null : l)));
     expect(dead.filter(Boolean)).toEqual([]);
     expect(errors).toEqual([]);
+    // Sections must never wait for a script to become visible: they once stayed blank.
+    const hidden = await page.evaluate(() => [...document.querySelectorAll("main section, main section > div, main h2, main h3")].filter((e) => getComputedStyle(e).opacity === "0").length);
+    expect(hidden).toBe(0);
     await page.waitForTimeout(900); // let the entrance animation finish
     await page.screenshot({ path: info.outputPath("screen.png") });
   });

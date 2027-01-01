@@ -1,306 +1,101 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import type { Metadata } from "next";
+import Beam from "@/components/live/Beam";
+import Flow from "@/components/live/Flow";
+import Plate from "@/components/live/Plate";
+import Questions from "@/components/Questions";
 import { ANSYS_LMS_LOGIN_URL, ANSYS_LMS_REQUEST_ACCESS_URL } from "@/lib/site-config";
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return [ref, visible] as const;
-}
-
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const [ref, visible] = useReveal();
-  return (
-    <div ref={ref} className={`reveal ${visible ? "visible" : ""}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  );
-}
-
-const MODULES = [
-  {
-    tag: "Module 1",
-    title: "FEA — Finite Element Analysis",
-    description:
-      "Structural simulation from first principles — meshing, boundary conditions, static and dynamic analysis, and how to read results with engineering judgment, not just a stress-plot color scale.",
-  },
-  {
-    tag: "Module 2",
-    title: "CFD — Computational Fluid Dynamics",
-    description:
-      "Fluid flow, heat transfer, and turbulence modelling in Ansys Fluent — setting up a simulation that actually converges, and interpreting results that hold up under scrutiny.",
-  },
-  {
-    tag: "Module 3",
-    title: "Advanced FEA / Computational Solid Mechanics",
-    description:
-      "Nonlinear materials, contact, large deformation, and fatigue — the depth that separates a student who can run Ansys from an engineer who can trust its output.",
-  },
-];
-
-const CURRICULUM = [
-  {
-    q: "How the programme is structured",
-    a: "Three modules — FEA, CFD, and Advanced FEA / Computational Solid Mechanics — delivered as live and recorded classes inside the LMS, with hands-on Ansys exercises after every session, not just theory slides.",
-  },
-  {
-    q: "Assessments & grading",
-    a: "Each module includes assessments mixing auto-graded and instructor-graded questions, with scheduled open/close windows so pacing stays consistent across the cohort.",
-  },
-  {
-    q: "Recordings & pacing",
-    a: "Every live class is recorded and uploaded to your dashboard, organized by module, so you can revisit any session at your own pace.",
-  },
-  {
-    q: "Support",
-    a: "A dedicated WhatsApp group for live Q&A with instructors and fellow students, alongside direct access to admin support inside the LMS.",
-  },
-];
-
-const FAQS = [
-  {
-    q: "Do I need prior Ansys experience?",
-    a: "No — the FEA module starts from first principles. What helps is a basic engineering mechanics background (final-year undergraduate level or above).",
-  },
-  {
-    q: "Is this a self-paced course or a cohort?",
-    a: "Cohort-based, with live classes and scheduled assessments — this keeps the pace real and gives you direct access to instructors, not just a video library.",
-  },
-  {
-    q: "How do I get access?",
-    a: "You submit a Request Access form. Once your enrolment is confirmed, you're approved and sent an invite link to set your own password and log in.",
-  },
-  {
-    q: "Is there a certificate at the end?",
-    a: "Yes — a completion record covering all three modules, useful for your CV, LinkedIn, and portfolio.",
-  },
-];
+export const metadata: Metadata = {
+  title: "Simulation Mastery: Ansys FEA and CFD training | Mastermind Solutions",
+  description: "A cohort programme in Ansys FEA, CFD and computational solid mechanics for engineering students and professionals.",
+};
 
 const STEPS = [
-  { n: "01", title: "Request access", d: "Fill the public request-access form on the LMS — takes under two minutes." },
-  { n: "02", title: "Get approved", d: "Once your enrolment is confirmed, you're approved and emailed an invite to set your password." },
-  { n: "03", title: "Attend & practice", d: "Join live classes across FEA, CFD, and Advanced FEA, with hands-on exercises after every session." },
-  { n: "04", title: "Assess & complete", d: "Work through scheduled assessments per module and finish with a completion record." },
+  ["Request access", "Fill in the form on the learning site."],
+  ["Get approved", "Once your enrolment is confirmed, you’re emailed an invite to set your password."],
+  ["Attend and practise", "Join live classes, with an Ansys exercise after every session."],
+  ["Finish with a record", "Pass the scheduled assessments and receive a completion record."],
 ];
 
-export default function AnsysProgrammePage() {
-  const [openCurriculum, setOpenCurriculum] = useState<number | null>(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
+export default function SimulationPage() {
   return (
-    <div>
-      {/* HERO */}
-      <section
-        className="relative overflow-hidden px-5 sm:px-8 -mt-16"
-        style={{
-          background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          paddingBlock: "156px 110px",
-        }}
-      >
-        <div className="blob animate-driftA" style={{ width: 420, height: 420, background: "#2B5483", top: -120, left: "8%", opacity: 0.35 }} />
-        <div className="blob animate-driftB" style={{ width: 360, height: 360, background: "#3F6FA3", bottom: -140, right: "6%", opacity: 0.3 }} />
-        <div className="max-w-6xl mx-auto relative">
-          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-            Powered by Mastermind Learning
-          </p>
-          <h1
-            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.1] max-w-3xl"
-            style={{ animationDelay: "80ms", fontSize: "clamp(34px, 5.6vw, 56px)" }}
-          >
-            Master Structural, Fluid &amp; Computational Solid Mechanics Simulation
-          </h1>
-          <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
-            A closed, cohort-based programme in Ansys FEA, CFD, and Advanced FEA / Computational
-            Solid Mechanics — for engineering students and professionals who want to run
-            simulations they can actually trust.
-          </p>
-          <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
-            <a
-              href={ANSYS_LMS_REQUEST_ACCESS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
-              style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
-            >
-              Request access
-            </a>
-            <a
-              href={ANSYS_LMS_LOGIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
-              style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
-            >
-              Already enrolled — log in
-            </a>
+    <>
+      <section className="-mt-16 relative bg-navy-950 text-white overflow-hidden">
+        <Flow className="h-[320px] mt-16 lg:mt-0 lg:!absolute lg:inset-0 lg:h-full" />
+        <div className="wrap relative pointer-events-none pt-8 pb-16 lg:pt-44 lg:pb-36">
+          <div className="lg:max-w-[38rem] pointer-events-auto">
+            <p className="text-bronze-light font-semibold mb-5">Mastermind Simulation Mastery</p>
+            <h1 className="title-hero">Run simulations you can actually trust.</h1>
+            <p className="text-navy-100 text-lg sm:text-xl leading-relaxed mt-7">A cohort programme in Ansys: structures, fluids and advanced solid mechanics, for engineering students and professionals.</p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-9">
+              <a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="focus-ring btn-press bg-bronze-light text-navy-950 font-bold px-8 py-4 rounded-md">Request access</a>
+              <a href={ANSYS_LMS_LOGIN_URL} className="focus-ring big-link">Log in</a>
+            </div>
+            <p className="text-navy-200 text-sm leading-relaxed mt-10 max-w-[30rem]">This is ideal flow, which ignores friction. Real air breaks away behind the cylinder, and showing that is what CFD is for.</p>
           </div>
         </div>
       </section>
 
-      {/* MODULE BREAKDOWN */}
-      <section className="bg-navy-50 py-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">The programme</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">Three simulation domains</h2>
-            <p className="text-navy-500 max-w-2xl mb-12 leading-relaxed">
-              Each module builds toward genuine simulation competence — not just knowing which
-              buttons to click, but why the result on screen should (or shouldn&rsquo;t) be trusted.
-            </p>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {MODULES.map((m, i) => (
-              <Reveal key={m.title} delay={i * 90}>
-                <div className="hover-lift bg-white rounded-2xl border border-navy-100 p-7 h-full">
-                  <p className="text-xs font-semibold text-navy-500 uppercase tracking-wide mb-3">{m.tag}</p>
-                  <h3 className="font-display font-bold text-navy-950 mb-2 text-lg">{m.title}</h3>
-                  <p className="text-sm text-navy-500 leading-relaxed">{m.description}</p>
-                </div>
-              </Reveal>
+      <section className="bg-navy-800 text-white">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-16 items-center">
+          <div>
+            <p className="text-bronze-light font-semibold mb-4">Module 1: Finite element analysis</p>
+            <h2 className="title-big">Structures</h2>
+            <p className="text-navy-100 text-lg leading-relaxed mt-6">Meshing, boundary conditions, static and dynamic analysis. You start with cases like this beam, where the right answer can be worked out by hand.</p>
+          </div>
+          <Beam className="-mx-5 sm:-mx-8 lg:mx-0" />
+        </div>
+      </section>
+
+      <section className="bg-white text-navy-950">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[7fr_5fr] gap-8 lg:gap-16 items-end">
+          <div>
+            <p className="text-bronze-dark font-semibold mb-4">Module 2: Computational fluid dynamics</p>
+            <h2 className="title-big">Fluids, heat and turbulence</h2>
+          </div>
+          <p className="text-navy-700 text-lg leading-relaxed">Set up a model in Ansys Fluent that converges, then learn to question what it tells you. A converged answer can still be wrong.</p>
+        </div>
+      </section>
+
+      <section className="bg-navy-950 text-navy-200">
+        <Plate className="[&>figcaption]:wrap" />
+        <div className="wrap pt-12 pb-20 lg:pb-28 grid lg:grid-cols-[7fr_5fr] gap-8 lg:gap-16 items-end">
+          <div>
+            <p className="text-bronze-light font-semibold mb-4">Module 3: Advanced FEA and computational solid mechanics</p>
+            <h2 className="title-big text-white">When parts bend, touch and wear out</h2>
+          </div>
+          <p className="text-lg leading-relaxed">Nonlinear materials, contact, large deformation and fatigue. Most cracks begin at a spot like the edge of this hole.</p>
+        </div>
+      </section>
+
+      <section className="bg-bronze text-navy-950">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
+          <div>
+            <h2 className="title-big">From request to completion</h2>
+            <a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="focus-ring btn-press inline-block bg-navy-950 text-white font-bold px-8 py-4 rounded-md mt-8">Request access</a>
+          </div>
+          <ol className="border-t-2 border-navy-950">
+            {STEPS.map(([name, text], i) => (
+              <li key={name} className="grid grid-cols-[3rem_1fr] gap-x-4 py-6 border-b border-navy-950/40">
+                <span className="font-display text-4xl font-semibold leading-none">{i + 1}</span>
+                <div><h3 className="font-display text-2xl font-semibold">{name}</h3><p className="text-lg mt-1">{text}</p></div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
-        <Reveal>
-          <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">How it works</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">From request to completion</h2>
-        </Reveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {STEPS.map((s, i) => (
-            <Reveal key={s.n} delay={i * 80}>
-              <div className="h-full">
-                <p className="font-display text-3xl font-semibold text-navy-200 mb-3">{s.n}</p>
-                <h3 className="font-bold text-navy-950 mb-1.5 text-sm">{s.title}</h3>
-                <p className="text-sm text-navy-500 leading-relaxed">{s.d}</p>
-              </div>
-            </Reveal>
-          ))}
+      <section className="bg-white text-navy-950">
+        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
+          <h2 className="title-big">Before you apply.</h2>
+          <Questions items={[
+            ["Do I need Ansys experience?", "No. The first module starts from first principles. A basic engineering mechanics background helps, at final-year undergraduate level or above."],
+            ["Is it self-paced?", "No, it runs as a cohort, with live classes and scheduled assessments. Every class is recorded so you can go back to it."],
+            ["How are we assessed?", "Each module has a mix of auto-graded and instructor-graded questions that open and close on set dates."],
+            ["Where do I get help?", "In a WhatsApp group with the instructors and other students, and from support inside the learning site."],
+          ]} />
         </div>
       </section>
-
-      {/* CURRICULUM ACCORDION */}
-      <section className="bg-navy-50 py-24">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">Curriculum</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">What&rsquo;s inside the LMS</h2>
-          </Reveal>
-          <div className="space-y-3">
-            {CURRICULUM.map((c, i) => {
-              const open = openCurriculum === i;
-              return (
-                <Reveal key={c.q} delay={i * 50}>
-                  <div className="rounded-2xl border border-navy-100 bg-white overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setOpenCurriculum(open ? null : i)}
-                      aria-expanded={open}
-                      className="focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                    >
-                      <p className="font-semibold text-navy-950 text-sm">{c.q}</p>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className={`shrink-0 transition-transform duration-200 text-navy-500 ${open ? "rotate-180" : ""}`}
-                      >
-                        <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </button>
-                    {open && (
-                      <div className="px-6 pb-5 pt-0">
-                        <p className="text-sm text-navy-500 leading-relaxed">{c.a}</p>
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-5 sm:px-8 py-24">
-        <Reveal>
-          <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">FAQ</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">Common questions</h2>
-        </Reveal>
-        <div className="space-y-3">
-          {FAQS.map((f, i) => {
-            const open = openFaq === i;
-            return (
-              <Reveal key={f.q} delay={i * 50}>
-                <div className="rounded-2xl border border-navy-100 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(open ? null : i)}
-                    aria-expanded={open}
-                    className="focus-ring w-full flex items-center justify-between gap-4 px-6 py-5 text-left bg-white hover:bg-navy-50 transition-colors"
-                  >
-                    <p className="font-semibold text-navy-950 text-sm">{f.q}</p>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className={`shrink-0 transition-transform duration-200 text-navy-500 ${open ? "rotate-180" : ""}`}
-                    >
-                      <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                  {open && (
-                    <div className="px-6 pb-5 pt-0 bg-white">
-                      <p className="text-sm text-navy-500 leading-relaxed">{f.a}</p>
-                    </div>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="max-w-3xl mx-auto px-5 sm:px-8 pb-24 text-center">
-        <Reveal>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">
-            Ready to run simulations you can trust?
-          </h2>
-          <p className="text-navy-500 max-w-xl mx-auto mb-8">
-            Request access and you&rsquo;ll hear back once your enrolment is confirmed.
-          </p>
-          <a
-            href={ANSYS_LMS_REQUEST_ACCESS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring btn-press inline-block rounded-[9px] text-white font-bold px-9 py-4 text-[15px]"
-            style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 10px 30px -10px rgba(30,63,102,0.7)" }}
-          >
-            Request access
-          </a>
-        </Reveal>
-      </section>
-    </div>
+    </>
   );
 }
