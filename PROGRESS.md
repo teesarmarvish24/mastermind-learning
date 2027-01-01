@@ -52,7 +52,7 @@ Made during the build:
 
 - The footer and contact page no longer show hello@mastermindlearning.com or the social links: the owner does not have that domain and has not confirmed the accounts. Set them in `lib/site-config.ts`.
 - Enquiry limit for each visitor is kept in the server’s memory instead of Upstash, which needs another account. The database limits back it up.
-- Migration 012 removes unused database rights. See “Known problems” for whether it is applied.
+- Migration 012 removes unused database rights. Applied to the live project on 2027-01-01, after the new site went live.
 
 - Plans (migrations 009 to 011): a person has one plan for tutorials and another for Ansys. Anyone with an account is on Free. There is no payment provider and no price yet, so people ask for a plan and the owner approves it at `/tutorials/manage` after payment. Locked lessons show their title and plan only; the database never returns their notes, files or video address.
 - The Ansys site’s modules, requests, assessments (timed, mixed marking, one paper each), watch time and WhatsApp link (`ANSYS_WHATSAPP_GROUP_URL`) are in this app. Its students and recordings are not moved. Its “50+ hours” claim is left out until confirmed.
@@ -98,6 +98,5 @@ Made during the build:
 - `/forgot-password` works, but Supabase only sends a few emails an hour until custom SMTP is connected.
 - Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
 - The owner login has no second factor (Launch Shield A5): open.
-- Migration 012 is written and tested but not yet applied to the live project.
 - No enquiry has been sent through the live database yet. The same path is tested on the stand-in.
 - Until email is connected, nobody is alerted to a new enquiry. The owner must look in the `leads` table in Supabase.

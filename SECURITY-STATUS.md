@@ -48,7 +48,7 @@ States: **Done**, **Owner** (only the owner can do it, in an account setting), *
 | 6 | `/.env` and `/.git/config` | Not found |
 | 7 | An existing student after the move | Progress still loads, on the stand-in database. Not tried with a real student’s account |
 | 8 | A server error on the form | A plain message. No internal details |
-| 9 | `node launch-check.mjs` | 0 to fix, 0 to look at |
+| 9 | `node launch-check.mjs` | On the built site on this computer: 0 to fix, 0 to look at. On the live address Vercel’s bot protection answers 403 partway through, so the script reports a missing 404 and sitemap. Opened in Chrome on the live site, a missing page gives 404 and the sitemap gives 200 |
 
 ## Not covered
 
