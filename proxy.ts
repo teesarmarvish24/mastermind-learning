@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PATHS = ["/dashboard", "/modules"];
+const PROTECTED_PATHS = ["/dashboard", "/modules", "/tutorials"];
 
 /** Keeps the session fresh and sends signed-out visitors to /login. Each protected page checks again itself. */
 export async function proxy(request: NextRequest) {

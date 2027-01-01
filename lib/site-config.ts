@@ -11,3 +11,6 @@ export const SOCIAL_LINKS = {
 };
 
 export const CONTACT_EMAIL = "hello@mastermindlearning.com";
+
+/** The PERRIO course. Set `open` to true to launch it: the modules are built and waiting. */
+export const PERRIO = { title: "How to Really Learn and Become an A-Grade Student", open: false };

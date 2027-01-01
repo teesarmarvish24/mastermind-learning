@@ -105,8 +105,8 @@ export default function NavbarClient({
                 <Link href="/dashboard" className={linkCls}>
                   Dashboard
                 </Link>
-                <Link href="/modules" className={`${linkCls} hidden xl:block`}>
-                  Modules
+                <Link href="/tutorials" className={`${linkCls} hidden xl:block`}>
+                  Tutorials
                 </Link>
                 <LogoutButton variant="dark" />
               </>

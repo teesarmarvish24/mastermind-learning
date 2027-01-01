@@ -1,12 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { safeRedirect } from "@/lib/safe-redirect";
 
 export default function SignupPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignupForm />
+    </Suspense>
+  );
+}
+
+function SignupForm() {
   const router = useRouter();
+  const redirectedFrom = useSearchParams().get("redirectedFrom");
+  const redirectTo = safeRedirect(redirectedFrom);
+  const loginHref = redirectedFrom ? `/login?redirectedFrom=${encodeURIComponent(redirectTo)}` : "/login";
   const supabase = createClient();
 
   const [fullName, setFullName] = useState("");
@@ -32,6 +44,7 @@ export default function SignupPage() {
       password,
       options: {
         data: { full_name: fullName },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`,
       },
     });
 
@@ -42,7 +55,7 @@ export default function SignupPage() {
     }
 
     if (data.session) {
-      router.push("/dashboard");
+      router.push(redirectTo);
       router.refresh();
     } else {
       setSuccess(true);
@@ -64,10 +77,10 @@ export default function SignupPage() {
         </h1>
         <p className="text-navy-500">
           We&rsquo;ve sent a confirmation link to <strong>{email}</strong>. Confirm your
-          email, then log in to start your first module.
+          email to carry on.
         </p>
         <Link
-          href="/login"
+          href={loginHref}
           className="focus-ring link-fade inline-block mt-6 text-navy-800 font-semibold"
         >
           Go to log in &rarr;
@@ -82,7 +95,7 @@ export default function SignupPage() {
         Create your account
       </h1>
       <p className="text-navy-500 mb-8">
-        Start the PERRIO journey today &mdash; it&rsquo;s free.
+        One account for your Mastermind Learning tutorials and courses.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -148,7 +161,7 @@ export default function SignupPage() {
 
       <p className="mt-6 text-sm text-navy-500 text-center">
         Already have an account?{" "}
-        <Link href="/login" className="link-fade text-navy-800 font-semibold">
+        <Link href={loginHref} className="link-fade text-navy-800 font-semibold">
           Log in
         </Link>
       </p>

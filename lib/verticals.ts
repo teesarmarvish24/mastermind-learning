@@ -5,7 +5,7 @@ export const VERTICALS = [
   { slug: "simulation-mastery", label: "Simulation Mastery", href: "/simulation-mastery" },
 ] as const;
 
-const LEARNING_PATHS = ["/learning", "/login", "/signup", "/dashboard", "/modules"];
+const LEARNING_PATHS = ["/learning", "/login", "/signup", "/dashboard", "/modules", "/tutorials", "/join"];
 
 const isUnder = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
 

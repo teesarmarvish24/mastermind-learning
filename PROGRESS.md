@@ -10,7 +10,8 @@ Work is on the local branch `build/mastermind-solutions`. Not pushed, not deploy
 | 1. Routes, redirects, shared menu and footer | Done |
 | 2. Solutions landing page at `/` | Next |
 | 3. ScaleUp placeholder | Page is up; email capture waits for the leads table (step 4) |
-| 4 to 10 | Not started |
+| 5. Learning | Tutorials section done: join link, courses, lessons, files, videos. Enquiry form and emailed invites wait for step 4 |
+| 4, 6 to 10 | Not started |
 
 ## Next action
 
@@ -22,7 +23,12 @@ Confirmed by the owner:
 
 - Same repo and same Supabase project (`xvrnnmyappgmfaoanodf`).
 - Upgrade to Next.js 16 before building.
-- No admin dashboard at launch: email alerts plus the Supabase table. This settles
+- Learning has two sections: Tutorials, and "How to Really Learn and Become an A-Grade
+  Student" (PERRIO), which is coming soon. Open it with `PERRIO.open` in `lib/site-config.ts`.
+- Tutorials are for enrolled students. They join by private link now, and by emailed
+  link once Resend is connected. Under 30 students.
+- The owner can create courses and upload materials at `/tutorials/manage`.
+- No admin dashboard for enquiries at launch: email alerts plus the Supabase table. This settles
   the conflict between `CLAUDE.md` step 4 and Document 2.
 - ScaleUp enquiries email both the owner and the visitor. Visitor email needs a
   domain verified in Resend.
@@ -35,6 +41,9 @@ Made during the build:
 - `/login`, `/signup`, `/dashboard` and `/modules/*` keep their addresses.
 - The working Ansys page moved to `/simulation-mastery` as it was, rather than being
   replaced by a placeholder.
+- Long videos are added as YouTube, Vimeo or Google Drive links. Uploads stop at 50 MB a
+  file, the limit of Supabase's free plan.
+- Migrations 002 and 003 are applied to the live project. 004 onwards follow Document 2.
 - Leads will be written by the server only. Document 2's "anyone can insert" policy
   would let a visitor skip the rate limit and set `status`, which Launch Shield I2 forbids.
 - Alerts will be sent on submission, with the cron job as a retry, because Vercel's
@@ -42,8 +51,16 @@ Made during the build:
 
 ## Known problems
 
-- The Supabase project was paused and was restored on 2026-12-31. It held 0 users,
-  0 progress rows and 0 messages, although the specs say Learning has real users.
+- The Supabase project was paused until 2026-12-31 and held no users. The enrolled students
+  never had accounts; they will be added by join link.
+- Until 2027-01-01 the app had no rights on its own tables, so the live contact form and
+  progress saving always failed. Migration 002 fixed that.
+- No owner is set yet. After the owner signs up, set their role in the SQL editor:
+  `insert into public.learning_members (user_id, role) select id, 'owner' from auth.users where email = '...' on conflict (user_id) do update set role = 'owner';`
+- There is no "forgot password" page. It needs custom SMTP in Supabase.
+- Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
+- The owner login has no second factor (Launch Shield A5): open.
+- Supabase advises tidying `handle_new_user` (search_path and execute rights): step 9.
 - The homepage testimonials and the "250+" and "70%" figures on `/learning` are unconfirmed.
-- The dashboard says "All 7 modules complete" but there are 5 modules.
-- Signed-in journeys have not been tested since the upgrade; that needs a test account.
+- The contact form has not been submitted on the live database since the fix; the database
+  rule is covered by a test.

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { PERRIO } from "@/lib/site-config";
 import { modules } from "@/lib/modules-data";
 
 export const dynamic = "force-dynamic";
 
 export default async function ModulesPage() {
+  if (!PERRIO.open) redirect("/dashboard");
+
   const supabase = await createClient();
   const {
     data: { user },

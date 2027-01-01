@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { PERRIO } from "@/lib/site-config";
 import { getModuleBySlug, modules } from "@/lib/modules-data";
 import ModulePracticeForm from "./ModulePracticeForm";
 import Link from "next/link";
@@ -13,6 +14,8 @@ export default async function ModuleDetailPage({
 }) {
   const mod = getModuleBySlug((await params).slug);
   if (!mod) notFound();
+
+  if (!PERRIO.open) redirect("/dashboard");
 
   const supabase = await createClient();
   const {

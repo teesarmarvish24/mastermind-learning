@@ -8,14 +8,14 @@ for (const [from, to] of [["/mastermind", "/learning"], ["/ansys-simulation-mast
   });
 }
 
-for (const path of ["/dashboard", "/modules", "/modules/encoding"]) {
+for (const path of ["/dashboard", "/modules", "/modules/encoding", "/tutorials", "/tutorials/manage"]) {
   test(`${path} asks a signed-out visitor to log in`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveURL(`/login?redirectedFrom=${encodeURIComponent(path)}`);
   });
 }
 
-for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/login", "/signup"]) {
+for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/login", "/signup", "/join/not-a-real-code"]) {
   test(`${path} loads, fits the screen and has no dead links`, async ({ page, request }, info) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));

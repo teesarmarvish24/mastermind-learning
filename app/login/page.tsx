@@ -18,6 +18,8 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = createClient();
+  const redirectedFrom = searchParams.get("redirectedFrom");
+  const redirectTo = safeRedirect(redirectedFrom);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +42,6 @@ function LoginForm() {
       return;
     }
 
-    const redirectTo = safeRedirect(searchParams.get("redirectedFrom"));
     router.push(redirectTo);
     router.refresh();
   };
@@ -50,7 +51,7 @@ function LoginForm() {
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
         Welcome back
       </h1>
-      <p className="text-navy-500 mb-8">Log in to continue your PERRIO journey.</p>
+      <p className="text-navy-500 mb-8">Log in to Mastermind Learning.</p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
@@ -100,7 +101,7 @@ function LoginForm() {
 
       <p className="mt-6 text-sm text-navy-500 text-center">
         Don&rsquo;t have an account?{" "}
-        <Link href="/signup" className="link-fade text-navy-800 font-semibold">
+        <Link href={redirectedFrom ? `/signup?redirectedFrom=${encodeURIComponent(redirectTo)}` : "/signup"} className="link-fade text-navy-800 font-semibold">
           Sign up
         </Link>
       </p>

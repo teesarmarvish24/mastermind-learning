@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { modules } from "@/lib/modules-data";
+import { PERRIO } from "@/lib/site-config";
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,7 +68,9 @@ const FAQS = [
   },
   {
     q: "Is it free to start?",
-    a: "Yes — you can create a free account and start Module 0 (Foundation) in under two minutes.",
+    a: PERRIO.open
+      ? "Yes — you can create a free account and start Module 0 (Foundation) in under two minutes."
+      : "The course is not open yet. Send us a message and we will tell you when it is.",
   },
 ];
 
@@ -95,7 +98,7 @@ export default function MastermindProgrammePage() {
         <div className="blob animate-driftB" style={{ width: 360, height: 360, background: "#3F6FA3", bottom: -140, right: "6%", opacity: 0.3 }} />
         <div className="max-w-6xl mx-auto relative">
           <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-            Powered by Mastermind Learning — for university students
+            Mastermind Learning — for university students
           </p>
           <h1
             className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] max-w-3xl"
@@ -106,17 +109,16 @@ export default function MastermindProgrammePage() {
             Feel the change.
           </h1>
           <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
-            You don&rsquo;t need more hours at your desk. You need a system. Mastermind
-            guides you through the PERRIO method — short daily lessons, real practice, and
-            a felt difference in how you learn within your first week.
+            Guided tutorials with course materials and videos in one place, and a practice-first
+            course on how to study.
           </p>
           <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
             <Link
-              href="/signup"
+              href={PERRIO.open ? "/signup" : "/contact"}
               className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
               style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
             >
-              Start learning free
+              {PERRIO.open ? "Start learning free" : "Ask about tutorials"}
             </Link>
             <Link
               href="/login"
@@ -126,6 +128,21 @@ export default function MastermindProgrammePage() {
               Already enrolled — log in
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* TWO SECTIONS */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 grid md:grid-cols-5 gap-10">
+        <div className="md:col-span-3">
+          <h2 className="font-display text-3xl font-semibold text-navy-950 mb-3">Tutorials</h2>
+          <p className="text-navy-600 leading-relaxed max-w-xl mb-4">
+            For enrolled students. Each course keeps its lessons, notes, files and videos together, so you can go back over a class whenever you need to.
+          </p>
+          <Link href="/tutorials" className="focus-ring font-semibold text-navy-800 underline">Open my tutorials</Link>
+        </div>
+        <div className="md:col-span-2 md:border-l border-navy-100 md:pl-10">
+          <h2 className="font-display text-2xl font-semibold text-navy-950 mb-3">{PERRIO.title}</h2>
+          <p className="text-navy-600 leading-relaxed">{PERRIO.open ? "Five self-paced modules on the PERRIO method." : "Coming soon. Five self-paced modules on the PERRIO method."}</p>
         </div>
       </section>
 
@@ -270,14 +287,16 @@ export default function MastermindProgrammePage() {
             Your next study session can be different.
           </h2>
           <p className="text-navy-500 max-w-xl mx-auto mb-8">
-            Create your free account and start Module 0 in under two minutes.
+            {PERRIO.open
+              ? "Create your free account and start Module 0 in under two minutes."
+              : "Tell us what you are studying and we will explain how the tutorials work."}
           </p>
           <Link
-            href="/signup"
+            href={PERRIO.open ? "/signup" : "/contact"}
             className="focus-ring btn-press inline-block rounded-[9px] text-white font-bold px-9 py-4 text-[15px]"
             style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 10px 30px -10px rgba(30,63,102,0.7)" }}
           >
-            Join Mastermind
+            {PERRIO.open ? "Join Mastermind" : "Send a message"}
           </Link>
         </Reveal>
       </section>
