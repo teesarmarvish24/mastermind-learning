@@ -72,8 +72,6 @@ const FAQS = [
 ];
 
 export default function MastermindProgrammePage() {
-  const [started, setStarted] = useState(false);
-  useEffect(() => setStarted(true), []);
 
   const [statsRef, statsVisible] = useReveal();
   const s250 = useCountUp(250, 1400, statsVisible);
@@ -96,42 +94,38 @@ export default function MastermindProgrammePage() {
         <div className="blob animate-driftA" style={{ width: 420, height: 420, background: "#2B5483", top: -120, left: "8%", opacity: 0.35 }} />
         <div className="blob animate-driftB" style={{ width: 360, height: 360, background: "#3F6FA3", bottom: -140, right: "6%", opacity: 0.3 }} />
         <div className="max-w-6xl mx-auto relative">
-          {started && (
-            <>
-              <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-                Powered by Mastermind Learning — for university students
-              </p>
-              <h1
-                className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] max-w-3xl"
-                style={{ animationDelay: "80ms", fontSize: "clamp(38px, 6.4vw, 64px)" }}
-              >
-                Study smarter.
-                <br />
-                Feel the change.
-              </h1>
-              <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
-                You don&rsquo;t need more hours at your desk. You need a system. Mastermind
-                guides you through the PERRIO method — short daily lessons, real practice, and
-                a felt difference in how you learn within your first week.
-              </p>
-              <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
-                <Link
-                  href="/signup"
-                  className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
-                  style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
-                >
-                  Start learning free
-                </Link>
-                <Link
-                  href="/login"
-                  className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
-                >
-                  Already enrolled — log in
-                </Link>
-              </div>
-            </>
-          )}
+          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
+            Powered by Mastermind Learning — for university students
+          </p>
+          <h1
+            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] max-w-3xl"
+            style={{ animationDelay: "80ms", fontSize: "clamp(38px, 6.4vw, 64px)" }}
+          >
+            Study smarter.
+            <br />
+            Feel the change.
+          </h1>
+          <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
+            You don&rsquo;t need more hours at your desk. You need a system. Mastermind
+            guides you through the PERRIO method — short daily lessons, real practice, and
+            a felt difference in how you learn within your first week.
+          </p>
+          <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
+            <Link
+              href="/signup"
+              className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
+              style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
+            >
+              Start learning free
+            </Link>
+            <Link
+              href="/login"
+              className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
+              style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
+            >
+              Already enrolled — log in
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { safeRedirect } from "@/lib/safe-redirect";
 
 export default function LoginPage() {
   return (
@@ -39,7 +40,7 @@ function LoginForm() {
       return;
     }
 
-    const redirectTo = searchParams.get("redirectedFrom") || "/dashboard";
+    const redirectTo = safeRedirect(searchParams.get("redirectedFrom"));
     router.push(redirectTo);
     router.refresh();
   };

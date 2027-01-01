@@ -34,8 +34,6 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 export default function AboutPage() {
-  const [started, setStarted] = useState(false);
-  useEffect(() => setStarted(true), []);
 
   return (
     <div>
@@ -49,19 +47,15 @@ export default function AboutPage() {
       >
         <div className="blob animate-driftA" style={{ width: 380, height: 380, background: "#2B5483", top: -110, left: "10%", opacity: 0.32 }} />
         <div className="max-w-4xl mx-auto relative">
-          {started && (
-            <>
-              <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-                About us
-              </p>
-              <h1
-                className="animate-fadeUp gradient-text font-display font-semibold leading-[1.1] max-w-2xl"
-                style={{ animationDelay: "80ms", fontSize: "clamp(34px, 5.6vw, 54px)" }}
-              >
-                Two programmes. One belief about how people actually learn.
-              </h1>
-            </>
-          )}
+          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
+            About us
+          </p>
+          <h1
+            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.1] max-w-2xl"
+            style={{ animationDelay: "80ms", fontSize: "clamp(34px, 5.6vw, 54px)" }}
+          >
+            Two programmes. One belief about how people actually learn.
+          </h1>
         </div>
       </section>
 

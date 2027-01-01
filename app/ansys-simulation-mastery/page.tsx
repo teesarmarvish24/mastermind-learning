@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ANSYS_LMS_LOGIN_URL, ANSYS_LMS_REQUEST_ACCESS_URL } from "@/lib/site-config";
 
 function useReveal() {
@@ -101,8 +100,6 @@ const STEPS = [
 ];
 
 export default function AnsysProgrammePage() {
-  const [started, setStarted] = useState(false);
-  useEffect(() => setStarted(true), []);
   const [openCurriculum, setOpenCurriculum] = useState<number | null>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -119,44 +116,40 @@ export default function AnsysProgrammePage() {
         <div className="blob animate-driftA" style={{ width: 420, height: 420, background: "#2B5483", top: -120, left: "8%", opacity: 0.35 }} />
         <div className="blob animate-driftB" style={{ width: 360, height: 360, background: "#3F6FA3", bottom: -140, right: "6%", opacity: 0.3 }} />
         <div className="max-w-6xl mx-auto relative">
-          {started && (
-            <>
-              <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-                Powered by Mastermind Learning
-              </p>
-              <h1
-                className="animate-fadeUp gradient-text font-display font-semibold leading-[1.1] max-w-3xl"
-                style={{ animationDelay: "80ms", fontSize: "clamp(34px, 5.6vw, 56px)" }}
-              >
-                Master Structural, Fluid &amp; Computational Solid Mechanics Simulation
-              </h1>
-              <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
-                A closed, cohort-based programme in Ansys FEA, CFD, and Advanced FEA / Computational
-                Solid Mechanics — for engineering students and professionals who want to run
-                simulations they can actually trust.
-              </p>
-              <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
-                <a
-                  href={ANSYS_LMS_REQUEST_ACCESS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
-                  style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
-                >
-                  Request access
-                </a>
-                <a
-                  href={ANSYS_LMS_LOGIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
-                >
-                  Already enrolled — log in
-                </a>
-              </div>
-            </>
-          )}
+          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
+            Powered by Mastermind Learning
+          </p>
+          <h1
+            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.1] max-w-3xl"
+            style={{ animationDelay: "80ms", fontSize: "clamp(34px, 5.6vw, 56px)" }}
+          >
+            Master Structural, Fluid &amp; Computational Solid Mechanics Simulation
+          </h1>
+          <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl leading-relaxed" style={{ animationDelay: "160ms" }}>
+            A closed, cohort-based programme in Ansys FEA, CFD, and Advanced FEA / Computational
+            Solid Mechanics — for engineering students and professionals who want to run
+            simulations they can actually trust.
+          </p>
+          <div className="animate-fadeUp mt-9 flex flex-wrap gap-4" style={{ animationDelay: "240ms" }}>
+            <a
+              href={ANSYS_LMS_REQUEST_ACCESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
+              style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
+            >
+              Request access
+            </a>
+            <a
+              href={ANSYS_LMS_LOGIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
+              style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
+            >
+              Already enrolled — log in
+            </a>
+          </div>
         </div>
       </section>
 
@@ -168,7 +161,7 @@ export default function AnsysProgrammePage() {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">Three simulation domains</h2>
             <p className="text-navy-500 max-w-2xl mb-12 leading-relaxed">
               Each module builds toward genuine simulation competence — not just knowing which
-              buttons to click, but why the result on screen should (or shouldn't) be trusted.
+              buttons to click, but why the result on screen should (or shouldn&rsquo;t) be trusted.
             </p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -209,7 +202,7 @@ export default function AnsysProgrammePage() {
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <Reveal>
             <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-3">Curriculum</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">What's inside the LMS</h2>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-12">What&rsquo;s inside the LMS</h2>
           </Reveal>
           <div className="space-y-3">
             {CURRICULUM.map((c, i) => {
@@ -295,7 +288,7 @@ export default function AnsysProgrammePage() {
             Ready to run simulations you can trust?
           </h2>
           <p className="text-navy-500 max-w-xl mx-auto mb-8">
-            Request access and you'll hear back once your enrolment is confirmed.
+            Request access and you&rsquo;ll hear back once your enrolment is confirmed.
           </p>
           <a
             href={ANSYS_LMS_REQUEST_ACCESS_URL}

@@ -140,8 +140,6 @@ const TESTIMONIALS = [
 ];
 
 export default function HomePage() {
-  const [started, setStarted] = useState(false);
-  useEffect(() => setStarted(true), []);
 
   return (
     <div>
@@ -162,39 +160,35 @@ export default function HomePage() {
           style={{ width: 380, height: 380, background: "#3F6FA3", bottom: -160, right: "4%", opacity: 0.3 }}
         />
         <div className="max-w-6xl mx-auto relative text-center">
-          {started && (
-            <>
-              <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
-                A home for structured learning programmes
-              </p>
-              <h1
-                className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] mx-auto max-w-3xl"
-                style={{ animationDelay: "80ms", fontSize: "clamp(38px, 6.4vw, 64px)" }}
-              >
-                Mastermind Learning
-              </h1>
-              <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl mx-auto leading-relaxed" style={{ animationDelay: "160ms" }}>
-                From engineering simulation to academic mastery — Mastermind Learning houses
-                structured, practice-first programmes that turn effort into real results.
-              </p>
-              <div className="animate-fadeUp mt-9 flex flex-wrap gap-4 justify-center" style={{ animationDelay: "240ms" }}>
-                <Link
-                  href="/ansys-simulation-mastery"
-                  className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
-                  style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
-                >
-                  Explore Ansys Simulation Mastery
-                </Link>
-                <Link
-                  href="/mastermind"
-                  className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
-                >
-                  Explore Mastermind
-                </Link>
-              </div>
-            </>
-          )}
+          <p className="animate-fadeUp text-navy-200 font-semibold text-sm uppercase tracking-wider mb-5" style={{ animationDelay: "0ms" }}>
+            A home for structured learning programmes
+          </p>
+          <h1
+            className="animate-fadeUp gradient-text font-display font-semibold leading-[1.08] mx-auto max-w-3xl"
+            style={{ animationDelay: "80ms", fontSize: "clamp(38px, 6.4vw, 64px)" }}
+          >
+            Mastermind Learning
+          </h1>
+          <p className="animate-fadeUp mt-6 text-lg text-navy-200 max-w-xl mx-auto leading-relaxed" style={{ animationDelay: "160ms" }}>
+            From engineering simulation to academic mastery — Mastermind Learning houses
+            structured, practice-first programmes that turn effort into real results.
+          </p>
+          <div className="animate-fadeUp mt-9 flex flex-wrap gap-4 justify-center" style={{ animationDelay: "240ms" }}>
+            <Link
+              href="/ansys-simulation-mastery"
+              className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
+              style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
+            >
+              Explore Ansys Simulation Mastery
+            </Link>
+            <Link
+              href="/mastermind"
+              className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
+              style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
+            >
+              Explore Mastermind
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -206,7 +200,7 @@ export default function HomePage() {
             Two paths, one standard of rigor
           </h2>
           <p className="text-navy-500 max-w-2xl mb-14 leading-relaxed">
-            Pick the programme that matches where you're headed. Each one has its own dedicated
+            Pick the programme that matches where you&rsquo;re headed. Each one has its own dedicated
             portal underneath — this is where you get to know it first.
           </p>
         </Reveal>

@@ -9,12 +9,12 @@ export const dynamic = "force-dynamic";
 export default async function ModuleDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const mod = getModuleBySlug(params.slug);
+  const mod = getModuleBySlug((await params).slug);
   if (!mod) notFound();
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
