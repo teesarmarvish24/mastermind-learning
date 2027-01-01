@@ -75,17 +75,17 @@ export default async function DashboardPage() {
           <>
           <div className="grid sm:grid-cols-3 gap-5 mb-10">
             <div className="hover-lift rounded-xl border-[1.5px] border-navy-100 p-6">
-              <p className="text-sm text-navy-400 mb-1">Modules completed</p>
+              <p className="text-sm text-navy-600 mb-1">Modules completed</p>
               <p className="font-display text-3xl font-semibold text-navy-950">
                 {completedCount} / {totalCount}
               </p>
             </div>
             <div className="hover-lift rounded-xl border-[1.5px] border-navy-100 p-6">
-              <p className="text-sm text-navy-400 mb-1">Overall progress</p>
+              <p className="text-sm text-navy-600 mb-1">Overall progress</p>
               <p className="font-display text-3xl font-semibold text-navy-950">{percent}%</p>
             </div>
             <div className="hover-lift rounded-xl border-[1.5px] border-navy-100 p-6">
-              <p className="text-sm text-navy-400 mb-1">Active days</p>
+              <p className="text-sm text-navy-600 mb-1">Active days</p>
               <p className="font-display text-3xl font-semibold text-navy-950">
                 {distinctDays.size}
               </p>
@@ -95,14 +95,14 @@ export default async function DashboardPage() {
           <div className="w-full h-2.5 bg-navy-100 rounded-full overflow-hidden mb-10">
             <div
               className="bar-fill h-full"
-              style={{ width: `${percent}%`, background: "linear-gradient(90deg, #2B5483, #0A1626)" }}
+              style={{ width: `${percent}%`, background: "linear-gradient(90deg, #3A5496, #0A1533)" }}
             />
           </div>
 
           {nextModule ? (
             <div
               className="rounded-2xl p-7 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
-              style={{ background: "#16304E" }}
+              style={{ background: "#142656" }}
             >
               <div>
                 <p className="text-navy-200 text-sm font-semibold uppercase tracking-wide mb-1">
@@ -122,7 +122,7 @@ export default async function DashboardPage() {
           ) : (
             <div
               className="rounded-2xl p-7 mb-10 text-center"
-              style={{ background: "#16304E" }}
+              style={{ background: "#142656" }}
             >
               <p className="text-white font-bold mb-1">All {totalCount} modules complete</p>
               <p className="text-navy-200 text-sm">
@@ -148,18 +148,18 @@ export default async function DashboardPage() {
                       className="w-9 h-9 rounded-md flex items-center justify-center font-display font-semibold text-sm shrink-0"
                       style={
                         isDone
-                          ? { background: "#16304E", color: "#fff", boxShadow: "0 4px 12px -3px rgba(30,63,102,0.5)" }
-                          : { background: "#F4F8FC", color: "#6A93BE" }
+                          ? { background: "#142656", color: "#fff", boxShadow: "0 4px 12px -3px rgba(30,63,102,0.5)" }
+                          : { background: "#F4F6FB", color: "#8197CB" }
                       }
                     >
                       {isDone ? "✓" : m.number}
                     </div>
                     <div>
                       <p className="font-semibold text-navy-900">{m.title}</p>
-                      <p className="text-sm text-navy-400">{m.stage}</p>
+                      <p className="text-sm text-navy-600">{m.stage}</p>
                     </div>
                   </div>
-                  <span className="text-navy-400 text-sm">{isDone ? "Review" : "Start"} &rarr;</span>
+                  <span className="text-navy-600 text-sm">{isDone ? "Review" : "Start"} &rarr;</span>
                 </Link>
               );
             })}

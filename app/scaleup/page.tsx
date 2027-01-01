@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Enquire from "@/components/Enquire";
 import PageHero from "@/components/PageHero";
 import Rows from "@/components/Rows";
-import photo from "@/public/photos/packing-orders.jpg";
+import OrderDemo from "@/components/OrderDemo";
+import Photo from "@/components/Photo";
+import packing from "@/public/photos/packing-orders.jpg";
 
 export const metadata: Metadata = {
   title: "Order, payment and delivery systems for small businesses | Mastermind ScaleUp",
@@ -20,9 +21,11 @@ const CHANGES = [
 export default function ScaleUpPage() {
   return (
     <>
-      <PageHero name="Mastermind ScaleUp" title="Order, payment and delivery systems for small businesses" text="We set up the software that records your orders, matches the payments, plans the work and keeps customers informed." photo={photo} alt="Two people loading boxes into a delivery van">
-        <a href="#enquire" className="btn btn-navy focus-ring">Tell us about your business</a><Link href="/scaleup/check" className="btn btn-plain focus-ring">Take the free check</Link>
+      <PageHero stage="stairs" title={<>Every order recorded, paid and <em>delivered on time</em></>} text="We set up the software a small business needs to record orders, match payments, plan the work and keep customers informed.">
+        <a href="#enquire" className="btn focus-ring">Tell us about your business</a><a href="#try" className="btn btn-plain focus-ring">Try an order</a>
       </PageHero>
+
+      <OrderDemo />
 
       <Rows title="What we set up" items={[
         ["Orders", "WhatsApp, Instagram and walk-in orders go into one list."],
@@ -30,6 +33,8 @@ export default function ScaleUpPage() {
         ["Scheduling", "Every job gets a day. When a day is full, the next job moves to the day after."],
         ["Customer updates", "Customers hear from you when an order is received, in progress and ready."],
       ]} />
+
+      <Photo src={packing} alt="Two people loading boxes into a delivery van" />
 
       <Rows title="Free tools" text="Use them now. No account needed." items={[
         ["Business check", "Eight questions about orders, money, delivery and customers. You see what to fix first and how to start.", "/scaleup/check"],
@@ -45,8 +50,8 @@ export default function ScaleUpPage() {
 
       <section className="wrap py-14 lg:py-20">
         <div className="panel">
-          <p className="font-semibold text-navy-700">EXAMPLE, not a real client</p>
-          <h2 className="title-mid mt-1 mb-6">A made-to-order clothing shop, before and after</h2>
+          <p className="font-semibold text-accent">EXAMPLE, not a real client</p>
+          <h2 className="title-big mt-2 mb-8">A made-to-order clothing shop, before and after</h2>
           <div className="hidden sm:grid grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 py-3 font-semibold" aria-hidden="true"><span /><span>Before</span><span>After</span></div>
           {CHANGES.map(([what, before, after]) => (
             <div key={what} className="grid sm:grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 gap-y-1 py-5 border-t border-navy-200 text-lg">

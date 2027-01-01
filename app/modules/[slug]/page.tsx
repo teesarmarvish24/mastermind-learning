@@ -40,7 +40,7 @@ export default async function ModuleDetailPage({
     <div className="max-w-3xl mx-auto px-5 sm:px-8 py-12">
       <Link
         href="/modules"
-        className="focus-ring link-fade text-sm text-navy-400 mb-6 inline-block"
+        className="focus-ring link-fade text-sm text-navy-600 mb-6 inline-block"
       >
         &larr; All modules
       </Link>
@@ -51,7 +51,7 @@ export default async function ModuleDetailPage({
       <h1 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mb-4">
         {mod.title}
       </h1>
-      <p className="text-navy-500 leading-relaxed mb-10">{mod.intro}</p>
+      <p className="text-navy-600 leading-relaxed mb-10">{mod.intro}</p>
 
       <ModulePracticeForm
         moduleSlug={mod.slug}
@@ -69,7 +69,7 @@ export default async function ModuleDetailPage({
         {prevModule ? (
           <Link
             href={`/modules/${prevModule.slug}`}
-            className="focus-ring link-fade text-sm text-navy-500"
+            className="focus-ring link-fade text-sm text-navy-600"
           >
             &larr; {prevModule.title}
           </Link>
@@ -79,14 +79,14 @@ export default async function ModuleDetailPage({
         {nextModule ? (
           <Link
             href={`/modules/${nextModule.slug}`}
-            className="focus-ring link-fade text-sm text-navy-500"
+            className="focus-ring link-fade text-sm text-navy-600"
           >
             {nextModule.title} &rarr;
           </Link>
         ) : (
           <Link
             href="/dashboard"
-            className="focus-ring link-fade text-sm text-navy-500"
+            className="focus-ring link-fade text-sm text-navy-600"
           >
             Back to dashboard &rarr;
           </Link>

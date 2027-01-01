@@ -1,3 +1,3 @@
 export const PRACTICES = ["Learning", "ScaleUp", "Simulation Mastery", "Not sure yet"] as const;
-/** EXAMPLE list until the owner says which years are taught. */
-export const YEARS = ["Junior secondary", "Senior secondary", "100 level", "200 level", "300 level", "400 level", "500 level", "Other"] as const;
+/** Tutorials are for university students in years 3 to 5. Secondary school may come in a later phase. */
+export const YEARS = ["300 level", "400 level", "500 level"] as const;

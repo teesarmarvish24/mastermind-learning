@@ -1,17 +1,17 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-/** A heading beside a plain list of names and explanations. Rows with an address become links. */
-export default function Rows({ title, text, items }: { title: string; text?: string; items: readonly (readonly [name: string, text: string, href?: string])[] }) {
-  const row = "grid sm:grid-cols-[15rem_1fr] gap-x-8 gap-y-1 py-5 border-t border-navy-300 text-lg";
+/** A heading beside a list of names and explanations. Rows with an address become links. */
+export default function Rows({ id, title, text, items }: { id?: string; title: string; text?: string; items: readonly (readonly [name: string, text: string, href?: string])[] }) {
+  const inner = (name: React.ReactNode, about: string, go?: boolean) => <span className="grid sm:grid-cols-[2fr_3fr_1.5rem] gap-x-8 gap-y-1.5 items-baseline">{name}<span className="text-lg text-navy-900 leading-relaxed">{about}</span>{go && <ArrowRight aria-hidden="true" className="hidden sm:block self-center text-accent" />}</span>;
   return (
-    <section className="wrap py-14 lg:py-20 grid lg:grid-cols-[4fr_7fr] gap-8 lg:gap-16">
-      <div className="clear self-start"><h2 className="title-mid">{title}</h2>{text && <p className="text-lg text-navy-900 mt-3 max-w-[28rem]">{text}</p>}</div>
-      <ul className="clear">
+    <section id={id} className="wrap py-16 lg:py-24 scroll-mt-16">
+      <div className="lg:flex items-end justify-between gap-10 mb-8 lg:mb-12"><h2 className="title-big max-w-[18ch]">{title}</h2>{text && <p className="text-lg text-navy-800 mt-3 max-w-[30rem]">{text}</p>}</div>
+      <ul>
         {items.map(([name, about, href]) => (
-          <li key={name}>
-            {href ? (
-              <Link href={href} className={`focus-ring group ${row}`}><span className="font-semibold underline underline-offset-4 decoration-navy-400 group-hover:decoration-navy-950">{name}</span><span className="text-navy-900">{about}</span></Link>
-            ) : <div className={row}><h3 className="font-semibold">{name}</h3><p className="text-navy-900">{about}</p></div>}
+          <li key={name} className="relative">
+            <span aria-hidden="true" className="stretch absolute inset-x-0 top-0 h-px bg-navy-400" />
+            {href ? <Link href={href} className="focus-ring row-link py-6 lg:py-7">{inner(<span className="title-small lg:text-3xl">{name}</span>, about, true)}</Link> : <div className="py-6 lg:py-7">{inner(<h3 className="title-small lg:text-3xl">{name}</h3>, about)}</div>}
           </li>
         ))}
       </ul>

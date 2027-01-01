@@ -48,7 +48,7 @@ export default function FileUpload({ lessonId }: { lessonId: string }) {
           }}
         />
       </label>
-      <p className="text-xs text-navy-500">PDF, Word, PowerPoint, Excel, images, text, ZIP, MP4 or WebM. Up to 50 MB each.</p>
+      <p className="text-xs text-navy-600">PDF, Word, PowerPoint, Excel, images, text, ZIP, MP4 or WebM. Up to 50 MB each.</p>
       <p role="status" className="text-sm text-navy-700 mt-1">{message}</p>
     </div>
   );

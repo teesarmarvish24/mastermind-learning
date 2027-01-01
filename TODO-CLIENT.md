@@ -12,7 +12,8 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 
 ## To make the pages true
 
-- [ ] Which school years do you teach? The list on the Learning page is an EXAMPLE (`YEARS` in `lib/practices.ts`).
+- [x] Years taught: 300, 400 and 500 level (`YEARS` in `lib/practices.ts`). Secondary school is a later phase.
+- [ ] Check the engineering notes in the 3D book (`components/stage/pages.ts`) and the three sample quiz questions (`components/SampleQuiz.tsx`). Swap in your own if you teach other subjects.
 - [ ] Do students really get recordings, notes and past questions after each class? The site says so.
 - [ ] Is SimScale taught as well as Ansys? The site mentions only Ansys.
 - [ ] May we describe the real fashion project? The clothing shop on the ScaleUp page is a labelled EXAMPLE.

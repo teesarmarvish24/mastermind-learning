@@ -53,7 +53,7 @@ npm run test:portal   # tutor and student journey against a stand-in database on
 
 ## Where things are
 
-- `components/backdrop`: the moving background, one scene for each part of the site.
+- `components/stage`: the 3D object from each logo, and its pause button. `public/brand` holds the logos.
 - `components/tools` and `lib/{planner,gpa,capacity,business-check,beam,boundary-layer}.ts`: the free tools and their formulas.
 - `lib/leads`: what happens to an enquiry.
 - `PROGRESS.md`: decisions and what is next. `TODO-CLIENT.md`: what the owner still has to answer.

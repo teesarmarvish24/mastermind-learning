@@ -1,16 +1,19 @@
-import Image, { type StaticImageData } from "next/image";
+import type { ActName } from "./stage/run";
+import Stage from "./stage/Stage";
 
-/** The opening of a main page: words on the left, a photo running off the right edge, the moving background around both. */
-export default function PageHero({ name, title, text, photo, alt, children }: { name?: string; title: string; text: string; photo: StaticImageData; alt: string; children?: React.ReactNode }) {
+/** The opening of a main page: large words on navy, and the symbol from that part’s logo in 3D. `object` replaces the symbol. */
+export default function PageHero({ title, text, stage, object, children }: { title: React.ReactNode; text: string; stage?: ActName; object?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <section className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:min-h-[calc(100svh-4rem)] lg:max-h-[860px] items-center">
-      <div className="px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14 py-12 lg:py-16"><div className="enter clear">
-        {name && <p className="font-semibold text-navy-700 mb-3">{name}</p>}
-        <h1 className="title-page">{title}</h1>
-        <p className="text-lg text-navy-900 leading-relaxed mt-5 max-w-[30rem]">{text}</p>
-        {children && <div className="flex flex-wrap gap-3 mt-8">{children}</div>}
-      </div></div>
-      <Image src={photo} alt={alt} preload sizes="(min-width: 1024px) 55vw, 100vw" className="w-full h-[300px] sm:h-[440px] lg:h-[min(36rem,calc(100svh-12rem))] object-cover" />
+    <section className="on-navy relative overflow-hidden">
+      <div aria-hidden="true" className="glow absolute inset-0" />
+      <div className="wrap relative grid lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] items-center gap-x-6 lg:min-h-[calc(100svh-5rem)] pt-12 pb-10 lg:py-10">
+        <div className="enter relative z-10">
+          <h1 className="title-hero">{title}</h1>
+          <p className="text-xl leading-relaxed text-navy-100 mt-7 max-w-[32rem]">{text}</p>
+          {children && <div className="flex flex-wrap gap-3 mt-9">{children}</div>}
+        </div>
+        {object ?? (stage && <Stage name={stage} className="h-[21rem] sm:h-[28rem] lg:h-[calc(100svh-8rem)] lg:max-h-[50rem] lg:-mr-[calc((100vw-min(100vw,1320px))/2)] mt-4 lg:mt-0" />)}
+      </div>
     </section>
   );
 }

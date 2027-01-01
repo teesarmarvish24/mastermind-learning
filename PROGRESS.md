@@ -8,13 +8,13 @@ Work is on the local branch `build/mastermind-solutions`. Pushed for preview onl
 |---|---|
 | Upgrade: Next.js 14.2.5 to 16.5.3, React 19 | Done |
 | 1. Routes, redirects, shared menu and footer | Done |
-| 2. Solutions landing page at `/` | Done, design approved by the owner |
+| 2. Solutions landing page at `/` | Done, in the fourth design |
 | 3. ScaleUp and Simulation pages | Done as full pages, not placeholders |
 | 4. Enquiries | Saved with a reference and sorted. Email sending is written but not connected or tried: no Resend or service role key yet |
 | 5. Learning | Done: join links, courses, files, videos, timetable with calendar files, progress, notes, quizzes, questions, announcements. Emailed invites wait for Resend |
 | 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added |
 | 7. Simulation Mastery | Done. Beam and first mesh layer calculators added |
-| 8. Design pass | Same look on every page, with a moving background for each part of the site |
+| 8. Design pass | Real logos, serif type, and a 3D object from each logo. Waiting for the owner’s view |
 | 9. Security pass | Headers done. `SECURITY-STATUS.md`, Upstash limits and `launch-check.mjs` still to do |
 | 10. Handover | README rewritten. Final pass still to do |
 
@@ -37,11 +37,15 @@ Confirmed by the owner:
   the conflict between `CLAUDE.md` step 4 and Document 2.
 - ScaleUp enquiries email both the owner and the visitor. Visitor email needs a
   domain verified in Resend.
-- Accent is bronze. The spec's hue of 117.5 is olive, so use a hue near 65 to 70.
+- Colours come from the owner's logos: navy `#030B20`, white and orange `#F0592A`. This replaces the bronze accent.
+- Learning is for university students in 300, 400 and 500 level only. Secondary school is a later phase.
+- Each part of the site shows its own logo (`public/brand`, traced from the owner's files).
 - Tutoring is both live and self-paced.
 - The fashion case study is not confirmed, so it stays a labelled EXAMPLE.
 
 Made during the build:
+
+- Fourth design (2027-01-01) replaces the thin-line backgrounds and the sans headings. EB Garamond and Nunito Sans. Each logo's symbol is a 3D object (`components/stage`, three.js, loaded after the page): the M, a book, stairs, and a truss solved by `lib/truss.ts`. They pause from the footer, stay still for reduced motion, and fall back to `public/stills` without 3D. One slanted orange stroke is used for page changes, buttons and rows. Added site search, a start guide, an order reader and a sample quiz.
 
 - Third design (2027-01-01): photos, plain wording and a moving background (`components/backdrop`), approved for the homepage and carried to all pages. It rests for reduced motion, can be paused in the footer, and stops when the tab is hidden. This replaces the two earlier designs described below; `components/scenes`, `components/live`, `Magnetic` and `Story` are gone.
 - Enquiries go in through the database function `submit_lead`, because there is no service role key. It limits each address to 5 an hour and the whole site to 200 an hour. Queued emails hold only the kind of email, so nobody can queue their own text.

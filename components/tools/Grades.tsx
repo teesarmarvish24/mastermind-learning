@@ -31,7 +31,7 @@ export default function Grades() {
           <h2 className="title-mid mb-5">This semester’s courses</h2>
           <div className="space-y-3">
             {kept.rows.map((r, i) => (
-              <div key={i} className="grid grid-cols-[1fr_1fr_2.75rem] sm:grid-cols-[1fr_4.5rem_5rem_2.75rem] gap-2 items-end max-sm:pb-4 max-sm:border-b border-navy-200">
+              <div key={i} className="grid grid-cols-[1fr_1fr_2.75rem] sm:grid-cols-[1fr_5rem_5rem_2.75rem] gap-2 items-end max-sm:pb-4 max-sm:border-b border-navy-200">
                 <label className="label max-sm:col-span-3">{i ? <span className="sm:sr-only">Course {i + 1}</span> : "Course"}<input value={r.code} maxLength={30} placeholder={i ? "" : "MEG 201"} onChange={(e) => change(i, { code: e.target.value })} className="field !px-3" /></label>
                 <label className="label">{i ? <><span className="sm:hidden" aria-hidden="true">Units</span><span className="sr-only">Units for course {i + 1}</span></> : "Units"}<input type="number" inputMode="numeric" min={0} max={30} value={r.units} onChange={(e) => change(i, { units: e.target.value })} className="field !px-3" /></label>
                 <label className="label">{i ? <><span className="sm:hidden" aria-hidden="true">Grade</span><span className="sr-only">Grade for course {i + 1}</span></> : "Grade"}<select value={r.grade} onChange={(e) => change(i, { grade: e.target.value as Grade | "" })} className="field !px-3"><option value=""> </option>{Object.keys(GRADES).map((g) => <option key={g}>{g}</option>)}</select></label>

@@ -48,7 +48,7 @@ function LoginForm() {
 
   return (
     <div className="max-w-md mx-auto px-5 py-16 sm:py-24">
-      <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
+      <h1 className="title-big mb-2">
         Welcome back
       </h1>
       <p className="text-navy-700 mb-8">Log in to Mastermind Learning.</p>
@@ -64,7 +64,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-600"
             placeholder="you@example.com"
           />
         </div>
@@ -78,7 +78,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-600"
             placeholder="Your password"
           />
         </div>
@@ -93,7 +93,7 @@ function LoginForm() {
           type="submit"
           disabled={loading}
           className="focus-ring btn-press w-full rounded-md disabled:opacity-60 text-white font-bold py-3"
-          style={{ background: "#16304E" }}
+          style={{ background: "#142656" }}
         >
           {loading ? "Logging in..." : "Log in"}
         </button>

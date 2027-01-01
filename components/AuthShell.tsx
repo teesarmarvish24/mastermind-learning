@@ -1,4 +1,11 @@
-/** Log-in and sign-up: the form on a plain panel over the moving background. */
+import Stage from "./stage/Stage";
+
+/** Log-in and sign-up: the form on white, beside the open book on a wide screen. */
 export default function AuthShell({ children }: { children: React.ReactNode }) {
-  return <div className="px-5 py-12 lg:py-20 min-h-[calc(100svh-4rem)]"><div className="max-w-lg mx-auto bg-white border border-navy-200 [&>div]:py-10 sm:[&>div]:py-12">{children}</div></div>;
+  return (
+    <div className="grid lg:grid-cols-2 min-h-[calc(100svh-5rem)]">
+      <div className="bg-white grid content-center">{children}</div>
+      <div className="on-navy relative hidden lg:block"><div aria-hidden="true" className="glow absolute inset-0" /><Stage name="book" className="!sticky top-[5rem] h-[calc(100svh-5rem)]" /></div>
+    </div>
+  );
 }

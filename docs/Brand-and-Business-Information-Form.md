@@ -38,7 +38,7 @@ Resend's own sites.
 | Question | Your answer |
 |---|---|
 | Confirm: PERRIO's 5 existing modules stay exactly as they are? | Answered by you: yes, kept as they are, and marked “coming soon”. |
-| "Tutorial for all years" — which years/grades, exactly? (primary, secondary, specific exam classes?) | Proposed: junior secondary, senior secondary, and 100 to 500 level. **Please confirm.** |
+| "Tutorial for all years" — which years/grades, exactly? (primary, secondary, specific exam classes?) | Confirmed: university students only, 300, 400 and 500 level. Secondary school may be added in a later phase. |
 | Is tutoring live/scheduled (real-time sessions) or self-paced content, routed through PERRIO's method? | Answered by you: both. It is an online tutorial, with live classes and lessons students take in their own time. |
 | Who delivers the tutoring — you, hired tutors, both? | Proposed: you for now, with tutors added later. The site only says “your tutor”. **Please confirm.** |
 | Price per session/term, if decided | Proposed: no price on the site. You give it when you reply to an enquiry. |

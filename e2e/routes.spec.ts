@@ -43,7 +43,7 @@ test("the menu reaches all three practices", async ({ page, isMobile }, info) =>
     if (phone) await page.getByRole("button", { name: "Open menu" }).click();
     await page.locator("header").getByRole("link", { name: label, exact: true }).locator("visible=true").click();
     await expect(page).toHaveURL(path);
-    await expect(page.locator("header").getByText(label, { exact: true }).locator("visible=true").first()).toBeVisible();
+    await expect(page.locator("header").getByRole("img", { name: `Mastermind ${label}`, exact: true })).toBeVisible(); // each part shows its own logo
   }
 });
 

@@ -3,6 +3,8 @@ import PageHero from "@/components/PageHero";
 import Questions from "@/components/Questions";
 import Rows from "@/components/Rows";
 import { ANSYS_LMS_LOGIN_URL, ANSYS_LMS_REQUEST_ACCESS_URL } from "@/lib/site-config";
+import Photo from "@/components/Photo";
+import TrussLab from "@/components/TrussLab";
 import photo from "@/public/photos/equations.jpg";
 
 export const metadata: Metadata = {
@@ -14,15 +16,17 @@ export const metadata: Metadata = {
 export default function SimulationPage() {
   return (
     <>
-      <PageHero name="Mastermind Simulation Mastery" title="Ansys training for engineering students and professionals" text="Live online classes with an exercise after each one. You learn to set up a simulation, and to check whether its answer can be trusted." photo={photo} alt="A woman writing the equations of fluid flow on a screen">
-        <a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="btn btn-navy focus-ring">Request access</a><a href={ANSYS_LMS_LOGIN_URL} className="btn btn-plain focus-ring">Log in</a>
+      <PageHero object={<TrussLab />} title={<>Learn Ansys, and know when <em>the answer is right</em></>} text="Live online classes for engineering students and professionals, with an exercise after each one.">
+        <a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="btn focus-ring">Request access</a><a href={ANSYS_LMS_LOGIN_URL} className="btn btn-plain focus-ring">Log in</a>
       </PageHero>
 
-      <Rows title="The three modules" items={[
+      <Rows id="modules" title="The three modules" items={[
         ["1. Structures (FEA)", "Loads, supports, meshing and stress. You start with parts that can be checked by hand, then move to parts that can’t."],
         ["2. Fluids (CFD)", "Air, water and heat moving around and through things. You learn to set up a run that finishes, and to question the result."],
         ["3. Advanced FEA", "Materials that don’t spring back, parts that press together, and loads repeated until something cracks."],
       ]} />
+
+      <Photo src={photo} alt="A woman writing the equations of fluid flow on a screen" />
 
       <Rows title="Free calculators" text="Check a simulation against theory. No account needed." items={[
         ["Beam calculator", "Deflection, bending moment, stress and safety factor for six common cases.", "/simulation-mastery/beam"],
@@ -37,7 +41,7 @@ export default function SimulationPage() {
       ]} />
 
       <section className="wrap py-14 lg:py-20 grid lg:grid-cols-[4fr_7fr] gap-8 lg:gap-16">
-        <div className="clear self-start"><h2 className="title-mid">Before you apply</h2><a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="btn btn-navy focus-ring mt-6">Request access</a></div>
+        <div className="self-start"><h2 className="title-big">Before you apply</h2><a href={ANSYS_LMS_REQUEST_ACCESS_URL} className="btn btn-navy focus-ring mt-6">Request access</a></div>
         <Questions items={[
           ["Do I need Ansys experience?", "No. The first module starts from the beginning. It helps to know basic engineering mechanics, at final-year undergraduate level or above."],
           ["Can I go at my own pace?", "You learn with a group, on set dates. Every class is recorded, so you can watch it again."],

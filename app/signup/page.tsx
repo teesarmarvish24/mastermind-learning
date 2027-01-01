@@ -68,7 +68,7 @@ function SignupForm() {
       <div className="max-w-md mx-auto px-5 py-24 text-center">
         <div
           className="w-14 h-14 rounded-full text-white flex items-center justify-center mx-auto mb-5 font-display text-2xl"
-          style={{ background: "#16304E", boxShadow: "0 8px 20px -6px rgba(30,63,102,0.6)" }}
+          style={{ background: "#142656", boxShadow: "0 8px 20px -6px rgba(30,63,102,0.6)" }}
         >
           ✓
         </div>
@@ -91,7 +91,7 @@ function SignupForm() {
 
   return (
     <div className="max-w-md mx-auto px-5 py-16 sm:py-24">
-      <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
+      <h1 className="title-big mb-2">
         Create your account
       </h1>
       <p className="text-navy-700 mb-8">
@@ -109,7 +109,7 @@ function SignupForm() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-600"
             placeholder="Your name"
           />
         </div>
@@ -123,7 +123,7 @@ function SignupForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-600"
             placeholder="you@example.com"
           />
         </div>
@@ -138,7 +138,7 @@ function SignupForm() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-600"
             placeholder="At least 6 characters"
           />
         </div>
@@ -153,7 +153,7 @@ function SignupForm() {
           type="submit"
           disabled={loading}
           className="focus-ring btn-press w-full rounded-md disabled:opacity-60 text-white font-bold py-3"
-          style={{ background: "#16304E" }}
+          style={{ background: "#142656" }}
         >
           {loading ? "Creating account..." : "Create account"}
         </button>

@@ -1,4 +1,4 @@
-/** Remembers whether the visitor stopped the moving background. */
+/** Remembers whether the visitor stopped the moving pictures. */
 const KEY = "background-paused";
 const listeners = new Set<() => void>();
 let paused: boolean | null = null;

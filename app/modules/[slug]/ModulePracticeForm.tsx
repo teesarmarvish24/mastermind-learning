@@ -84,12 +84,12 @@ export default function ModulePracticeForm({
       {/* PRACTICE FIRST — the primary, most prominent block */}
       <div
         className="glow-card rounded-2xl bg-white p-6 sm:p-7"
-        style={{ border: "1.5px solid #E4ECF6", borderLeft: "5px solid #16304E" }}
+        style={{ border: "1.5px solid #E6EBF6", borderLeft: "5px solid #142656" }}
       >
         <div className="flex items-center gap-2 mb-3">
           <span
             className="text-xs font-bold uppercase tracking-wide text-white px-3 py-1.5 rounded-full"
-            style={{ background: "#16304E" }}
+            style={{ background: "#142656" }}
           >
             Practice first
           </span>
@@ -119,7 +119,7 @@ export default function ModulePracticeForm({
             Why this works
           </h2>
           <span
-            className="text-navy-400 text-sm transition-transform duration-300"
+            className="text-navy-600 text-sm transition-transform duration-300"
             style={{ transform: showConcept ? "rotate(180deg)" : "rotate(0deg)" }}
           >
             &#9662;
@@ -135,7 +135,7 @@ export default function ModulePracticeForm({
         <h2 className="font-display text-lg font-semibold text-navy-950 mb-2">
           Reflect
         </h2>
-        <p className="text-navy-500 text-sm mb-4">{reflectionPrompt}</p>
+        <p className="text-navy-600 text-sm mb-4">{reflectionPrompt}</p>
         <textarea
           value={reflection}
           onChange={(e) => setReflection(e.target.value)}
@@ -157,8 +157,8 @@ export default function ModulePracticeForm({
         className="focus-ring btn-press w-full rounded-md font-bold py-3.5 disabled:opacity-60"
         style={
           completed
-            ? { background: "#F4F8FC", color: "#16304E", border: "1.5px solid #C9DAEC" }
-            : { background: "#16304E", color: "#fff", boxShadow: "0 10px 26px -10px rgba(30,63,102,0.65)" }
+            ? { background: "#F4F6FB", color: "#142656", border: "1.5px solid #CFD8EC" }
+            : { background: "#142656", color: "#fff", boxShadow: "0 10px 26px -10px rgba(30,63,102,0.65)" }
         }
       >
         {saving ? "Saving..." : completed ? "✓ Module complete — update progress" : "Mark module complete"}

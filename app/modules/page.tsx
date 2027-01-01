@@ -35,7 +35,7 @@ export default async function ModulesPage() {
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-3">
         All modules
       </h1>
-      <p className="text-navy-500 mb-10 max-w-2xl">
+      <p className="text-navy-600 mb-10 max-w-2xl">
         Every module leads with a practice exercise, not a lecture. Do the technique
         first, then read the concept that explains why it works.
       </p>
@@ -54,8 +54,8 @@ export default async function ModulesPage() {
                   className="w-10 h-10 rounded-[10px] flex items-center justify-center font-display font-bold"
                   style={
                     isDone
-                      ? { background: "#16304E", color: "#fff" }
-                      : { background: "#F4F8FC", color: "#2B5483" }
+                      ? { background: "#142656", color: "#fff" }
+                      : { background: "#F4F6FB", color: "#3A5496" }
                   }
                 >
                   {isDone ? "✓" : m.number}
@@ -66,13 +66,13 @@ export default async function ModulesPage() {
                   </span>
                 )}
               </div>
-              <p className="text-xs font-bold text-navy-400 uppercase tracking-wide mb-1.5">
+              <p className="text-xs font-bold text-navy-600 uppercase tracking-wide mb-1.5">
                 {m.stage}
               </p>
               <h2 className="font-display text-lg font-semibold text-navy-950 mb-2">
                 {m.title}
               </h2>
-              <p className="text-sm text-navy-500 leading-relaxed">{m.intro}</p>
+              <p className="text-sm text-navy-600 leading-relaxed">{m.intro}</p>
             </Link>
           );
         })}

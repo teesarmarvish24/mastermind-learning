@@ -35,12 +35,12 @@ test("a failed enquiry says so and keeps what was typed", async ({ page }) => {
 test("tutoring asks for the year", async ({ page }) => {
   const sent = await catchForm(page);
   await page.goto("/learning");
-  await page.locator("label.choice", { hasText: "200 level" }).click();
+  await page.locator("label.choice", { hasText: "300 level" }).click();
   await person(page);
   await page.getByLabel("What do you need help with?").fill("Mechanics");
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/We have your message/)).toBeVisible();
-  expect(sent[0]).toMatchObject({ form: "tutoring", page: "/learning", year: "200 level" });
+  expect(sent[0]).toMatchObject({ form: "tutoring", page: "/learning", year: "300 level" });
 });
 
 test("the server refuses bad enquiries before saving anything", async ({ request }) => {
@@ -101,30 +101,69 @@ test("the calculators answer, and explain when they can't", async ({ page }) => 
   await expect(page.getByText(/^First layer: \d/)).toBeVisible();
 });
 
-test("the background moves, can be paused, and is still for people who want less movement", async ({ page, browser }) => {
+test("the 3D objects move, can be paused, and are still for people who want less movement", async ({ page, browser }) => {
   const problems: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error" || /Background/.test(m.text())) problems.push(m.text()); });
-  const look = (p: Page) => p.locator("canvas[data-backdrop]").screenshot();
-  await page.goto("/about");
-  await page.waitForTimeout(1200);
-  const first = await look(page);
-  await page.waitForTimeout(900);
-  expect(first.equals(await look(page))).toBe(false);
-  await page.getByRole("button", { name: "Pause background" }).click();
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForTimeout(1500);
-  const stopped = await look(page);
-  await page.waitForTimeout(700);
-  expect(stopped.equals(await look(page))).toBe(true);
+  page.on("console", (m) => { if (m.type() === "error" ) problems.push(m.text()); });
+  const look = (p: Page) => p.locator("canvas[data-stage]").first().screenshot();
   await page.goto("/scaleup");
-  await expect(page.getByRole("button", { name: "Play background" })).toBeVisible();
+  await expect(page.locator(".stage[data-ready]")).toBeVisible();
+  await page.waitForTimeout(2500);
+  const first = await look(page);
+  await expect.poll(async () => first.equals(await look(page)), { message: "it should move" }).toBe(false);
+  await page.getByRole("button", { name: "Pause animations" }).click();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  // The page may still be gliding back to the top. A moving object never gives the same picture twice
+  await expect.poll(async () => { const a = await look(page); await page.waitForTimeout(700); return a.equals(await look(page)); }).toBe(true);
+  await page.goto("/about");
+  await expect(page.getByRole("button", { name: "Play animations" })).toBeVisible();
   expect(problems).toEqual([]);
 
   const calm = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
-  await calm.goto("/scaleup");
+  await calm.goto("http://localhost:3100/scaleup");
+  await expect(calm.locator(".stage[data-ready]")).toBeVisible();
   await calm.waitForTimeout(1200);
-  const a = await look(calm);
-  await calm.waitForTimeout(700);
-  expect(a.equals(await look(calm))).toBe(true);
+  await expect.poll(async () => { const a = await look(calm); await calm.waitForTimeout(700); return a.equals(await look(calm)); }, { message: "it should stay still when less movement is wanted" }).toBe(true);
   expect(await calm.evaluate(() => document.getAnimations().filter((x) => x.playState === "running").length)).toBe(0);
+});
+
+test("search opens with the keyboard and goes to what was found", async ({ page }) => {
+  await page.goto("/");
+  await expect(async () => { await page.keyboard.press("Control+k"); await expect(page.getByRole("dialog")).toBeVisible({ timeout: 500 }); }).toPass();
+  await page.getByRole("combobox").fill("cgpa");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/learning/grades");
+  await expect(page.getByRole("heading", { name: "Grade calculator" })).toBeVisible();
+  await expect(page.locator(".turn")).toBeHidden(); // the page change finishes and uncovers the page
+  await page.goBack();
+  await expect(page).toHaveURL("/");
+});
+
+test("the guide, the order reader and the quiz answer the visitor", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "a business owner" }).click();
+  await page.getByRole("button", { name: "to deliver on time" }).click();
+  await expect(page.getByRole("link", { name: "Work out my date" })).toHaveAttribute("href", "/scaleup/delivery-dates");
+  await page.goto("/scaleup");
+  await page.getByLabel("Customer’s message").fill("I want some hats");
+  await expect(page.getByText("How many would you like? Which day do you need it?")).toBeVisible();
+  await page.goto("/learning");
+  for (const [answer, next] of [["At the wall", "Next question"], ["16 times", "Next question"], ["Swings for ever", "See my score"]]) {
+    await page.getByRole("button", { name: answer }).click();
+    await page.getByRole("button", { name: next }).click();
+  }
+  await expect(page.getByText("2 out of 3")).toBeVisible();
+});
+
+test("the beam answers to the handle, the keyboard and the slider", async ({ page }) => {
+  await page.goto("/simulation-mastery");
+  const grip = page.getByRole("button", { name: "Pull the load" });
+  await expect(grip).toBeVisible();
+  const box = (await grip.boundingBox())!;
+  await page.mouse.move(box.x + 32, box.y + 32); await page.mouse.down(); await page.mouse.move(box.x + 32, box.y + 92, { steps: 5 }); await page.mouse.up();
+  await expect(page.getByText("Load on the beam: 50 kN")).toBeVisible();
+  await grip.press("ArrowDown");
+  await expect(page.getByText("Load on the beam: 53 kN")).toBeVisible();
+  await page.getByRole("slider").fill("60");
+  await expect(page.getByText(/Over the 275 MPa limit/)).toBeVisible();
 });

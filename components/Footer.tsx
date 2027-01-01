@@ -1,119 +1,29 @@
 import Link from "next/link";
-import PauseButton from "@/components/backdrop/PauseButton";
-import { ANSYS_LMS_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site-config";
-import { VERTICALS } from "@/lib/verticals";
+import PauseButton from "@/components/stage/PauseButton";
+import { ANSYS_LMS_LOGIN_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site-config";
+import Logo from "./Logo";
 
-const SITE_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" },
+const GROUPS: [string, [string, string][]][] = [
+  ["Learning", [["Online tutorials", "/learning"], ["Study planner", "/learning/planner"], ["Grade calculator", "/learning/grades"], ["Student log in", "/login"]]],
+  ["ScaleUp", [["Business systems", "/scaleup"], ["Business check", "/scaleup/check"], ["Delivery dates", "/scaleup/delivery-dates"]]],
+  ["Simulation Mastery", [["Ansys training", "/simulation-mastery"], ["Beam calculator", "/simulation-mastery/beam"], ["First mesh layer", "/simulation-mastery/first-layer"], ["Course log in", ANSYS_LMS_LOGIN_URL]]],
+  ["Mastermind", [["About", "/about"], ["Contact", "/contact"], ["Privacy", "/privacy"]]],
 ];
-
-const SOCIALS = [
-  { label: "Instagram", href: SOCIAL_LINKS.instagram },
-  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin },
-  { label: "Twitter", href: SOCIAL_LINKS.twitter },
-];
+const link = "focus-ring inline-block py-1.5 text-navy-200 hover:text-white transition-colors";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-white">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-        <div>
-          <div className="flex items-center gap-2.5 mb-3">
-            <div
-              style={{ width: 30, height: 30 }}
-              className="rounded-lg bg-navy-700 flex items-center justify-center text-white font-display font-bold text-xs"
-            >
-              M
-            </div>
-            <span className="font-display font-semibold text-white text-base">Mastermind Solutions</span>
-          </div>
-          <p className="text-navy-300 text-sm leading-relaxed max-w-xs">
-            Learning, business systems and engineering simulation.
-          </p>
-        </div>
-
-        <div>
-          <p className="text-white font-semibold text-sm mb-4">Part of Mastermind Solutions</p>
-          <ul className="space-y-2.5">
-            {VERTICALS.map((v) => (
-              <li key={v.href}>
-                <Link href={v.href} className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                  {v.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-white font-semibold text-sm mb-4">Site</p>
-          <ul className="space-y-2.5">
-            {SITE_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-white font-semibold text-sm mb-4">Student access</p>
-          <ul className="space-y-2.5">
-            <li>
-              <a
-                href={ANSYS_LMS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors"
-              >
-                Simulation Mastery login
-              </a>
-            </li>
-            <li>
-              <Link href="/login" className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                Learning login
-              </Link>
-            </li>
-            <li>
-              <Link href="/signup" className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                Learning sign up
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-white font-semibold text-sm mb-4">Get in touch</p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors block mb-4"
-          >
-            {CONTACT_EMAIL}
-          </a>
-          <div className="flex flex-wrap gap-x-4">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring text-navy-300 hover:text-white transition-colors text-sm py-1"
-              >
-                {s.label}
-              </a>
-            ))}
+    <footer className="on-navy">
+      <div className="wrap pt-20 pb-10">
+        <div className="grid lg:grid-cols-[5fr_8fr] gap-14">
+          <div><Link href="/" className="focus-ring inline-block"><Logo name="solutions" className="w-64 sm:w-80 h-auto" /></Link><p className="mt-8"><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link text-lg break-words">{CONTACT_EMAIL}</a></p></div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {GROUPS.map(([name, links]) => <div key={name}><p className="font-display text-xl mb-2">{name}</p><ul>{links.map(([label, href]) => <li key={href}>{href.startsWith("/") ? <Link href={href} className={link}>{label}</Link> : <a href={href} className={link}>{label}</a>}</li>)}</ul></div>)}
           </div>
         </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-navy-300">
-          <p>&copy; {new Date().getFullYear()} Mastermind Solutions. All rights reserved.</p>
+        <div className="mt-16 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-navy-200">
+          <p>&copy; {new Date().getFullYear()} Mastermind Solutions</p>
+          <p className="flex gap-5">{([["Instagram", SOCIAL_LINKS.instagram], ["LinkedIn", SOCIAL_LINKS.linkedin], ["X", SOCIAL_LINKS.twitter]] as const).map(([n, h]) => <a key={n} href={h} target="_blank" rel="noopener noreferrer" className={link}>{n}</a>)}</p>
           <PauseButton />
         </div>
       </div>
