@@ -88,8 +88,7 @@ Made during the build:
   never had accounts; they will be added by join link.
 - Until 2027-01-01 the app had no rights on its own tables, so the live contact form and
   progress saving always failed. Migration 002 fixed that.
-- No owner is set yet. After the owner signs up, set their role in the SQL editor:
-  `insert into public.learning_members (user_id, role) select id, 'owner' from auth.users where email = '...' on conflict (user_id) do update set role = 'owner';`
+- The tutor account was set on 2027-01-01. To add another, set the role by hand in the SQL editor, never by email in code.
 - `/forgot-password` works, but Supabase only sends a few emails an hour until custom SMTP is connected.
 - Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
 - The owner login has no second factor (Launch Shield A5): open.

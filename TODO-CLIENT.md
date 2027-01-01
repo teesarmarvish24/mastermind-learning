@@ -5,11 +5,11 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 ## To go live
 
 - [x] Tutor email: given in chat. Sign up with it on the site, then we make it the tutor account.
-- [ ] Prices for Basic and Premium Pro: tutorials, Ansys training and ScaleUp. Until then people ask for a plan and you email them the price.
+- [ ] Prices for Basic and Premium Pro (the owner is still deciding): tutorials, Ansys training and ScaleUp. Until then people ask for a plan and you email them the price.
 - [ ] How should people pay (bank transfer, Paystack)?
-- [ ] The real WhatsApp group link for Ansys students.
+- [ ] The real WhatsApp group link for Ansys students (coming later).
 - [ ] Should current Ansys students and recordings move into this site?
-- [ ] Which email should new enquiries be sent to?
+- [x] Enquiries go to the tutor’s own email. Set it as `OWNER_NOTIFY_EMAIL` in Vercel too.
 - [ ] Is hello@mastermindlearning.com a real inbox that you read? It is shown on the site.
 - [ ] Which domain do you want?
 - [ ] A Resend account (free), to send emails.
