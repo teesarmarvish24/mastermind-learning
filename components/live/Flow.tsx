@@ -6,7 +6,7 @@ import { flowPast, stressColour } from "@/lib/mechanics";
 const COUNT = 520;
 
 /** Air moving past a cylinder. Every streak follows the textbook ideal-flow solution. */
-export default function Flow({ className = "" }: { className?: string }) {
+export default function Flow({ className = "", hero }: { className?: string; hero?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
 
@@ -49,7 +49,7 @@ export default function Flow({ className = "" }: { className?: string }) {
       w = nw; h = nh;
       el.width = w * dpr; el.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      unit = h * 0.21; cx = w * (w > 900 ? 0.74 : 0.62); cy = h * 0.5;
+      unit = h * 0.21; cx = w * (w > 900 ? 0.74 : 0.5); cy = h * 0.5;
       dots.forEach((d) => place(d, true));
       for (let i = 0; i < 90; i++) step(i % 2 === 0); // never start from an empty picture
     });
@@ -61,7 +61,7 @@ export default function Flow({ className = "" }: { className?: string }) {
 
   return (
     <div className={`relative ${className}`}>
-      <canvas ref={canvas} role="img" aria-label="Streaks of air parting around a cylinder, fastest above and below it" className="block w-full h-full lg:[mask-image:linear-gradient(90deg,transparent_38%,#000_62%)]" />
+      <canvas ref={canvas} role="img" aria-label="Streaks of air parting around a cylinder, fastest above and below it" className={`block w-full h-full ${hero ? "lg:[mask-image:linear-gradient(90deg,transparent_38%,#000_62%)]" : ""}`} />
       <button type="button" onClick={() => setPaused(!paused)} className="focus-ring motion-reduce:hidden absolute right-5 bottom-5 bg-navy-950 text-white border border-navy-400 font-semibold text-sm px-4 min-h-11 rounded-md">{paused ? "Play" : "Pause"}</button>
     </div>
   );

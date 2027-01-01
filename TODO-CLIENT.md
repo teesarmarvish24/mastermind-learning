@@ -38,6 +38,10 @@ placeholders get introduced during the build.
 
 ## Added during the build
 
+- [ ] Which school years do you tutor? The list on the Learning page is an EXAMPLE (`YEARS` in `lib/practices.ts`).
+- [ ] Is SimScale taught as well as Ansys? The Simulation pages say so, from Document 1.
+- [ ] The fashion shop on ScaleUp is a labelled EXAMPLE. May we describe the real project?
+
 - [ ] Are the old homepage testimonials from real people who agreed to be quoted? (Taken off the site until confirmed.)
 - [ ] Are the "250+" and "70%" figures accurate? (Taken off the Learning page until confirmed.)
 - [ ] Which email will the Learning owner sign up with?

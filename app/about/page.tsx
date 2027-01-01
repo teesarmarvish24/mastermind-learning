@@ -1,46 +1,30 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Joined } from "@/components/scenes";
+import Method from "@/components/scenes/Method";
 
-export const metadata: Metadata = {
-  title: "About Mastermind Solutions",
-  description: "How a simulation class and a study-skills class became one practice-first consultancy.",
-};
+export const metadata: Metadata = { title: "About Mastermind Solutions", description: "How two classes became one consultancy with three practices." };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="-mt-16 bg-navy-950 text-white">
-        <div className="wrap pt-36 pb-20 lg:pt-52 lg:pb-32">
-          <h1 className="title-hero max-w-[20ch]">Most people don’t fail from lack of effort. They fail from lack of a system.</h1>
+      <section><div className="wrap enter pt-14 pb-16 lg:pt-28 lg:pb-24"><h1 className="title-hero max-w-[18ch]">People rarely fail from lack of effort.</h1><p className="lead mt-6 max-w-[38rem]">They fail because nobody gave them a system. Mastermind Solutions exists to build that system, for students, businesses and engineers.</p></div></section>
+      <section className="bg-navy-900 text-white">
+        <div className="wrap section grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
+          <div><h2 className="title-big">It started in two classes</h2><div className="mt-8 max-w-md"><Joined /></div></div>
+          <div className="text-navy-100 text-lg sm:text-xl leading-relaxed space-y-5 max-w-[60ch]"><p>In one, engineering students clicked through Ansys without knowing why the answer should be trusted.</p><p>In the other, students read for hours and forgot most of it by exam day.</p><p>The same change helped both: do the real thing first, then learn the theory behind it. Those classes became Simulation Mastery and Mastermind Learning. ScaleUp now brings that method to small businesses.</p></div>
         </div>
       </section>
-      <section className="bg-white text-navy-950">
-        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
-          <h2 className="title-big">It began in two classrooms.</h2>
-          <div className="text-navy-700 text-xl leading-relaxed space-y-6 max-w-[62ch]">
-            <p>In one, engineering students were clicking through Ansys without knowing why a result should be trusted.</p>
-            <p>In the other, students were studying for hours and still forgetting most of it by exam day.</p>
-            <p>The fix was the same in both: do the real thing first, see where it breaks, and learn the theory that explains it. Those classes became Simulation Mastery and Mastermind Learning.</p>
-            <p>Small businesses have the same problem. The owner works all day, and orders still get lost. ScaleUp brings the same approach to how a business runs.</p>
-          </div>
-        </div>
-      </section>
-      <nav aria-label="Our practices" className="bg-bronze text-navy-950">
-        <div className="wrap py-12 lg:py-16">
-          {[["Learning", "/learning", "Tutorials and study skills"], ["ScaleUp", "/scaleup", "Systems for growing businesses"], ["Simulation Mastery", "/simulation-mastery", "Ansys training for engineers"]].map(([name, href, text]) => (
-            <Link key={href} href={href} className="focus-ring group flex flex-wrap items-baseline justify-between gap-x-8 py-6 border-b border-navy-950/40 last:border-0">
-              <span className="title-big transition-transform duration-200 group-hover:translate-x-3">{name}</span><span className="text-lg">{text}</span>
-            </Link>
-          ))}
-        </div>
-      </nav>
-      <section className="bg-white text-navy-950">
-        <div className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
-          <h2 className="title-big">Taught by the person who built it.</h2>
-          <div className="text-navy-700 text-xl leading-relaxed max-w-[62ch]">
-            <p>The founder is an engineer and educator who ran both classes in person before either had a website.</p>
-            <Link href="/contact" className="focus-ring big-link text-navy-950 mt-6">Send a message</Link>
-          </div>
+      <section className="bg-navy-50"><div className="wrap pt-20 pb-10"><h2 className="title-big">How we work</h2><Method /></div></section>
+      <section>
+        <div className="wrap section">
+          <h2 className="title-big mb-8">Our three practices</h2>
+          <div className="border-t border-navy-200">{[["Learning", "/learning", "Tutorials and study skills"], ["ScaleUp", "/scaleup", "Systems for growing businesses"], ["Simulation Mastery", "/simulation-mastery", "Ansys and SimScale training"]].map(([name, href, text]) => (
+            <Link key={href} href={href} className="focus-ring group grid sm:grid-cols-[1fr_1fr_auto] items-center gap-x-8 py-6 border-b border-navy-200"><span className="title-mid transition-colors duration-200 group-hover:text-accent">{name}</span><span className="text-navy-700 text-lg">{text}</span><ArrowRight aria-hidden="true" className="hidden sm:block transition-transform duration-200 group-hover:translate-x-2" /></Link>
+          ))}</div>
+          <p className="lead mt-14 max-w-[44rem]">The founder is an engineer and teacher who ran both classes in person before either had a website.</p>
+          <Link href="/contact" className="btn focus-ring mt-7">Talk to us</Link>
         </div>
       </section>
     </>

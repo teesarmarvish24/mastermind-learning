@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
+import { Routing } from "@/components/scenes";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Contact Mastermind Solutions", description: "Tell us what you need and we’ll point you to the right practice." };
+export const metadata: Metadata = { title: "Contact Mastermind Solutions", description: "Tell us what you need and we’ll send it to the right team." };
 
 export default function ContactPage() {
   return (
-    <section className="-mt-16 grid lg:grid-cols-[5fr_7fr] lg:min-h-screen">
-      <div className="bg-navy-950 text-white px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-12 pt-32 pb-14 lg:pt-44">
-        <h1 className="title-hero">Tell us what you need.</h1>
-        <p className="text-navy-200 text-lg leading-relaxed mt-6 max-w-[28rem]">Use your own words. If you’re not sure which practice fits, say so and we’ll work it out.</p>
-        <p className="mt-10 text-navy-200">Prefer email?<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring big-link text-white break-all">{CONTACT_EMAIL}</a></p>
+    <section>
+      <div className="wrap grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20 pt-10 pb-20 lg:py-20">
+        <div className="enter"><h1 className="title-hero">Tell us what you need.</h1><p className="lead mt-5 max-w-[30rem]">One message is enough. We’ll send it to the right team and reply by email.</p><Routing className="mt-10 max-w-md" /><p className="mt-8 text-navy-700">You can also write to<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring underline font-semibold text-navy-950">{CONTACT_EMAIL}</a></p></div>
+        <LeadForm />
       </div>
-      <div className="bg-navy-100 text-navy-950 px-5 sm:px-8 lg:px-16 pt-14 pb-20 lg:pt-44"><div className="max-w-2xl"><LeadForm /></div></div>
     </section>
   );
 }

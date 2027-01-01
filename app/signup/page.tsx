@@ -65,10 +65,10 @@ function SignupForm() {
 
   if (success) {
     return (
-      <div className="animate-fadeUp max-w-md mx-auto px-5 py-24 text-center">
+      <div className="max-w-md mx-auto px-5 py-24 text-center">
         <div
           className="w-14 h-14 rounded-full text-white flex items-center justify-center mx-auto mb-5 font-display text-2xl"
-          style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 8px 20px -6px rgba(30,63,102,0.6)" }}
+          style={{ background: "#16304E", boxShadow: "0 8px 20px -6px rgba(30,63,102,0.6)" }}
         >
           ✓
         </div>
@@ -90,7 +90,7 @@ function SignupForm() {
   }
 
   return (
-    <div className="animate-fadeUp max-w-md mx-auto px-5 py-16 sm:py-24">
+    <div className="max-w-md mx-auto px-5 py-16 sm:py-24">
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
         Create your account
       </h1>
@@ -153,7 +153,7 @@ function SignupForm() {
           type="submit"
           disabled={loading}
           className="focus-ring btn-press w-full rounded-md disabled:opacity-60 text-white font-bold py-3"
-          style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 8px 22px -8px rgba(30,63,102,0.6)" }}
+          style={{ background: "#16304E" }}
         >
           {loading ? "Creating account..." : "Create account"}
         </button>

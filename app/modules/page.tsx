@@ -28,7 +28,7 @@ export default async function ModulesPage() {
   );
 
   return (
-    <div className="animate-fadeUp max-w-5xl mx-auto px-5 sm:px-8 py-12">
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12">
       <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-1">
         The PERRIO System
       </p>
@@ -54,7 +54,7 @@ export default async function ModulesPage() {
                   className="w-10 h-10 rounded-[10px] flex items-center justify-center font-display font-bold"
                   style={
                     isDone
-                      ? { background: "linear-gradient(135deg, #1E3F66, #040A14)", color: "#fff" }
+                      ? { background: "#16304E", color: "#fff" }
                       : { background: "#F4F8FC", color: "#2B5483" }
                   }
                 >

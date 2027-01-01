@@ -21,15 +21,15 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2.5 mb-3">
             <div
-              style={{ width: 30, height: 30, background: "linear-gradient(135deg, #6A93BE, #1E3F66)" }}
-              className="rounded-[8px] flex items-center justify-center text-white font-display font-bold text-xs"
+              style={{ width: 30, height: 30 }}
+              className="rounded-lg bg-navy-700 flex items-center justify-center text-white font-display font-bold text-xs"
             >
               M
             </div>
             <span className="font-display font-semibold text-white text-base">Mastermind Solutions</span>
           </div>
           <p className="text-navy-300 text-sm leading-relaxed max-w-xs">
-            One practice-first method, applied to learning, business systems and engineering simulation.
+            Learning, business systems and engineering simulation.
           </p>
         </div>
 
@@ -93,17 +93,16 @@ export default function Footer() {
           >
             {CONTACT_EMAIL}
           </a>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-x-4">
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={s.label}
-                className="focus-ring link-fade w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-navy-300 hover:text-white hover:border-white/40 transition-colors text-xs font-semibold"
+                className="focus-ring text-navy-300 hover:text-white transition-colors text-sm py-1"
               >
-                {s.label[0]}
+                {s.label}
               </a>
             ))}
           </div>

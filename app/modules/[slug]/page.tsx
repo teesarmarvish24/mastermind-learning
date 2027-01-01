@@ -37,7 +37,7 @@ export default async function ModuleDetailPage({
   const nextModule = modules[mod.number + 1] ?? null;
 
   return (
-    <div className="animate-fadeUp max-w-3xl mx-auto px-5 sm:px-8 py-12">
+    <div className="max-w-3xl mx-auto px-5 sm:px-8 py-12">
       <Link
         href="/modules"
         className="focus-ring link-fade text-sm text-navy-400 mb-6 inline-block"

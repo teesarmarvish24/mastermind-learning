@@ -89,7 +89,7 @@ export default function ModulePracticeForm({
         <div className="flex items-center gap-2 mb-3">
           <span
             className="text-xs font-bold uppercase tracking-wide text-white px-3 py-1.5 rounded-full"
-            style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)" }}
+            style={{ background: "#16304E" }}
           >
             Practice first
           </span>
@@ -158,7 +158,7 @@ export default function ModulePracticeForm({
         style={
           completed
             ? { background: "#F4F8FC", color: "#16304E", border: "1.5px solid #C9DAEC" }
-            : { background: "linear-gradient(135deg, #1E3F66, #040A14)", color: "#fff", boxShadow: "0 10px 26px -10px rgba(30,63,102,0.65)" }
+            : { background: "#16304E", color: "#fff", boxShadow: "0 10px 26px -10px rgba(30,63,102,0.65)" }
         }
       >
         {saving ? "Saving..." : completed ? "✓ Module complete — update progress" : "Mark module complete"}

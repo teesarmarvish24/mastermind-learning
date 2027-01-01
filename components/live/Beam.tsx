@@ -67,7 +67,7 @@ function draw(canvas: HTMLCanvasElement, kg: number) {
   }
   faces.sort((a, b) => b.depth - a.depth);
   ctx.lineWidth = 0.6;
-  ctx.strokeStyle = "rgba(4,10,20,0.45)"; // the mesh
+  ctx.strokeStyle = "rgba(4,10,20,0.35)"; // the mesh
   for (const face of faces) {
     path(face.points);
     ctx.fillStyle = face.fill;
@@ -81,7 +81,7 @@ function draw(canvas: HTMLCanvasElement, kg: number) {
   // The weight hanging from the free end.
   const [hx, hy] = project(point(0.97, [0, -H / 2]));
   const size = scale * (0.055 + 0.085 * Math.cbrt(kg / MAX_KG)), rope = scale * 0.09;
-  ctx.strokeStyle = "#E9B27A";
+  ctx.strokeStyle = "#16304E";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(hx, hy);
@@ -158,19 +158,19 @@ export default function Beam({ className = "" }: { className?: string }) {
       <canvas
         ref={canvas}
         aria-hidden="true"
-        className="block w-full h-[300px] sm:h-[420px] lg:h-[460px] lg:cursor-ns-resize"
+        className="block w-full h-[300px] sm:h-[420px] lg:h-[440px] lg:cursor-ns-resize"
         onPointerDown={(e) => { if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { if (e.pointerType === "mouse" && e.buttons === 1) load(shown.current.target + e.movementY * 3); }}
       />
-      <figcaption className="px-5 sm:px-8 lg:px-0 lg:pr-10">
-        <label className="block text-white font-semibold" htmlFor="beam-load">Hang a weight on this steel beam</label>
+      <figcaption className="mt-2">
+        <label className="block font-semibold" htmlFor="beam-load">Hang a weight on this steel beam</label>
         <input id="beam-load" type="range" min={0} max={MAX_KG} step={10} value={kg} onChange={(e) => load(Number(e.target.value))} aria-valuetext={`${kg} kilograms`} className="live-range w-full my-3" />
-        <dl className="grid grid-cols-3 gap-4 text-navy-200 text-sm tabular-nums">
-          <div><dt>Weight</dt><dd className="text-white text-xl sm:text-2xl font-semibold">{kg} kg</dd></div>
-          <div><dt>Tip drops</dt><dd className="text-white text-xl sm:text-2xl font-semibold">{drop.toFixed(1)} mm</dd></div>
-          <div><dt>Peak stress</dt><dd className="text-white text-xl sm:text-2xl font-semibold">{stress.toFixed(0)} MPa</dd></div>
+        <dl className="grid grid-cols-3 gap-4 text-navy-700 text-sm tabular-nums">
+          <div><dt>Weight</dt><dd className="text-navy-950 text-xl sm:text-2xl font-semibold">{kg} kg</dd></div>
+          <div><dt>Tip drops</dt><dd className="text-navy-950 text-xl sm:text-2xl font-semibold">{drop.toFixed(1)} mm</dd></div>
+          <div><dt>Peak stress</dt><dd className="text-navy-950 text-xl sm:text-2xl font-semibold">{stress.toFixed(0)} MPa</dd></div>
         </dl>
-        <p className="text-navy-300 text-sm mt-3">A 1 m IPE 100 beam, worked out live. The bend is drawn 20 times larger than life.</p>
+        <p className="text-navy-600 text-sm mt-3">A 1 m IPE 100 beam, worked out live. The bend is drawn 20 times larger than life.</p>
       </figcaption>
     </figure>
   );

@@ -5,6 +5,9 @@
 html {
   scroll-behavior: smooth;
 }
+html.lenis {
+  scroll-behavior: auto;
+}
 
 body {
   background-color: #FFFFFF;
@@ -18,8 +21,6 @@ body {
   outline: 2px solid #1E3F66;
   outline-offset: 2px;
 }
-
-/* Reveal-on-scroll */
 
 /* Hover lift for cards */
 .hover-lift {
@@ -76,54 +77,81 @@ body {
   color: #fff;
 }
 
+:root {
+  /* Movement: names, never loose numbers */
+  --quick: 150ms;
+  --normal: 280ms;
+  --settle: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
 @layer components {
-  .wrap {
-    @apply max-w-[1240px] mx-auto px-5 sm:px-8;
-  }
-  .title-hero {
-    @apply font-display font-semibold;
-    font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem);
-    line-height: 1.03;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .title-big {
-    @apply font-display font-semibold;
-    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
-    line-height: 1.06;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
+  .wrap { @apply max-w-[1240px] mx-auto px-5 sm:px-8; }
+  .section { @apply py-20 lg:py-28; }
+  .title-hero, .title-big, .title-mid, .title-small { @apply font-display font-bold; text-wrap: balance; }
+  .title-hero { font-size: clamp(2.6rem, 1.7rem + 3.3vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; }
+  .title-big { font-size: clamp(1.95rem, 1.5rem + 1.7vw, 3rem); line-height: 1.08; letter-spacing: -0.028em; }
+  .title-mid { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.95rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .title-small { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.012em; }
+  .lead { @apply text-navy-700 text-lg sm:text-xl leading-relaxed; text-wrap: pretty; }
+  .tag { @apply text-accent font-semibold mb-3; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[3.25rem] px-7 rounded-lg bg-accent text-white font-bold border-2 border-accent; transition: transform var(--quick) var(--settle), background-color var(--quick), border-color var(--quick); }
+  .btn:hover { background: #8A4512; border-color: #8A4512; }
+  .btn:active { transform: scale(0.98); }
+  .btn-plain { @apply bg-transparent text-navy-950 border-navy-300; }
+  .btn-plain:hover { background: transparent; border-color: #9F5116; }
+  .btn-light { @apply bg-bronze-light text-navy-950 border-bronze-light; }
+  .btn-light:hover { background: #fff; border-color: #fff; }
+  .field { @apply block mt-2 w-full min-h-[3.25rem] bg-white text-navy-950 border-2 border-navy-300 rounded-lg px-4 py-3 font-normal; transition: border-color var(--quick); }
+  .field:focus { outline: 3px solid #E9B27A; border-color: #9F5116; }
+  .choice { @apply relative inline-flex items-center min-h-[2.75rem] px-4 rounded-full border-2 border-navy-300 cursor-pointer; transition: background-color var(--quick), color var(--quick), border-color var(--quick); }
+  .choice:hover { border-color: #16304E; }
+  .choice:has(:checked) { @apply bg-navy-800 border-navy-800 text-white; }
+  .choice:has(:focus-visible) { outline: 3px solid #E9B27A; outline-offset: 2px; }
+  .card { @apply flex flex-col rounded-2xl overflow-hidden scroll-mt-24; }
+  a.card { transition: box-shadow var(--normal) var(--settle), translate var(--normal) var(--settle); }
+  a.card:hover, a.card:focus-visible { translate: 0 -5px; box-shadow: 0 22px 44px -24px rgba(10, 22, 38, 0.45); }
+  a.card:focus-visible { outline: 3px solid #9F5116; outline-offset: 4px; }
+  .more { @apply inline-flex items-center gap-2 font-bold mt-5; }
+  .more svg { transition: transform var(--normal) var(--settle); }
+  a:hover > * > .more svg { transform: translateX(6px); }
 }
 
-/* Homepage headline: each line leads to its practice */
-.hero-line {
-  display: block;
-  width: fit-content;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+/* Movements inside a Scene. The markup is the finished picture; these only play towards it. */
+.draw { stroke-dasharray: 1; }
+.mv { transform-box: fill-box; transform-origin: center; }
+.growx { transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-play] .mv { animation: var(--k) var(--t) var(--settle) var(--d) both; }
+  .scene[data-play="wait"] .mv { animation-play-state: paused; }
+  .scene .draw { --k: mv-draw; animation-timing-function: ease-in-out !important; }
+  .scene .pop { --k: mv-pop; }
+  .scene .up { --k: mv-up; }
+  .scene .slide { --k: mv-slide; }
+  .scene .growx { --k: mv-growx; animation-timing-function: linear !important; }
+  .scene .fade { --k: mv-fade; }
+  .scene[data-play] .pull { animation: mv-pull 0.55s ease-in-out 4 both; }
+  /* Page openings arrive one piece after another */
+  .enter > * { animation: mv-up 0.5s var(--settle) both; }
+  .enter > :nth-child(2) { animation-delay: 70ms; }
+  .enter > :nth-child(3) { animation-delay: 140ms; }
+  .enter > :nth-child(4) { animation-delay: 210ms; }
+  /* Comes up softly as it scrolls into view. Only movement, never hidden, so a slow phone still shows everything */
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
 }
-.hero-line:hover {
-  color: #E9B27A;
-  text-decoration-color: currentColor;
-}
+@keyframes mv-draw { from { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } }
+@keyframes mv-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes mv-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes mv-slide { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+@keyframes mv-growx { from { transform: scaleX(0); } }
+@keyframes mv-pull { 0%, 100% { transform: translateX(var(--x)); } 50% { transform: none; } }
+@keyframes mv-fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(2.5rem); } }
+.bar { transform-box: fill-box; transform-origin: bottom; transition: transform 0.6s var(--settle), fill 0.3s; }
 
-.big-link {
-  display: inline-block;
-  padding-block: 0.5rem;
-  font-weight: 700;
-  font-size: 1.125rem;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-  transition: text-underline-offset 0.2s ease;
-}
-.big-link:hover {
-  text-underline-offset: 0.45em;
-}
+/* A practice's picture grows from its card into its page */
+::view-transition-group(.morph) { animation-duration: 400ms; animation-timing-function: var(--settle); }
 
 /* Order ticket with a torn top and bottom edge */
 .ticket {
@@ -138,11 +166,6 @@ body {
   transition: stroke-dashoffset 0.25s ease-out;
 }
 
-/* Ruled exam paper with a margin line */
-.exam-paper {
-  background-image: linear-gradient(90deg, transparent 15px, #E9B27A 15px, #E9B27A 17px, transparent 17px);
-  box-shadow: 10px 10px 0 #E4ECF6;
-}
 .answer {
   animation: answer 0.22s ease-out;
 }
@@ -153,7 +176,7 @@ body {
 .live-range {
   appearance: none;
   height: 44px;
-  background: linear-gradient(#3F6FA3, #3F6FA3) center / 100% 4px no-repeat;
+  background: linear-gradient(#9CBADA, #9CBADA) center / 100% 4px no-repeat;
   cursor: pointer;
 }
 .live-range::-webkit-slider-thumb {
@@ -161,31 +184,35 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 4px solid #040A14;
-  outline: 2px solid #E9B27A;
-  background: #E9B27A;
+  border: 4px solid #fff;
+  outline: 2px solid #9F5116;
+  background: #9F5116;
 }
 .live-range::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 4px solid #040A14;
-  outline: 2px solid #E9B27A;
-  background: #E9B27A;
+  border: 4px solid #fff;
+  outline: 2px solid #9F5116;
+  background: #9F5116;
 }
 .live-range:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+  outline: 3px solid #E9B27A;
+  outline-offset: 2px;
 }
 .bg-navy-950 .focus-ring:focus-visible {
   outline-color: #E9B27A;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    translate: none !important;
     scroll-behavior: auto !important;
   }
 }

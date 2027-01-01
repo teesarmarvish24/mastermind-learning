@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 
-const fraunces = Fraunces({
+const heading = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -30,10 +31,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${heading.variable} ${jakarta.variable}`}>
       <body className="font-sans antialiased min-h-screen flex flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:p-4">Skip to the page</a>
+        <SmoothScroll />
         <Navbar />
-        <main className="flex-1 pt-16">{children}</main>
+        <main id="main" className="flex-1 pt-16">{children}</main>
         <Footer />
       </body>
     </html>

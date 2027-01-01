@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { PRACTICES, type Practice } from "@/lib/practices";
+import Magnetic from "@/components/motion/Magnetic";
+import { PRACTICES, YEARS } from "@/lib/practices";
 
-const field = "mt-2 w-full bg-white text-navy-950 border-2 border-navy-300 px-4 py-3.5 font-normal focus-ring";
+const Choices = ({ name, title, items, start }: { name: string; title: string; items: readonly string[]; start?: string }) => (
+  <fieldset>
+    <legend className="mb-3">{title}</legend>
+    <div className="flex flex-wrap gap-2.5">
+      {items.map((v) => <label key={v} className="choice"><input type="radio" name={name} value={v} required defaultChecked={v === start} className="sr-only" />{v}</label>)}
+    </div>
+  </fieldset>
+);
 
-export default function LeadForm({ practice }: { practice?: Practice }) {
+/** The enquiry form. `tutoring` asks for the school year, `business` asks about the business. */
+export default function LeadForm({ kind = "general" }: { kind?: "general" | "tutoring" | "business" }) {
   const [state, setState] = useState<"idle" | "busy" | "sent">("idle");
   const [problem, setProblem] = useState("");
 
@@ -24,27 +33,19 @@ export default function LeadForm({ practice }: { practice?: Practice }) {
     }
   }
 
-  if (state === "sent") return <p role="status" className="font-display text-3xl font-semibold leading-snug">Thank you. We have your message and will reply by email.</p>;
+  if (state === "sent") return <p role="status" className="title-big self-center">Thank you. We have your message and will reply by email.</p>;
   return (
     <form onSubmit={send} className="space-y-6 font-semibold">
-      {practice ? <input type="hidden" name="practice" value={practice} /> : (
-        <fieldset>
-          <legend className="mb-3">What is it about?</legend>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {PRACTICES.map((p, i) => (
-              <label key={p} className="relative flex items-center bg-white text-navy-950 border-2 border-navy-300 px-4 py-3.5 cursor-pointer has-[:checked]:bg-navy-800 has-[:checked]:border-navy-800 has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
-                <input type="radio" name="practice" value={p} defaultChecked={i === PRACTICES.length - 1} className="sr-only" />{p}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-      <div className="grid sm:grid-cols-2 gap-6">
-        <label className="block">Your name<input name="name" required maxLength={120} autoComplete="name" className={field} /></label>
-        <label className="block">Email<input name="email" type="email" required maxLength={200} autoComplete="email" className={field} /></label>
+      {kind === "general" ? <Choices name="practice" title="What is it about?" items={PRACTICES} start="Not sure yet" /> : <input type="hidden" name="practice" value={kind === "tutoring" ? "Learning" : "ScaleUp"} />}
+      {kind === "tutoring" && <Choices name="year" title="Which year are you in?" items={YEARS} />}
+      {kind === "business" && <div className="grid sm:grid-cols-2 gap-5"><label className="block">Business name<input name="business" required maxLength={120} autoComplete="organization" className="field" /></label><label className="block">What do you sell or do?<input name="businessType" required maxLength={120} className="field" /></label></div>}
+      <div className="grid sm:grid-cols-2 gap-5">
+        <label className="block">Your name<input name="name" required maxLength={120} autoComplete="name" className="field" /></label>
+        <label className="block">Phone or WhatsApp (optional)<input name="phone" type="tel" maxLength={40} autoComplete="tel" className="field" /></label>
       </div>
-      <label className="block">{practice === "ScaleUp" ? "What is slowing your business down?" : "What do you need?"}<textarea name="message" required minLength={5} maxLength={4000} rows={4} className={field} /></label>
-      <button disabled={state === "busy"} className="focus-ring btn-press bg-navy-950 text-white font-bold px-8 py-4 rounded-md disabled:opacity-70">{state === "busy" ? "Sending…" : "Send message"}</button>
+      <label className="block">Email<input name="email" type="email" required maxLength={200} autoComplete="email" className="field" /></label>
+      <label className="block">{{ general: "What do you need?", tutoring: "Which subject, and where are you stuck?", business: "What slows you down most?" }[kind]}<textarea name="message" required minLength={5} maxLength={4000} rows={4} className="field" /></label>
+      <Magnetic><button disabled={state === "busy"} className="btn focus-ring disabled:opacity-70">{state === "busy" ? "Sending…" : "Send message"}</button></Magnetic>
       <p role="alert" className="text-red-800">{problem}</p>
     </form>
   );

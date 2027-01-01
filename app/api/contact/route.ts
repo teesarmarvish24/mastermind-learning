@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { PRACTICES } from "@/lib/practices";
+import { enquiryText } from "@/lib/practices";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, message, practice } = body;
+    const { name, email, message } = body;
 
     // Server-side validation — never trust the client alone
     if (!name || typeof name !== "string" || name.trim().length === 0) {
@@ -26,8 +26,7 @@ export async function POST(request: Request) {
     const { error } = await supabase.from("contact_messages").insert({
       name: name.trim(),
       email: email.trim(),
-      // Until the leads table exists, the practice is kept at the start of the message.
-      message: `${PRACTICES.includes(practice) ? `[${practice}] ` : ""}${message.trim()}`,
+      message: enquiryText(body),
     });
 
     if (error) {

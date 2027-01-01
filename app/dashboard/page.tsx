@@ -31,7 +31,7 @@ export default async function DashboardPage() {
   const firstName = (user.user_metadata?.full_name as string)?.split(" ")[0] || "there";
 
   return (
-    <div className="animate-fadeUp max-w-5xl mx-auto px-5 sm:px-8 py-12">
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12">
       <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-1">
         Dashboard
       </p>
@@ -97,7 +97,7 @@ export default async function DashboardPage() {
           {nextModule ? (
             <div
               className="rounded-2xl p-7 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
-              style={{ background: "linear-gradient(135deg, #16304E, #040A14)" }}
+              style={{ background: "#16304E" }}
             >
               <div>
                 <p className="text-navy-200 text-sm font-semibold uppercase tracking-wide mb-1">
@@ -117,7 +117,7 @@ export default async function DashboardPage() {
           ) : (
             <div
               className="rounded-2xl p-7 mb-10 text-center"
-              style={{ background: "linear-gradient(135deg, #16304E, #040A14)" }}
+              style={{ background: "#16304E" }}
             >
               <p className="text-white font-bold mb-1">All {totalCount} modules complete</p>
               <p className="text-navy-200 text-sm">
@@ -143,7 +143,7 @@ export default async function DashboardPage() {
                       className="w-9 h-9 rounded-md flex items-center justify-center font-display font-semibold text-sm shrink-0"
                       style={
                         isDone
-                          ? { background: "linear-gradient(135deg, #1E3F66, #040A14)", color: "#fff", boxShadow: "0 4px 12px -3px rgba(30,63,102,0.5)" }
+                          ? { background: "#16304E", color: "#fff", boxShadow: "0 4px 12px -3px rgba(30,63,102,0.5)" }
                           : { background: "#F4F8FC", color: "#6A93BE" }
                       }
                     >

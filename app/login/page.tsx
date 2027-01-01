@@ -47,7 +47,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="animate-fadeUp max-w-md mx-auto px-5 py-16 sm:py-24">
+    <div className="max-w-md mx-auto px-5 py-16 sm:py-24">
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
         Welcome back
       </h1>
@@ -93,7 +93,7 @@ function LoginForm() {
           type="submit"
           disabled={loading}
           className="focus-ring btn-press w-full rounded-md disabled:opacity-60 text-white font-bold py-3"
-          style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 8px 22px -8px rgba(30,63,102,0.6)" }}
+          style={{ background: "#16304E" }}
         >
           {loading ? "Logging in..." : "Log in"}
         </button>

@@ -8,7 +8,7 @@ Work is on the local branch `build/mastermind-solutions`. Pushed for preview onl
 |---|---|
 | Upgrade: Next.js 14.2.5 to 16.5.3, React 19 | Done |
 | 1. Routes, redirects, shared menu and footer | Done |
-| 2. Solutions landing page at `/` | Built, waiting for the owner's reaction |
+| 2. Solutions landing page at `/` | Second design built, waiting for the owner's reaction |
 | 3. ScaleUp placeholder | Full page with a form, saved to `contact_messages` until the leads table exists (step 4) |
 | 5. Learning | Tutorials section done: join link, courses, lessons, files, videos. Enquiry form and emailed invites wait for step 4 |
 | 4, 6 to 10 | Not started |
@@ -38,7 +38,10 @@ Confirmed by the owner:
 
 Made during the build:
 
-- The public pages are built around working pieces in `components/live`, using real formulas from `lib/mechanics.ts`.
+- Second design (2027-01-01), after the owner rejected the first two: light pages, Schibsted Grotesk headings, one bronze accent (`#9F5116`), and a picture for each section that plays when reached (`components/scenes`). Pictures show their finished state without scripts.
+- From the playbook: `Magnetic`, `Story` and `SmoothScroll`, the `rise` scroll effect, unequal card grid, fluid type, and shared-picture page transitions.
+- Owner prefers short, plain messages and wording.
+- Hands-on pieces are in `components/live`, using real formulas from `lib/mechanics.ts`.
 - Sections are never hidden until a script runs. The old scroll fade left most of Learning, Simulation and About blank.
 - The testimonials, "250+" and "70%" were removed until the owner confirms them.
 

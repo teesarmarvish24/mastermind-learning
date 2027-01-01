@@ -23,21 +23,14 @@ const config: Config = {
           100: "#E4ECF6",
           50: "#F4F8FC",
         },
-        bronze: { DEFAULT: "#C98742", light: "#E9B27A", dark: "#8A5420" },
+        bronze: { light: "#E9B27A" },
+        accent: "#9F5116",
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       keyframes: {
-        driftA: {
-          "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "50%": { transform: "translate(40px,-30px) scale(1.08)" },
-        },
-        driftB: {
-          "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "50%": { transform: "translate(-50px,40px) scale(1.12)" },
-        },
         fadeUp: {
           from: { opacity: "0", transform: "translateY(22px)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -56,8 +49,6 @@ const config: Config = {
         },
       },
       animation: {
-        driftA: "driftA 14s ease-in-out infinite",
-        driftB: "driftB 16s ease-in-out infinite",
         fadeUp: "fadeUp 0.7s cubic-bezier(.16,.8,.3,1) both",
         fadeIn: "fadeIn 0.5s ease both",
         glowPulse: "glowPulse 4s ease-in-out infinite",
