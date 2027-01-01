@@ -10,9 +10,15 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 - [ ] The real WhatsApp group link for Ansys students (coming later).
 - [ ] Should current Ansys students and recordings move into this site?
 - [x] Enquiries go to the tutor’s own email. Set it as `OWNER_NOTIFY_EMAIL` in Vercel too.
-- [ ] Is hello@mastermindlearning.com a real inbox that you read? It is shown on the site.
-- [ ] Which domain do you want?
-- [ ] A Resend account (free), to send emails.
+- [ ] An email address you are happy to show on the site. hello@mastermindlearning.com was taken off, because you do not have that domain yet.
+- [ ] A domain. On hold until you have the money. The site uses https://mastermind-learning.vercel.app until then.
+- [ ] A Resend account (free), to send emails. This needs the domain first. **Until then, look for new enquiries yourself: Supabase, Table Editor, `leads`.**
+
+## To keep it safe
+
+- [ ] Turn on two-step verification for your Gmail, Supabase, Vercel and GitHub accounts.
+- [ ] In GitHub, turn on secret scanning and push protection for this repository.
+- [ ] In Supabase, check whether your plan includes backups, and turn on the leaked-password check if it is offered.
 
 ## To make the pages true
 
@@ -23,7 +29,7 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 - [ ] Read the fixes the diagnosis suggests (`lib/diagnosis.ts`). They are our wording.
 - [ ] Is SimScale taught as well as Ansys? The site mentions only Ansys.
 - [ ] May we describe the real fashion project? The clothing shop on the ScaleUp page is a labelled EXAMPLE.
-- [ ] Are the Instagram, LinkedIn and Twitter links in the footer yours?
+- [ ] What are your Instagram, LinkedIn and X addresses? The old links were never confirmed, so they were taken off.
 
 ## When you can
 

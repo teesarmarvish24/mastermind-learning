@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export const metadata: Metadata = { title: "Privacy | Mastermind Solutions", description: "What this website stores about you, why, and how to have it removed.", alternates: { canonical: "/privacy" } };
@@ -11,6 +12,7 @@ const PARTS: [string, string[]][] = [
   ["When you use the free tools", ["What you type into the study planner and grade calculator stays on your own device. So do assessment and diagnosis answers you have not sent yet. The other tools work on the page and store nothing."]],
   ["Cookies", ["We use cookies only to keep you logged in. There are no advertising or tracking cookies. Lesson videos are played from YouTube, Vimeo or Google Drive, which may set their own."]],
   ["Who holds the data", ["Our database is run by Supabase and our website by Vercel. We do not sell your details to anyone."]],
+  ["How long we keep it", ["We keep messages and accounts until you ask us to delete them, or until we no longer need them to help you."]],
   ["Seeing or removing your details", ["Write to us and we’ll send you what we hold, correct it or delete it."]],
 ];
 
@@ -20,7 +22,7 @@ export default function PrivacyPage() {
       <h1 className="title-page">Privacy</h1>
       <div className="panel mt-8 max-w-[52rem] space-y-9">
         {PARTS.map(([title, lines]) => <section key={title}><h2 className="title-small">{title}</h2>{lines.map((l) => <p key={l} className="text-lg leading-relaxed mt-2">{l}</p>)}</section>)}
-        <p className="text-lg">Email: <a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link">{CONTACT_EMAIL}</a></p>
+        <p className="text-lg">{CONTACT_EMAIL ? <>Email: <a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link">{CONTACT_EMAIL}</a></> : <Link href="/contact" className="focus-ring plain-link">Write to us</Link>}</p>
       </div>
     </div>
   );

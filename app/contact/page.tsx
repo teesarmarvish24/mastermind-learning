@@ -12,7 +12,7 @@ export default function ContactPage() {
       <div className="enter self-start">
         <h1 className="title-hero">Contact <em>us</em></h1>
         <p className="text-xl leading-relaxed mt-6 max-w-[28rem]">Choose what your message is about and we’ll pass it to the right team. You get a reference number when it is saved.</p>
-        <p className="text-lg mt-6">Or write to<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link">{CONTACT_EMAIL}</a></p>
+        {CONTACT_EMAIL && <p className="text-lg mt-6">Or write to<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link">{CONTACT_EMAIL}</a></p>}
       </div>
       <div className="panel text-navy-950"><LeadForm /></div>
     </section></div>

@@ -25,6 +25,7 @@ export const PLACES: Place[] = [
   { name: "About us", about: "How Mastermind started", href: "/about", words: "who founder story company" },
   { name: "Contact", about: "Send us a message", href: "/contact", words: "email phone whatsapp help talk" },
   { name: "Privacy", about: "What we keep and why", href: "/privacy", words: "data cookies delete" },
+  { name: "Terms", about: "The rules for using this site", href: "/terms", words: "conditions rules agreement" },
 ];
 
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]+/g, "");

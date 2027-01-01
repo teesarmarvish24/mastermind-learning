@@ -2,7 +2,7 @@
 
 ## Where things stand
 
-Work is on the local branch `build/mastermind-solutions`. Pushed for preview only; `main` is untouched.
+`main` is what Vercel puts live at https://mastermind-learning.vercel.app. Work happens on `build/mastermind-solutions`.
 
 | Step | State |
 |---|---|
@@ -15,12 +15,12 @@ Work is on the local branch `build/mastermind-solutions`. Pushed for preview onl
 | 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added. Business accounts: ten-question diagnosis, to-do list, orders, numbers, advice |
 | 7. Simulation Mastery | Done. Synced with the ANSYS-TUTORIAL-LMS repo and taken into this app. Beam and first mesh layer calculators added |
 | 8. Design pass | Real logos, serif type, and a 3D object from each logo. Waiting for the owner’s view |
-| 9. Security pass | Headers done. `SECURITY-STATUS.md`, Upstash limits and `launch-check.mjs` still to do |
-| 10. Handover | README rewritten. Final pass still to do |
+| 9. Security pass | Done. Results and what is left for the owner: `SECURITY-STATUS.md` |
+| 10. Handover | Done |
 
 ## Next action
 
-Step 9. Then connect email when the owner sends the keys.
+Nothing until the owner has a domain (on hold for about two months from 2027-01-01, for cost). Then: set `NEXT_PUBLIC_SITE_URL`, connect Resend, turn on email confirmation, and set `CONTACT_EMAIL`. Prices and the WhatsApp link can come at any time.
 
 ## Decisions
 
@@ -46,7 +46,13 @@ Confirmed by the owner:
 - Tutor account: the address the owner gave in chat. Never grant the role by email in code: sign-up does not confirm addresses.
 - Three plans for students and businesses. Free is blocked from videos and from anything marked higher. The ten-question diagnosis is open to every plan.
 
+- No domain yet: the site runs on Vercel’s free address and email sending waits.
+
 Made during the build:
+
+- The footer and contact page no longer show hello@mastermindlearning.com or the social links: the owner does not have that domain and has not confirmed the accounts. Set them in `lib/site-config.ts`.
+- Enquiry limit for each visitor is kept in the server’s memory instead of Upstash, which needs another account. The database limits back it up.
+- Migration 012 removes unused database rights. See “Known problems” for whether it is applied.
 
 - Plans (migrations 009 to 011): a person has one plan for tutorials and another for Ansys. Anyone with an account is on Free. There is no payment provider and no price yet, so people ask for a plan and the owner approves it at `/tutorials/manage` after payment. Locked lessons show their title and plan only; the database never returns their notes, files or video address.
 - The Ansys site’s modules, requests, assessments (timed, mixed marking, one paper each), watch time and WhatsApp link (`ANSYS_WHATSAPP_GROUP_URL`) are in this app. Its students and recordings are not moved. Its “50+ hours” claim is left out until confirmed.
@@ -92,6 +98,6 @@ Made during the build:
 - `/forgot-password` works, but Supabase only sends a few emails an hour until custom SMTP is connected.
 - Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
 - The owner login has no second factor (Launch Shield A5): open.
-- Supabase advises tidying `handle_new_user` (search_path and execute rights): step 9.
+- Migration 012 is written and tested but not yet applied to the live project.
 - No enquiry has been sent through the live database yet. The same path is tested on the stand-in.
-- A person could still send enquiries from many email addresses. An address limit by network needs Upstash (step 9).
+- Until email is connected, nobody is alerted to a new enquiry. The owner must look in the `leads` table in Supabase.

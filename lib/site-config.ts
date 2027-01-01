@@ -6,13 +6,11 @@ export const ANSYS_LMS_URL =
 
 export const ANSYS_LMS_LOGIN_URL = `${ANSYS_LMS_URL}/login`;
 
-export const SOCIAL_LINKS = {
-  instagram: "https://instagram.com/mastermindlearning",
-  linkedin: "https://linkedin.com/company/mastermindlearning",
-  twitter: "https://twitter.com/mastermindlearn",
-};
+/** Shown in the footer, such as ["Instagram", "https://instagram.com/your-name"]. Add only accounts the owner has confirmed. */
+export const SOCIAL_LINKS: [string, string][] = [];
 
-export const CONTACT_EMAIL = "hello@mastermindlearning.com";
+/** A public inbox the owner reads. Empty until there is one: the site then points to the contact form instead. */
+export const CONTACT_EMAIL = "";
 
 /** The PERRIO course. Set `open` to true to launch it: the modules are built and waiting. */
 export const PERRIO = { title: "How to Really Learn and Become an A‑Grade Student", open: false };

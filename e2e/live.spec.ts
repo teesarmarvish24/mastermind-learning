@@ -48,6 +48,10 @@ test("the server refuses bad enquiries before saving anything", async ({ request
   const good = { form: "general", name: "A", email: "a@example.com", message: "Hello there", practice: "Learning", page: "/" };
   expect(await Promise.all([send({ ...good, email: "no" }), send({ ...good, status: "closed" }), send({ ...good, website: "x" }), send({ ...good, message: "x".repeat(25_000) })])).toEqual([400, 400, 400, 413]);
   expect((await request.post("/api/contact", { form: { name: "A" } })).status()).toBe(415);
+  expect((await request.post("/api/contact", { data: good, headers: { origin: "https://evil.example" } })).status()).toBe(403);
+  const codes: number[] = [];
+  for (let i = 0; i < 20; i++) codes.push((await request.post("/api/contact", { data: { ...good, email: "no" }, headers: { "x-vercel-forwarded-for": `test-${process.pid}` } })).status());
+  expect(codes).toEqual([...Array(10).fill(400), ...Array(10).fill(429)]);
   expect((await request.get("/api/cron/outbox")).status()).toBe(401);
 });
 

@@ -15,7 +15,7 @@ for (const path of ["/dashboard", "/modules", "/modules/encoding", "/tutorials",
   });
 }
 
-for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/privacy", "/learning/planner", "/learning/grades", "/scaleup/check", "/scaleup/delivery-dates", "/simulation-mastery/beam", "/simulation-mastery/first-layer", "/login", "/signup", "/business/login", "/business/signup", "/forgot-password", "/reset-password", "/plans/learning", "/plans/simulation", "/plans/scaleup", "/join/not-a-real-code"]) {
+for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/privacy", "/terms", "/learning/planner", "/learning/grades", "/scaleup/check", "/scaleup/delivery-dates", "/simulation-mastery/beam", "/simulation-mastery/first-layer", "/login", "/signup", "/business/login", "/business/signup", "/forgot-password", "/reset-password", "/plans/learning", "/plans/simulation", "/plans/scaleup", "/join/not-a-real-code"]) {
   test(`${path} loads, fits the screen and has no dead links`, async ({ page, request }, info) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
