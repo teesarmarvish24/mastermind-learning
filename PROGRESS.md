@@ -58,7 +58,7 @@ Made during the build:
 
 - Third design (2027-01-01): photos, plain wording and a moving background (`components/backdrop`), approved for the homepage and carried to all pages. It rests for reduced motion, can be paused in the footer, and stops when the tab is hidden. This replaces the two earlier designs described below; `components/scenes`, `components/live`, `Magnetic` and `Story` are gone.
 - Enquiries go in through the database function `submit_lead`, because there is no service role key. It limits each address to 5 an hour and the whole site to 200 an hour. Queued emails hold only the kind of email, so nobody can queue their own text.
-- Migrations 004, 005 and 008 are applied to the live project. 009, 010 and 011 are NOT applied yet: the portal and business pages need them. They wait for the owner’s approval. 006 and 007 are kept free for Document 2.
+- Migrations 004, 005 and 008 are applied to the live project. 009, 010 and 011 were applied on 2027-01-01 with the owner’s approval. 006 and 007 are kept free for Document 2.
 - Students never receive quiz answers before marking: the column cannot be read, and the database does the marking.
 - `npm run test:portal` uses a stand-in database (`e2e-portal/local-supabase.mjs`). It does not cover file uploads or real email.
 - The content security policy allows inline scripts, because Next.js needs them without per-request nonces.
