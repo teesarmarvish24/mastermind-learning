@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import LogoutButton from "./LogoutButton";
 import { ANSYS_LMS_LOGIN_URL } from "@/lib/site-config";
+import { VERTICALS, verticalForPath } from "@/lib/verticals";
 
-const NAV_LINKS = [{ label: "Home", href: "/" }];
-
-const PROGRAMME_LINKS = [
-  { label: "Ansys Simulation Mastery", href: "/ansys-simulation-mastery" },
-  { label: "Mastermind", href: "/mastermind" },
+const NAV_LINKS = [
+  ...VERTICALS.map(({ label, href }) => ({ label, href: href as string })),
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
+
+const MARKETING_PATHS = ["/", ...NAV_LINKS.map((l) => l.href)];
 
 export default function NavbarClient({
   hasLogo,
@@ -23,13 +25,10 @@ export default function NavbarClient({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [programmesOpen, setProgrammesOpen] = useState(false);
   const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const vertical = verticalForPath(pathname || "/");
 
-  const isMarketingPage = ["/", "/mastermind", "/ansys-simulation-mastery", "/about", "/contact"].includes(
-    pathname || ""
-  );
+  const isMarketingPage = MARKETING_PATHS.includes(pathname || "");
   const solid = scrolled || !isMarketingPage;
 
   useEffect(() => {
@@ -39,12 +38,11 @@ export default function NavbarClient({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the menus when the page changes.
+  // Close the menu when the page changes.
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
     setMobileOpen(false);
-    setProgrammesOpen(false);
   }
 
   useEffect(() => {
@@ -55,20 +53,9 @@ export default function NavbarClient({
   }, [mobileOpen]);
 
   useEffect(() => {
-    function onClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setProgrammesOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, []);
-
-  useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMobileOpen(false);
-        setProgrammesOpen(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -87,72 +74,30 @@ export default function NavbarClient({
       <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 focus-ring rounded-md link-fade">
           {hasLogo ? (
-            <Image src="/logo.png" alt="Mastermind Learning logo" width={34} height={34} className="object-contain" priority />
+            <Image src="/logo.png" alt="" width={34} height={34} className="object-contain" priority />
           ) : (
             <div
               style={{ width: 34, height: 34, background: "linear-gradient(135deg, #6A93BE, #1E3F66)" }}
               className="rounded-[9px] flex items-center justify-center text-white font-display font-bold text-sm"
             >
-              ML
+              M
             </div>
           )}
-          <span className="font-display font-semibold text-white text-base leading-none">
-            Mastermind Learning
+          <span className="leading-none">
+            <span className="block font-display font-semibold text-white text-base leading-none">
+              Mastermind Solutions
+            </span>
+            {vertical && <span className="block text-navy-200 text-xs mt-1">{vertical.label}</span>}
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((l) => (
             <Link key={l.href} href={l.href} className={linkCls}>
               {l.label}
             </Link>
           ))}
-
-          <div className="relative" ref={dropdownRef}>
-            <button
-              type="button"
-              onClick={() => setProgrammesOpen((v) => !v)}
-              aria-haspopup="true"
-              aria-expanded={programmesOpen}
-              className={`${linkCls} inline-flex items-center gap-1`}
-            >
-              Programmes
-              <svg
-                width="11"
-                height="11"
-                viewBox="0 0 12 12"
-                fill="none"
-                className={`transition-transform duration-200 ${programmesOpen ? "rotate-180" : ""}`}
-              >
-                <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {programmesOpen && (
-              <div
-                className="animate-fadeIn absolute left-0 top-full mt-2 w-64 rounded-xl border border-white/10 bg-navy-950 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] p-2"
-                role="menu"
-              >
-                {PROGRAMME_LINKS.map((p) => (
-                  <Link
-                    key={p.href}
-                    href={p.href}
-                    role="menuitem"
-                    className="focus-ring row-hover-dark block rounded-lg px-3.5 py-3 text-sm font-medium text-white/90 hover:text-white transition-colors"
-                  >
-                    {p.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <Link href="/about" className={linkCls}>
-            About
-          </Link>
-          <Link href="/contact" className={linkCls}>
-            Contact
-          </Link>
 
           <div className="ml-2 flex items-center gap-2">
             {user ? (
@@ -160,7 +105,7 @@ export default function NavbarClient({
                 <Link href="/dashboard" className={linkCls}>
                   Dashboard
                 </Link>
-                <Link href="/modules" className={linkCls}>
+                <Link href="/modules" className={`${linkCls} hidden xl:block`}>
                   Modules
                 </Link>
                 <LogoutButton variant="dark" />
@@ -181,7 +126,7 @@ export default function NavbarClient({
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="focus-ring md:hidden relative w-10 h-10 flex items-center justify-center text-white"
+          className="focus-ring lg:hidden relative w-10 h-10 flex items-center justify-center text-white"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -211,31 +156,21 @@ export default function NavbarClient({
       {/* Mobile full-screen overlay */}
       <div
         id="mobile-menu"
-        className={`md:hidden fixed inset-0 top-16 bg-navy-950 transition-all duration-300 ease-out ${
+        className={`lg:hidden fixed inset-0 top-16 bg-navy-950 transition-all duration-300 ease-out ${
           mobileOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"
         }`}
       >
         <div className="flex flex-col px-6 py-8 gap-1 h-full overflow-y-auto">
-          <Link href="/" onClick={() => setMobileOpen(false)} className="focus-ring text-white text-lg font-medium py-4 border-b border-white/10">
-            Home
-          </Link>
-          <p className="text-white/40 text-xs font-semibold uppercase tracking-wider pt-5 pb-1">Programmes</p>
-          {PROGRAMME_LINKS.map((p) => (
+          {NAV_LINKS.map((l) => (
             <Link
-              key={p.href}
-              href={p.href}
+              key={l.href}
+              href={l.href}
               onClick={() => setMobileOpen(false)}
               className="focus-ring text-white text-lg font-medium py-4 border-b border-white/10"
             >
-              {p.label}
+              {l.label}
             </Link>
           ))}
-          <Link href="/about" onClick={() => setMobileOpen(false)} className="focus-ring text-white text-lg font-medium py-4 border-b border-white/10">
-            About
-          </Link>
-          <Link href="/contact" onClick={() => setMobileOpen(false)} className="focus-ring text-white text-lg font-medium py-4 border-b border-white/10">
-            Contact
-          </Link>
 
           <div className="mt-6 flex flex-col gap-3">
             {user ? (
@@ -256,7 +191,7 @@ export default function NavbarClient({
                   onClick={() => setMobileOpen(false)}
                   className="focus-ring btn-press text-center rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
                 >
-                  Log in — Mastermind
+                  Log in — Learning
                 </Link>
                 <a
                   href={ANSYS_LMS_LOGIN_URL}
@@ -264,7 +199,7 @@ export default function NavbarClient({
                   className="focus-ring btn-press text-center rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
                   style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
                 >
-                  Log in — Ansys Simulation Mastery
+                  Log in — Simulation Mastery
                 </a>
               </>
             )}

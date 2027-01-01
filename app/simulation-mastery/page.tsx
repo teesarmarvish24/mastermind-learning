@@ -110,7 +110,7 @@ export default function AnsysProgrammePage() {
         className="relative overflow-hidden px-5 sm:px-8 -mt-16"
         style={{
           background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          padding: "156px 0 110px",
+          paddingBlock: "156px 110px",
         }}
       >
         <div className="blob animate-driftA" style={{ width: 420, height: 420, background: "#2B5483", top: -120, left: "8%", opacity: 0.35 }} />

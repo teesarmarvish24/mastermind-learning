@@ -42,7 +42,7 @@ export default function AboutPage() {
         className="relative overflow-hidden px-5 sm:px-8 -mt-16"
         style={{
           background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          padding: "156px 0 100px",
+          paddingBlock: "156px 100px",
         }}
       >
         <div className="blob animate-driftA" style={{ width: 380, height: 380, background: "#2B5483", top: -110, left: "10%", opacity: 0.32 }} />
@@ -139,14 +139,14 @@ export default function AboutPage() {
           </h2>
           <div className="flex flex-wrap gap-4 justify-center mt-6">
             <Link
-              href="/ansys-simulation-mastery"
+              href="/simulation-mastery"
               className="focus-ring btn-press inline-block rounded-[9px] text-white font-bold px-8 py-4 text-[15px]"
               style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 10px 30px -10px rgba(30,63,102,0.7)" }}
             >
               Ansys Simulation Mastery
             </Link>
             <Link
-              href="/mastermind"
+              href="/learning"
               className="focus-ring btn-press inline-block rounded-[9px] text-navy-950 font-bold px-8 py-4 text-[15px] border-[1.5px] border-navy-200"
             >
               Mastermind (PERRIO)

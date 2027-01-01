@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ANSYS_LMS_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site-config";
+import { VERTICALS } from "@/lib/verticals";
 
 const SITE_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Ansys Simulation Mastery", href: "/ansys-simulation-mastery" },
-  { label: "Mastermind", href: "/mastermind" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -18,21 +17,33 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <div className="flex items-center gap-2.5 mb-3">
             <div
               style={{ width: 30, height: 30, background: "linear-gradient(135deg, #6A93BE, #1E3F66)" }}
               className="rounded-[8px] flex items-center justify-center text-white font-display font-bold text-xs"
             >
-              ML
+              M
             </div>
-            <span className="font-display font-semibold text-white text-base">Mastermind Learning</span>
+            <span className="font-display font-semibold text-white text-base">Mastermind Solutions</span>
           </div>
           <p className="text-navy-300 text-sm leading-relaxed max-w-xs">
-            One brand, two paths — Ansys Simulation Mastery for engineers, Mastermind (PERRIO)
-            for students who want to learn how to learn.
+            One practice-first method, applied to learning, business systems and engineering simulation.
           </p>
+        </div>
+
+        <div>
+          <p className="text-white font-semibold text-sm mb-4">Part of Mastermind Solutions</p>
+          <ul className="space-y-2.5">
+            {VERTICALS.map((v) => (
+              <li key={v.href}>
+                <Link href={v.href} className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
+                  {v.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
@@ -49,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="text-white font-semibold text-sm mb-4">Programmes</p>
+          <p className="text-white font-semibold text-sm mb-4">Student access</p>
           <ul className="space-y-2.5">
             <li>
               <a
@@ -58,17 +69,17 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors"
               >
-                Ansys LMS login
+                Simulation Mastery login
               </a>
             </li>
             <li>
               <Link href="/login" className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                Mastermind login
+                Learning login
               </Link>
             </li>
             <li>
               <Link href="/signup" className="focus-ring link-fade text-navy-300 hover:text-white text-sm transition-colors">
-                Mastermind sign up
+                Learning sign up
               </Link>
             </li>
           </ul>
@@ -101,7 +112,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-navy-400">
-          <p>&copy; {new Date().getFullYear()} Mastermind Learning. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Mastermind Solutions. All rights reserved.</p>
         </div>
       </div>
     </footer>

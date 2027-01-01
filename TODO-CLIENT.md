@@ -35,3 +35,10 @@ answered in `docs/Brand-and-Business-Information-Form.md`.
 
 This file is updated as answers come in via the intake form, and as new
 placeholders get introduced during the build.
+
+## Added during the build
+
+- [ ] Are the homepage testimonials from real people who agreed to be quoted?
+- [ ] Are the "250+" and "70%" figures on the Learning page accurate?
+- [ ] Should Learning have existing users? Its database is empty.
+- [ ] May a test account be created in the Learning database?

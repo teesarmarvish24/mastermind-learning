@@ -43,7 +43,7 @@ export default function ContactPage() {
         className="relative overflow-hidden px-5 sm:px-8 -mt-16"
         style={{
           background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          padding: "156px 0 80px",
+          paddingBlock: "156px 80px",
         }}
       >
         <div className="max-w-xl mx-auto relative">

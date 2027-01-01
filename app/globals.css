@@ -79,6 +79,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-bottom: 0.14em; /* room for the tails of g, p and y */
   background-size: 200% auto;
   animation: shimmer 6s linear infinite;
 }

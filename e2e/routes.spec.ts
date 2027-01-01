@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+for (const [from, to] of [["/mastermind", "/learning"], ["/ansys-simulation-mastery", "/simulation-mastery"]]) {
+  test(`${from} answers 301 to ${to}`, async ({ request }) => {
+    const reply = await request.get(`${from}?utm_source=x`, { maxRedirects: 0 });
+    expect(reply.status()).toBe(301);
+    expect(reply.headers().location).toBe(`${to}?utm_source=x`);
+  });
+}
+
+for (const path of ["/dashboard", "/modules", "/modules/encoding"]) {
+  test(`${path} asks a signed-out visitor to log in`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveURL(`/login?redirectedFrom=${encodeURIComponent(path)}`);
+  });
+}
+
+for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/login", "/signup"]) {
+  test(`${path} loads, fits the screen and has no dead links`, async ({ page, request }, info) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const heading = (await page.locator("h1").boundingBox())!;
+    expect(heading.x).toBeGreaterThanOrEqual(16);
+    const links = await page.locator('a[href^="/"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")!))]);
+    const dead = await Promise.all(links.map(async (l) => ((await request.get(l)).ok() ? null : l)));
+    expect(dead.filter(Boolean)).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.waitForTimeout(900); // let the entrance animation finish
+    await page.screenshot({ path: info.outputPath("screen.png") });
+  });
+}
+
+test("the menu reaches all three practices", async ({ page, isMobile }, info) => {
+  const phone = isMobile || info.project.name === "phone";
+  for (const [label, path] of [["Learning", "/learning"], ["ScaleUp", "/scaleup"], ["Simulation Mastery", "/simulation-mastery"]]) {
+    await page.goto("/");
+    if (phone) await page.getByRole("button", { name: "Open menu" }).click();
+    await page.locator("header").getByRole("link", { name: label, exact: true }).locator("visible=true").click();
+    await expect(page).toHaveURL(path);
+    await expect(page.locator("header").getByText(label, { exact: true }).locator("visible=true").first()).toBeVisible();
+  }
+});

@@ -35,7 +35,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 
 const PROGRAMMES = [
   {
-    href: "/ansys-simulation-mastery",
+    href: "/simulation-mastery",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <path d="M4 18L9 8l4 7 3-5 4 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -52,7 +52,7 @@ const PROGRAMMES = [
     ],
   },
   {
-    href: "/mastermind",
+    href: "/learning",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <path
@@ -140,7 +140,6 @@ const TESTIMONIALS = [
 ];
 
 export default function HomePage() {
-
   return (
     <div>
       {/* HERO */}
@@ -148,7 +147,7 @@ export default function HomePage() {
         className="relative overflow-hidden px-5 sm:px-8 -mt-16"
         style={{
           background: "radial-gradient(120% 100% at 50% -10%, #16304E 0%, #040A14 55%, #040A14 100%)",
-          padding: "156px 0 120px",
+          paddingBlock: "156px 120px",
         }}
       >
         <div
@@ -175,14 +174,14 @@ export default function HomePage() {
           </p>
           <div className="animate-fadeUp mt-9 flex flex-wrap gap-4 justify-center" style={{ animationDelay: "240ms" }}>
             <Link
-              href="/ansys-simulation-mastery"
+              href="/simulation-mastery"
               className="focus-ring btn-press rounded-[9px] bg-white text-navy-950 font-bold px-8 py-4 text-[15px]"
               style={{ boxShadow: "0 8px 24px -8px rgba(0,0,0,0.4)" }}
             >
               Explore Ansys Simulation Mastery
             </Link>
             <Link
-              href="/mastermind"
+              href="/learning"
               className="focus-ring btn-press rounded-[9px] text-white font-medium px-8 py-4 text-[15px]"
               style={{ background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.22)" }}
             >
@@ -303,14 +302,14 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
-              href="/ansys-simulation-mastery"
+              href="/simulation-mastery"
               className="focus-ring btn-press inline-block rounded-[9px] text-white font-bold px-9 py-4 text-[15px]"
               style={{ background: "linear-gradient(135deg, #1E3F66, #040A14)", boxShadow: "0 10px 30px -10px rgba(30,63,102,0.7)" }}
             >
               Ansys Simulation Mastery
             </Link>
             <Link
-              href="/mastermind"
+              href="/learning"
               className="focus-ring btn-press inline-block rounded-[9px] text-navy-950 font-bold px-9 py-4 text-[15px] border-[1.5px] border-navy-200"
             >
               Mastermind (PERRIO)
