@@ -4,12 +4,14 @@ import { startTransition, useActionState, useRef } from "react";
 import type { FormState } from "./actions";
 
 /** A form that saves through a server action, then says whether it worked. */
-export default function ActionForm({ action, label, quiet = false, clear = false, className, children }: {
+export default function ActionForm({ action, label, quiet = false, clear = false, done = "Saved.", className, children }: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
   label: string;
   quiet?: boolean;
   /** Empty the form after saving, for forms that add something new. */
   clear?: boolean;
+  /** What to say once it has saved. */
+  done?: string;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -33,12 +35,12 @@ export default function ActionForm({ action, label, quiet = false, clear = false
       {children}
       <button
         disabled={busy}
-        className={`focus-ring rounded-md text-sm font-semibold disabled:opacity-60 ${quiet ? "px-2 py-2 text-navy-600 underline" : "btn-press bg-navy-800 text-white px-5 py-2.5"}`}
+        className={`focus-ring font-semibold disabled:opacity-60 ${quiet ? "min-h-11 px-2 py-2 text-navy-700 underline" : "btn btn-navy"}`}
       >
         {busy ? "Saving…" : label}
       </button>
       <p role="status" className={`text-sm ${state.error ? "text-red-700" : "text-navy-600"}`}>
-        {state.error ?? (state.saved && !quiet && !busy ? "Saved." : "")}
+        {state.error ?? (state.saved && !quiet && !busy ? done : "")}
       </p>
     </form>
   );

@@ -1,19 +1,21 @@
 import Link from "next/link";
 import ProgressBar from "@/components/ProgressBar";
 import Timetable from "@/components/Timetable";
-import { learningVisitor, loadClasses, loadDone } from "@/lib/learning";
+import { learningVisitor, loadClasses, loadDone, loadOutline } from "@/lib/learning";
+import { PLAN_NAMES } from "@/lib/plans";
 import { PERRIO } from "@/lib/site-config";
 import { modules } from "@/lib/modules-data";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const { supabase, user, role } = await learningVisitor("/dashboard");
-  const [{ data: progress }, { data, error }, classes, done] = await Promise.all([
+  const { supabase, user, role, plans } = await learningVisitor("/dashboard");
+  const [{ data: progress }, { data, error }, classes, done, lessons] = await Promise.all([
     supabase.from("user_progress").select("module_slug, completed, completed_at").eq("user_id", user.id),
-    supabase.from("courses").select("id, title, course_lessons(id)").eq("published", true).order("created_at"),
-    role ? loadClasses(supabase) : [],
-    role ? loadDone(supabase, user.id) : new Set<string>(),
+    supabase.from("courses").select("id, title").eq("published", true).order("created_at"),
+    loadClasses(supabase),
+    loadDone(supabase, user.id),
+    loadOutline(supabase),
   ]);
   if (error) throw new Error("Could not load courses", { cause: error });
   const courses = data ?? [];
@@ -37,29 +39,24 @@ export default async function DashboardPage() {
   return (
     <div className="wrap py-10 lg:py-14">
       <h1 className="title-big mb-8">Welcome back, {firstName}</h1>
-      {role && <section className="panel mb-8"><h2 className="title-mid mb-5">Live classes</h2><Timetable classes={classes} /></section>}
+      {classes.length > 0 && <section className="panel mb-8"><h2 className="title-mid mb-5">Live classes</h2><Timetable classes={classes} /></section>}
 
       <section className="panel mb-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-          <h2 className="title-mid">Tutorials</h2>
+          <h2 className="title-mid">My courses</h2>
           {role === "owner" && <Link href="/tutorials/manage" className="focus-ring text-navy-800 font-semibold underline">Manage tutorials</Link>}
+          {role !== "owner" && <p>Tutorials: <strong>{PLAN_NAMES[plans.learning]}</strong>. Ansys: <strong>{PLAN_NAMES[plans.simulation]}</strong>. <Link href="/plans/learning" className="focus-ring plain-link inline-block py-2 ml-2">See plans</Link></p>}
         </div>
         {courses.length ? (
           <ul className="divide-y divide-navy-200">
             {courses.map((c) => (
               <li key={c.id}>
-                <Link href={`/tutorials/${c.id}`} className="focus-ring grid sm:grid-cols-[1fr_16rem] gap-x-8 gap-y-2 py-5"><span className="font-semibold text-lg break-words min-w-0">{c.title}</span><ProgressBar done={c.course_lessons.filter((l) => done.has(l.id)).length} total={c.course_lessons.length} /></Link>
+                <Link href={`/tutorials/${c.id}`} className="focus-ring grid sm:grid-cols-[1fr_16rem] gap-x-8 gap-y-2 py-5"><span className="font-semibold text-lg break-words min-w-0">{c.title}</span><ProgressBar done={lessons.filter((l) => l.course_id === c.id && done.has(l.id)).length} total={lessons.filter((l) => l.course_id === c.id).length} /></Link>
               </li>
             ))}
           </ul>
-        ) : role ? (
-          <p className="text-navy-700">You&rsquo;re in. No course has been published yet, so check back soon.</p>
-        ) : (
-          <p className="text-navy-700 max-w-xl">
-            Enrolled in a tutorial? Open the join link your tutor sent you. To enrol,{" "}
-            <Link href="/contact" className="focus-ring underline font-semibold">send us a message</Link>.
-          </p>
-        )}
+        ) : <p className="text-navy-700">No course has been published yet, so check back soon.</p>}
+        <Link href="/tutorials" className="focus-ring btn btn-navy mt-6">Open my courses</Link>
       </section>
 
       <section className="panel mb-8">

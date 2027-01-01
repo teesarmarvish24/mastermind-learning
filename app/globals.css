@@ -130,3 +130,12 @@ dialog.finder::backdrop { background: rgba(3, 11, 32, 0.72); }
   *, ::before, ::after, ::backdrop { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 @media print { header, footer, .turn { display: none !important; } }
+
+/* Log-in photo: its edge follows the orange stroke of the logo */
+.auth-photo::before, .auth-photo > div { --cut: 0 0, 100% 0, 100% 78%, 0 100%; }
+.auth-photo::before { content: ""; position: absolute; inset: 0 0 -0.7rem; background: var(--flame); clip-path: polygon(var(--cut)); }
+.auth-photo > div { clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
+@media (min-width: 1024px) {
+  .auth-photo::before { inset: 0 0 0 -1.3rem; clip-path: polygon(40.4svh 0, 100% 0, 100% 100%, 0 100%); }
+  .auth-photo > div { clip-path: polygon(40.4svh 0, 100% 0, 100% 100%, 0 100%); }
+}

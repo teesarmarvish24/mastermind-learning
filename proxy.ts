@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PATHS = ["/dashboard", "/modules", "/tutorials"];
+const PROTECTED_PATHS = ["/dashboard", "/modules", "/tutorials", "/business"];
+const OPEN_PATHS = ["/business/login", "/business/signup"];
 
 /** Keeps the session fresh and sends signed-out visitors to /login. Each protected page checks again itself. */
 export async function proxy(request: NextRequest) {
@@ -28,10 +29,10 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+  const isProtected = !OPEN_PATHS.includes(path) && PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
   if (isProtected && !user) {
-    const redirectUrl = new URL("/login", request.url);
+    const redirectUrl = new URL(path.startsWith("/business") ? "/business/login" : "/login", request.url);
     redirectUrl.searchParams.set("redirectedFrom", path);
     const redirect = NextResponse.redirect(redirectUrl);
     for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);

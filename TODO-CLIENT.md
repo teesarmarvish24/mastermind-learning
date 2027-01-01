@@ -4,7 +4,11 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 
 ## To go live
 
-- [ ] Which email will you sign up with as the tutor?
+- [x] Tutor email: given in chat. Sign up with it on the site, then we make it the tutor account.
+- [ ] Prices for Basic and Premium Pro: tutorials, Ansys training and ScaleUp. Until then people ask for a plan and you email them the price.
+- [ ] How should people pay (bank transfer, Paystack)?
+- [ ] The real WhatsApp group link for Ansys students.
+- [ ] Should current Ansys students and recordings move into this site?
 - [ ] Which email should new enquiries be sent to?
 - [ ] Is hello@mastermindlearning.com a real inbox that you read? It is shown on the site.
 - [ ] Which domain do you want?
@@ -15,6 +19,8 @@ Draft answers to every question are in `docs/Brand-and-Business-Information-Form
 - [x] Years taught: 300, 400 and 500 level (`YEARS` in `lib/practices.ts`). Secondary school is a later phase.
 - [ ] Check the engineering notes in the 3D book (`components/stage/pages.ts`) and the three sample quiz questions (`components/SampleQuiz.tsx`). Swap in your own if you teach other subjects.
 - [ ] Do students really get recordings, notes and past questions after each class? The site says so.
+- [ ] Is “50+ hours” of Ansys training true? It was on the other Ansys site. We left it out.
+- [ ] Read the fixes the diagnosis suggests (`lib/diagnosis.ts`). They are our wording.
 - [ ] Is SimScale taught as well as Ansys? The site mentions only Ansys.
 - [ ] May we describe the real fashion project? The clothing shop on the ScaleUp page is a labelled EXAMPLE.
 - [ ] Are the Instagram, LinkedIn and Twitter links in the footer yours?

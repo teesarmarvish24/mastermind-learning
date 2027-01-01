@@ -4,7 +4,7 @@ import type { LiveClass } from "@/lib/learning";
 /** Coming classes, with the next one set out first. */
 export default function Timetable({ classes }: { classes: LiveClass[] }) {
   const next = classes.find((c) => !c.cancelled);
-  if (!classes.length) return <p className="text-navy-800">No live class is planned yet. Your tutor will add it here.</p>;
+  if (!classes.length) return <p className="text-navy-800">No live class is planned in your plan right now.</p>;
   return (
     <>
       {next && (

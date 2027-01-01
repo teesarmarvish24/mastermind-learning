@@ -11,9 +11,9 @@ Work is on the local branch `build/mastermind-solutions`. Pushed for preview onl
 | 2. Solutions landing page at `/` | Done, in the fourth design |
 | 3. ScaleUp and Simulation pages | Done as full pages, not placeholders |
 | 4. Enquiries | Saved with a reference and sorted. Email sending is written but not connected or tried: no Resend or service role key yet |
-| 5. Learning | Done: join links, courses, files, videos, timetable with calendar files, progress, notes, quizzes, questions, announcements. Emailed invites wait for Resend |
-| 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added |
-| 7. Simulation Mastery | Done. Beam and first mesh layer calculators added |
+| 5. Learning | Done: join links, courses, files, videos, timetable with calendar files, progress, notes, quizzes, questions, announcements, plans (Free, Basic, Premium Pro), plan requests, assessments, time spent. Emailed invites wait for Resend |
+| 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added. Business accounts: ten-question diagnosis, to-do list, orders, numbers, advice |
+| 7. Simulation Mastery | Done. Synced with the ANSYS-TUTORIAL-LMS repo and taken into this app. Beam and first mesh layer calculators added |
 | 8. Design pass | Real logos, serif type, and a 3D object from each logo. Waiting for the owner’s view |
 | 9. Security pass | Headers done. `SECURITY-STATUS.md`, Upstash limits and `launch-check.mjs` still to do |
 | 10. Handover | README rewritten. Final pass still to do |
@@ -43,13 +43,22 @@ Confirmed by the owner:
 - Tutoring is both live and self-paced.
 - The fashion case study is not confirmed, so it stays a labelled EXAMPLE.
 
+- Tutor account: the address the owner gave in chat. Never grant the role by email in code: sign-up does not confirm addresses.
+- Three plans for students and businesses. Free is blocked from videos and from anything marked higher. The ten-question diagnosis is open to every plan.
+
 Made during the build:
+
+- Plans (migrations 009 to 011): a person has one plan for tutorials and another for Ansys. Anyone with an account is on Free. There is no payment provider and no price yet, so people ask for a plan and the owner approves it at `/tutorials/manage` after payment. Locked lessons show their title and plan only; the database never returns their notes, files or video address.
+- The Ansys site’s modules, requests, assessments (timed, mixed marking, one paper each), watch time and WhatsApp link (`ANSYS_WHATSAPP_GROUP_URL`) are in this app. Its students and recordings are not moved. Its “50+ hours” claim is left out until confirmed.
+- ScaleUp staff (the same owner account) see diagnoses and to-do lists at `/business/manage`, and can ask the ten questions for a business. They cannot see orders.
+- Interview scoring is ours (`lib/diagnosis.ts`): 0 to 2 points for each of nine questions; the tenth names the limit.
+- The page-change stroke used to swallow quick second clicks. Now the last click wins.
 
 - Fourth design (2027-01-01) replaces the thin-line backgrounds and the sans headings. EB Garamond and Nunito Sans. Each logo's symbol is a 3D object (`components/stage`, three.js, loaded after the page): the M, a book, stairs, and a truss solved by `lib/truss.ts`. They pause from the footer, stay still for reduced motion, and fall back to `public/stills` without 3D. One slanted orange stroke is used for page changes, buttons and rows. Added site search, a start guide, an order reader and a sample quiz.
 
 - Third design (2027-01-01): photos, plain wording and a moving background (`components/backdrop`), approved for the homepage and carried to all pages. It rests for reduced motion, can be paused in the footer, and stops when the tab is hidden. This replaces the two earlier designs described below; `components/scenes`, `components/live`, `Magnetic` and `Story` are gone.
 - Enquiries go in through the database function `submit_lead`, because there is no service role key. It limits each address to 5 an hour and the whole site to 200 an hour. Queued emails hold only the kind of email, so nobody can queue their own text.
-- Migrations 004, 005 and 008 are applied to the live project. 006 and 007 are kept free for Document 2.
+- Migrations 004, 005 and 008 are applied to the live project. 009, 010 and 011 are NOT applied yet: the portal and business pages need them. They wait for the owner’s approval. 006 and 007 are kept free for Document 2.
 - Students never receive quiz answers before marking: the column cannot be read, and the database does the marking.
 - `npm run test:portal` uses a stand-in database (`e2e-portal/local-supabase.mjs`). It does not cover file uploads or real email.
 - The content security policy allows inline scripts, because Next.js needs them without per-request nonces.
@@ -81,7 +90,7 @@ Made during the build:
   progress saving always failed. Migration 002 fixed that.
 - No owner is set yet. After the owner signs up, set their role in the SQL editor:
   `insert into public.learning_members (user_id, role) select id, 'owner' from auth.users where email = '...' on conflict (user_id) do update set role = 'owner';`
-- There is no "forgot password" page. It needs custom SMTP in Supabase.
+- `/forgot-password` works, but Supabase only sends a few emails an hour until custom SMTP is connected.
 - Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
 - The owner login has no second factor (Launch Shield A5): open.
 - Supabase advises tidying `handle_new_user` (search_path and execute rights): step 9.

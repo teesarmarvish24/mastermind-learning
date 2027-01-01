@@ -4,7 +4,8 @@ import { defineConfig } from "@playwright/test";
 const site = "http://localhost:3200", database = "http://localhost:54329";
 export default defineConfig({
   testDir: "e2e-portal",
-  workers: 1,
+  fullyParallel: true,
+  workers: 2,
   timeout: 150_000,
   expect: { timeout: 20_000 },
   use: { baseURL: site, channel: "chrome", actionTimeout: 20_000, permissions: ["clipboard-read", "clipboard-write"] },

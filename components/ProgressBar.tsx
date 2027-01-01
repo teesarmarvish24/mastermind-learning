@@ -1,4 +1,5 @@
 export default function ProgressBar({ done, total }: { done: number; total: number }) {
+  if (!total) return <p className="text-navy-700">Lessons are being added</p>;
   return (
     <div>
       <p className="text-navy-800 tabular-nums">{done} of {total} lessons finished</p>

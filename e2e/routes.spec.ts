@@ -8,14 +8,14 @@ for (const [from, to] of [["/mastermind", "/learning"], ["/ansys-simulation-mast
   });
 }
 
-for (const path of ["/dashboard", "/modules", "/modules/encoding", "/tutorials", "/tutorials/manage"]) {
+for (const path of ["/dashboard", "/modules", "/modules/encoding", "/tutorials", "/tutorials/manage", "/business", "/business/orders", "/business/manage"]) {
   test(`${path} asks a signed-out visitor to log in`, async ({ page }) => {
     await page.goto(path);
-    await expect(page).toHaveURL(`/login?redirectedFrom=${encodeURIComponent(path)}`);
+    await expect(page).toHaveURL(`${path.startsWith("/business") ? "/business" : ""}/login?redirectedFrom=${encodeURIComponent(path)}`);
   });
 }
 
-for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/privacy", "/learning/planner", "/learning/grades", "/scaleup/check", "/scaleup/delivery-dates", "/simulation-mastery/beam", "/simulation-mastery/first-layer", "/login", "/signup", "/join/not-a-real-code"]) {
+for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/privacy", "/learning/planner", "/learning/grades", "/scaleup/check", "/scaleup/delivery-dates", "/simulation-mastery/beam", "/simulation-mastery/first-layer", "/login", "/signup", "/business/login", "/business/signup", "/forgot-password", "/reset-password", "/plans/learning", "/plans/simulation", "/plans/scaleup", "/join/not-a-real-code"]) {
   test(`${path} loads, fits the screen and has no dead links`, async ({ page, request }, info) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -52,7 +52,7 @@ test("unknown pages say so, and the search files are right", async ({ page, requ
   await expect(page.getByRole("heading", { name: "We can’t find that page" })).toBeVisible();
   const map = await (await request.get("/sitemap.xml")).text();
   expect(map).toContain("/learning/planner<");
-  expect(map).not.toMatch(/dashboard|modules|tutorials/);
+  expect(map).not.toMatch(/dashboard|modules|tutorials|business/);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /tutorials");
   const headers = (await request.get("/")).headers();
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");

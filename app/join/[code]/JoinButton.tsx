@@ -8,10 +8,10 @@ export default function JoinButton({ code }: { code: string }) {
   return (
     <form action={submit}>
       <input type="hidden" name="code" value={code} />
-      <button disabled={busy} className="focus-ring btn-press w-full rounded-md bg-navy-800 disabled:opacity-60 text-white font-bold py-3">
-        {busy ? "Joining…" : "Join the tutorials"}
+      <button disabled={busy} className="focus-ring btn w-full disabled:opacity-60">
+        {busy ? "Joining…" : "Accept my place"}
       </button>
-      <p role="alert" className="text-sm text-red-700 mt-3">{problem}</p>
+      {problem && <p role="alert" className="answer bg-white text-red-800 font-semibold rounded-lg px-4 py-3 mt-3">{problem}</p>}
     </form>
   );
 }

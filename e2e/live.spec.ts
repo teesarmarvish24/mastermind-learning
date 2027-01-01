@@ -167,3 +167,14 @@ test("the beam answers to the handle, the keyboard and the slider", async ({ pag
   await page.getByRole("slider").fill("60");
   await expect(page.getByText(/Over the 275 MPa limit/)).toBeVisible();
 });
+
+test("a click made while the page is still changing is not lost", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const press = (href: string) => document.querySelector<HTMLAnchorElement>(`footer a[href="${href}"]`)!.click();
+    press("/about");
+    setTimeout(() => press("/contact"), 120);
+  });
+  await expect(page).toHaveURL("/contact");
+  await expect(page.locator(".turn")).toBeHidden();
+});

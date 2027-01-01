@@ -4,7 +4,6 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_
 export const ANSYS_LMS_URL =
   process.env.NEXT_PUBLIC_ANSYS_LMS_URL || "https://ansys-tutorial-lms.vercel.app";
 
-export const ANSYS_LMS_REQUEST_ACCESS_URL = `${ANSYS_LMS_URL}/request-access`;
 export const ANSYS_LMS_LOGIN_URL = `${ANSYS_LMS_URL}/login`;
 
 export const SOCIAL_LINKS = {

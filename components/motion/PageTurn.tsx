@@ -4,13 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useTransition } from "react";
 
 /** Addresses that give a file, so there is no page to open. */
-const FILES = /^\/(api|auth)\/|^\/tutorials\/class\//;
+const FILES = /^\/(api|auth)\/|^\/tutorials\/class\/|^\/business\/export$/;
 const AWAY = (x: number) => `translateX(${x}%) skewX(-22deg)`;
 
 /** The logo’s orange stroke crosses the screen between pages. Links, the address bar and Back work as they always do. */
 export default function PageTurn() {
   const router = useRouter(), path = usePathname(), [going, start] = useTransition();
-  const sheet = useRef<HTMLDivElement>(null), covered = useRef(false);
+  const sheet = useRef<HTMLDivElement>(null), covered = useRef(false), next = useRef<string | null>(null);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -18,14 +18,17 @@ export default function PageTurn() {
       if (!link?.href || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target || link.hasAttribute("download") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const to = new URL(link.href);
       if (to.origin !== location.origin || to.pathname === location.pathname || FILES.test(to.pathname)) return;
+      // While the stroke closes, the last link clicked wins. While it opens, a link works in the ordinary way
+      if (covered.current && next.current === null) return;
       e.preventDefault();
+      next.current = to.pathname + to.search + to.hash;
+      router.prefetch(next.current);
       if (covered.current) return;
       covered.current = true;
-      const href = to.pathname + to.search + to.hash, el = sheet.current!;
-      router.prefetch(href);
+      const el = sheet.current!;
       el.style.visibility = "visible";
       const shut = el.animate({ transform: [AWAY(-130), AWAY(0)] }, { duration: 300, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
-      const go = () => start(() => router.push(href));
+      const go = () => { const href = next.current!; next.current = null; start(() => router.push(href)); };
       shut.finished.then(go, go);
     };
     // Before React hears it, so the link does not open the page a second time

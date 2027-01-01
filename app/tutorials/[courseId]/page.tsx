@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import Link from "next/link";
+import AssessmentList from "@/components/AssessmentList";
+import PlanTag from "@/components/PlanTag";
 import ProgressBar from "@/components/ProgressBar";
 import Timetable from "@/components/Timetable";
-import { learningVisitor, loadClasses, loadCourse, loadDone } from "@/lib/learning";
+import { learningVisitor, loadAssessments, loadClasses, loadCourse, loadDone } from "@/lib/learning";
 
 export const metadata: Metadata = { title: "Course | Mastermind Learning", robots: { index: false } };
 
@@ -11,13 +13,13 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
   const { courseId } = await params;
   const { supabase, user, role } = await learningVisitor(`/tutorials/${courseId}`);
   const course = await loadCourse(supabase, courseId);
-  const [classes, done] = await Promise.all([loadClasses(supabase, course.id), loadDone(supabase, user.id)]);
-  const finished = course.lessons.filter((l) => done.has(l.id)).length;
+  const [classes, done, assessments] = await Promise.all([loadClasses(supabase, course.id), loadDone(supabase, user.id), loadAssessments(supabase, course.id)]);
+  const finished = course.lessons.filter((l) => done.has(l.id)).length, locked = course.lessons.filter((l) => !l.open).length;
 
   return (
     <div className="wrap py-10 lg:py-14">
       <div className="flex flex-wrap justify-between gap-4">
-        <Link href="/tutorials" className="focus-ring underline underline-offset-4 py-2">All tutorials</Link>
+        <Link href="/tutorials" className="focus-ring underline underline-offset-4 py-2">My courses</Link>
         {role === "owner" && <Link href={`/tutorials/manage/${course.id}`} className="focus-ring underline underline-offset-4 py-2">Edit this course</Link>}
       </div>
       <h1 className="title-big mt-3 break-words">{course.title}</h1>
@@ -29,16 +31,21 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
           <ol className="divide-y divide-navy-200 mt-5">
             {course.lessons.map((l, i) => (
               <li key={l.id}>
-                <Link href={`/tutorials/${course.id}/${l.id}`} className="focus-ring group grid grid-cols-[2.25rem_1fr] gap-4 py-4 items-center">
-                  <span className={`w-9 h-9 inline-flex items-center justify-center font-semibold ${done.has(l.id) ? "bg-navy-800 text-white" : "border border-navy-300"}`}>{done.has(l.id) ? <><Check aria-hidden="true" size={18} /><span className="sr-only">Finished</span></> : i + 1}</span>
+                <Link href={`/tutorials/${course.id}/${l.id}`} className="focus-ring group grid grid-cols-[2.25rem_1fr_auto] gap-4 py-4 items-center">
+                  <span className={`w-9 h-9 inline-flex items-center justify-center font-semibold ${done.has(l.id) ? "bg-navy-800 text-white" : l.open ? "border border-navy-300" : "bg-navy-100 text-navy-800"}`}>{done.has(l.id) ? <><Check aria-hidden="true" size={18} /><span className="sr-only">Finished</span></> : l.open ? i + 1 : <><Lock aria-hidden="true" size={16} /><span className="sr-only">Locked</span></>}</span>
                   <span className="min-w-0"><span className="font-semibold text-lg group-hover:underline underline-offset-4 break-words">{l.title}</span>{!l.published && <span className="text-sm text-navy-700 ml-3">draft</span>}
-                    <span className="block text-navy-700 text-sm">{[l.video_url && "Video", l.body && "Notes", l.lesson_files.length && `${l.lesson_files.length} ${l.lesson_files.length === 1 ? "file" : "files"}`].filter(Boolean).join(", ")}</span></span>
+                    <span className="block text-navy-700 text-sm">{[l.has_video && "Video", l.has_notes && "Notes", l.files && `${l.files} ${l.files === 1 ? "file" : "files"}`].filter(Boolean).join(", ")}</span></span>
+                  {!l.open && <PlanTag plan={l.plan} />}
                 </Link>
               </li>
             ))}
           </ol>
+          {locked > 0 && <p className="mt-6 pt-6 border-t border-navy-200 text-lg">{locked} {locked === 1 ? "lesson needs" : "lessons need"} a higher plan. <Link href={`/plans/${course.programme}`} className="focus-ring plain-link">See plans</Link></p>}
         </section>
-        <section className="panel"><h2 className="title-mid mb-5">Live classes</h2><Timetable classes={classes} /></section>
+        <div className="space-y-8">
+          <section className="panel"><h2 className="title-mid mb-5">Live classes</h2><Timetable classes={classes} /></section>
+          {assessments.length > 0 && <section className="panel"><h2 className="title-mid mb-2">Assessments</h2><AssessmentList items={assessments} /></section>}
+        </div>
       </div>
     </div>
   );

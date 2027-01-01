@@ -92,6 +92,7 @@ createServer(async (req, res) => {
       const user = (await db.query("select id, email, raw_user_meta_data as user_metadata from auth.users where id::text = $1", [idFrom(req)])).rows[0];
       return user ? reply(200, session(user).user) : reply(401, { code: 401, msg: "No session" });
     }
+    if (url.pathname === "/auth/v1/recover") return reply(200, {});
     if (url.pathname === "/auth/v1/logout") return reply(204);
     const rows = await rest(req, url, body);
     if (!req.headers.accept?.includes("vnd.pgrst.object")) return reply(200, rows);
