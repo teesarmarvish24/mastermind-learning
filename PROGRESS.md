@@ -40,6 +40,7 @@ Made during the build:
 
 - Second design (2027-01-01), after the owner rejected the first two: light pages, Schibsted Grotesk headings, one bronze accent (`#9F5116`), and a picture for each section that plays when reached (`components/scenes`). Pictures show their finished state without scripts.
 - From the playbook: `Magnetic`, `Story` and `SmoothScroll`, the `rise` scroll effect, unequal card grid, fluid type, and shared-picture page transitions.
+- The owner rejected the second design too ("AI slop"). Homepage is now photo-led and plain: no drawings, slogans or effects. Other pages keep the old look until the owner approves the homepage.
 - Owner prefers short, plain messages and wording.
 - Hands-on pieces are in `components/live`, using real formulas from `lib/mechanics.ts`.
 - Sections are never hidden until a script runs. The old scroll fade left most of Learning, Simulation and About blank.

@@ -94,11 +94,13 @@ body {
   .title-small { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.012em; }
   .lead { @apply text-navy-700 text-lg sm:text-xl leading-relaxed; text-wrap: pretty; }
   .tag { @apply text-accent font-semibold mb-3; }
-  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[3.25rem] px-7 rounded-lg bg-accent text-white font-bold border-2 border-accent; transition: transform var(--quick) var(--settle), background-color var(--quick), border-color var(--quick); }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[3.25rem] px-7 rounded-md bg-accent text-white font-bold border-2 border-accent; transition: transform var(--quick) var(--settle), background-color var(--quick), border-color var(--quick); }
   .btn:hover { background: #8A4512; border-color: #8A4512; }
   .btn:active { transform: scale(0.98); }
   .btn-plain { @apply bg-transparent text-navy-950 border-navy-300; }
   .btn-plain:hover { background: transparent; border-color: #9F5116; }
+  .btn-navy { @apply bg-navy-800 border-navy-800; }
+  .btn-navy:hover { background: #040A14; border-color: #040A14; }
   .btn-light { @apply bg-bronze-light text-navy-950 border-bronze-light; }
   .btn-light:hover { background: #fff; border-color: #fff; }
   .field { @apply block mt-2 w-full min-h-[3.25rem] bg-white text-navy-950 border-2 border-navy-300 rounded-lg px-4 py-3 font-normal; transition: border-color var(--quick); }

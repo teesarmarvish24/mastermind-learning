@@ -45,3 +45,9 @@ placeholders get introduced during the build.
 - [ ] Are the old homepage testimonials from real people who agreed to be quoted? (Taken off the site until confirmed.)
 - [ ] Are the "250+" and "70%" figures accurate? (Taken off the Learning page until confirmed.)
 - [ ] Which email will the Learning owner sign up with?
+
+## Photos
+
+The homepage photos are free stock photos from Pexels (numbers 5905709, 7679740 and 3862132), not your students, clients or staff.
+
+- [ ] Replace them with screenshots of a real online lesson, a real Ansys result and a real client, with permission.

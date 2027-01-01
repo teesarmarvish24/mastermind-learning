@@ -1,71 +1,66 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
-import Flow from "@/components/live/Flow";
 import LeadForm from "@/components/LeadForm";
-import Magnetic from "@/components/motion/Magnetic";
-import { Memory, Orders, Routing } from "@/components/scenes";
-import HeroStage from "@/components/scenes/HeroStage";
-import Method from "@/components/scenes/Method";
+import shop from "@/public/photos/clothing-shop.jpg";
+import engineer from "@/public/photos/engineer-screens.jpg";
+import lesson from "@/public/photos/online-lesson.jpg";
 
 export const metadata: Metadata = {
-  title: "Mastermind Solutions: learning, business systems and engineering simulation",
-  description: "We teach students how to learn, build systems that help businesses grow, and train engineers in simulation.",
+  title: "Mastermind Solutions: online tutorials, business systems and Ansys training",
+  description: "Online tutorials for students, order and payment systems for small businesses, and Ansys training for engineers.",
 };
 
-const More = ({ children }: { children: string }) => <span className="more">{children}<ArrowRight size={20} aria-hidden="true" /></span>;
+const TUTORIAL = [
+  ["Live lessons", "You join by video and can stop the tutor to ask a question."],
+  ["Recordings and notes", "Videos, notes and past questions stay in your account."],
+  ["Private access", "Your tutor sends you a link. Open it, sign up, and your course is there."],
+];
+const OTHERS = [
+  { name: "Mastermind ScaleUp", title: "For small businesses", text: "We set up how your business takes orders, confirms payments, plans the week and updates customers.", href: "/scaleup", link: "About ScaleUp", photo: shop, alt: "Two people working at a laptop in a clothing shop" },
+  { name: "Simulation Mastery", title: "For engineers", text: "Ansys training in structures, fluids and advanced solid mechanics. Live online classes with exercises.", href: "/simulation-mastery", link: "About Simulation Mastery", photo: engineer, alt: "A woman working at a desk with several computer screens" },
+];
 
 export default function HomePage() {
   return (
-    <>
-      <section><HeroStage /></section>
+    <div className="text-navy-950">
+      <section className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14 py-12 lg:py-20 self-center">
+          <h1 className="font-display font-bold text-[clamp(2.2rem,1.5rem+2.3vw,3.5rem)] leading-[1.08] tracking-[-0.025em]">Online tutorials with a tutor who answers your questions</h1>
+          <p className="text-lg text-navy-800 leading-relaxed mt-5 max-w-[30rem]">Join live lessons from home. Afterwards, the recordings, notes and past questions are in your account.</p>
+          <div className="flex flex-wrap gap-3 mt-8"><Link href="/learning#tutoring" className="btn btn-navy focus-ring">Ask about tutorials</Link><Link href="/login" className="btn btn-plain focus-ring">Student log in</Link></div>
+        </div>
+        <Image src={lesson} alt="A student taking notes during a video lesson on a laptop" preload sizes="(min-width: 1024px) 55vw, 100vw" className="w-full h-[300px] sm:h-[440px] lg:h-[calc(100svh-4rem)] lg:max-h-[760px] object-cover" />
+      </section>
 
-      <section className="bg-navy-50">
-        <div className="wrap section">
-          <h2 className="title-big max-w-[20ch] mb-10 lg:mb-14">Which one do you need?</h2>
-          <div className="grid lg:grid-cols-12 gap-5">
-            <Link id="learning" href="/learning" className="card rise lg:col-span-7 bg-white border border-navy-200">
-              <ViewTransition name="picture-learning" share="morph" default="none"><div className="p-5 sm:p-8 pb-0"><Memory className="h-[230px] sm:h-[330px]" /></div></ViewTransition>
-              <div className="p-6 sm:p-8"><h3 className="title-mid">Mastermind Learning</h3><p className="text-navy-700 text-lg mt-2 max-w-[46ch]">You forget most of a class within days. Practising at the right times keeps it. We teach you how, and tutor you through the year.</p><More>See Learning</More></div>
-            </Link>
-            <Link id="scaleup" href="/scaleup" className="card rise lg:col-span-5 bg-[#F6E6D6]">
-              <div className="p-6 sm:p-8 lg:pb-0 order-2 lg:order-1"><h3 className="title-mid">Mastermind ScaleUp</h3><p className="text-navy-800 text-lg mt-2">Orders hide in chats. We build the system that catches every one, so you can serve more customers.</p><More>See ScaleUp</More></div>
-              <ViewTransition name="picture-scaleup" share="morph" default="none"><div className="p-5 sm:p-8 order-1 lg:order-2 lg:mt-auto"><Orders className="h-[230px] sm:h-[300px]" /></div></ViewTransition>
-            </Link>
-            <Link id="simulation" href="/simulation-mastery" className="card rise lg:col-span-12 bg-navy-950 text-white lg:!grid lg:grid-cols-[5fr_7fr] lg:items-center">
-              <div className="p-6 sm:p-8 lg:p-12 order-2 lg:order-1"><h3 className="title-mid">Mastermind Simulation Mastery</h3><p className="text-navy-100 text-lg mt-2">See how air moves and where metal will break, before anything is built. We train you in Ansys and SimScale.</p><More>See Simulation Mastery</More></div>
-              <ViewTransition name="picture-simulation" share="morph" default="none"><div className="order-1 lg:order-2 h-[260px] sm:h-[360px]"><Flow className="h-full" /></div></ViewTransition>
-            </Link>
-          </div>
+      <section className="wrap py-16 lg:py-24 grid lg:grid-cols-[4fr_7fr] gap-8 lg:gap-16">
+        <h2 className="title-mid">How the tutorials work</h2>
+        <dl>
+          {TUTORIAL.map(([name, text]) => <div key={name} className="grid sm:grid-cols-[14rem_1fr] gap-x-8 gap-y-1 py-5 border-t border-navy-200 text-lg"><dt className="font-semibold">{name}</dt><dd className="text-navy-800">{text}</dd></div>)}
+        </dl>
+      </section>
+
+      <section className="wrap pb-16 lg:pb-24">
+        <h2 className="title-mid mb-8">We also work with businesses and engineers</h2>
+        <div className="grid md:grid-cols-2 gap-x-8 gap-y-14">
+          {OTHERS.map((o) => (
+            <article key={o.href}>
+              <Image src={o.photo} alt={o.alt} sizes="(min-width: 768px) 50vw, 100vw" className="w-full aspect-[3/2] object-cover" />
+              <p className="text-navy-700 mt-5">{o.name}</p>
+              <h3 className="title-small mt-1">{o.title}</h3>
+              <p className="text-navy-800 text-lg leading-relaxed mt-2 max-w-[34rem]">{o.text}</p>
+              <Link href={o.href} className="focus-ring inline-block py-2 mt-2 font-semibold underline underline-offset-4 decoration-navy-400 hover:decoration-navy-950">{o.link}</Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="bg-navy-50 border-t border-navy-200">
-        <div className="wrap pt-20 lg:pt-28 pb-10">
-          <h2 className="title-big max-w-[22ch]">Three subjects. One way of working.</h2>
-          <p className="lead mt-4 max-w-[40rem] mb-6 lg:mb-0">Students, business owners and engineers all go through the same three steps with us.</p>
-          <Method />
-        </div>
-      </section>
-
-      <section id="enquire" className="scroll-mt-16">
-        <div className="wrap section grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20">
-          <div>
-            <h2 className="title-big">Not sure which one you need?</h2>
-            <p className="lead mt-4 max-w-[30rem]">Tell us the problem. We’ll read it and send it to the right team.</p>
-            <Routing className="mt-10 max-w-md" />
-          </div>
+      <section id="enquire" className="bg-navy-50 scroll-mt-16">
+        <div className="wrap py-16 lg:py-24 grid lg:grid-cols-[4fr_7fr] gap-10 lg:gap-16">
+          <div><h2 className="title-mid">Send us a message</h2><p className="text-lg text-navy-800 mt-3">Tell us what you need help with. We’ll reply by email.</p></div>
           <LeadForm />
         </div>
       </section>
-
-      <section className="bg-navy-900 text-white">
-        <div className="wrap py-16 lg:py-20 flex flex-wrap items-center justify-between gap-8">
-          <h2 className="title-big max-w-[20ch]">You already do the hard work. Let’s make it count.</h2>
-          <Magnetic><a href="#enquire" className="btn btn-light focus-ring">Tell us what you need</a></Magnetic>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
