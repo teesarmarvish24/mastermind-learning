@@ -1,48 +1,33 @@
-import { NextResponse } from "next/server";
-import { enquiryText } from "@/lib/practices";
+import { after, NextResponse } from "next/server";
+import { routeLead } from "@/lib/leads/route";
+import { leadSchema } from "@/lib/leads/schema";
+import { sendQueued } from "@/lib/leads/send";
 import { createClient } from "@/lib/supabase/server";
 
+const MAX_BYTES = 20_000;
+const refuse = (error: string, status: number) => NextResponse.json({ error }, { status });
+
+/** Every enquiry form on the site posts here. */
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { name, email, message } = body;
+  // Asking for JSON means another website cannot post here with a plain form.
+  if (!request.headers.get("content-type")?.startsWith("application/json")) return refuse("Your message could not be read. Please try again.", 415);
+  const text = await request.text();
+  if (text.length > MAX_BYTES) return refuse("Your message is too long.", 413);
+  let body: unknown;
+  try { body = JSON.parse(text); } catch { return refuse("Your message could not be read. Please try again.", 400); }
+  const input = leadSchema.safeParse(body);
+  if (!input.success) return refuse(input.error.issues[0].code === "unrecognized_keys" || input.error.issues[0].path[0] === "website" ? "Your message could not be read. Please try again." : input.error.issues[0].message, 400);
 
-    // Server-side validation — never trust the client alone
-    if (!name || typeof name !== "string" || name.trim().length === 0) {
-      return NextResponse.json({ error: "Name is required." }, { status: 400 });
-    }
-    if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
-    }
-    if (!message || typeof message !== "string" || message.trim().length < 5 || message.length > 4000) {
-      return NextResponse.json(
-        { error: "Write between 5 and 4,000 characters." },
-        { status: 400 }
-      );
-    }
-
-    const supabase = await createClient();
-
-    const { error } = await supabase.from("contact_messages").insert({
-      name: name.trim(),
-      email: email.trim(),
-      message: enquiryText(body),
-    });
-
-    if (error) {
-      console.error("Supabase insert error:", error);
-      return NextResponse.json(
-        { error: "Could not save your message. Please try again." },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ success: true }, { status: 200 });
-  } catch (err) {
-    console.error("Contact API error:", err);
-    return NextResponse.json(
-      { error: "Unexpected error. Please try again." },
-      { status: 500 }
-    );
+  const lead = routeLead(input.data);
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("submit_lead", {
+    p_vertical: lead.vertical, p_name: lead.name, p_email: lead.email, p_phone: lead.phone, p_message: lead.message, p_meta: lead.meta, p_source_page: lead.source_page,
+  });
+  if (error?.message === "too_many") return refuse("We have had several messages from you in the last hour. Please try again later, or email us.", 429);
+  if (error) {
+    console.error("Enquiry not saved:", error.code);
+    return refuse("Your message was not saved. Please try again.", 500);
   }
+  after(() => sendQueued().catch((e) => console.error("Sending failed:", e instanceof Error ? e.message : "unknown")));
+  return NextResponse.json({ reference: data });
 }

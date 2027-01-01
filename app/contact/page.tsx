@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
-import { Routing } from "@/components/scenes";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Contact Mastermind Solutions", description: "Tell us what you need and we’ll send it to the right team." };
+export const metadata: Metadata = { title: "Contact | Mastermind Solutions", description: "Send a message to Mastermind Learning, ScaleUp or Simulation Mastery.", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   return (
-    <section>
-      <div className="wrap grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20 pt-10 pb-20 lg:py-20">
-        <div className="enter"><h1 className="title-hero">Tell us what you need.</h1><p className="lead mt-5 max-w-[30rem]">One message is enough. We’ll send it to the right team and reply by email.</p><Routing className="mt-10 max-w-md" /><p className="mt-8 text-navy-700">You can also write to<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring underline font-semibold text-navy-950">{CONTACT_EMAIL}</a></p></div>
-        <LeadForm />
+    <section className="wrap grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-16 py-12 lg:py-20">
+      <div className="enter clear self-start">
+        <h1 className="title-page">Contact us</h1>
+        <p className="text-lg leading-relaxed mt-5 max-w-[28rem]">Choose what your message is about and we’ll pass it to the right team. You get a reference number when it is saved.</p>
+        <p className="text-lg mt-6">Or write to<br /><a href={`mailto:${CONTACT_EMAIL}`} className="focus-ring plain-link">{CONTACT_EMAIL}</a></p>
       </div>
+      <div className="panel"><LeadForm /></div>
     </section>
   );
 }

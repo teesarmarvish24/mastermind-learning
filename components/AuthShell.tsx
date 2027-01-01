@@ -1,11 +1,4 @@
-import { Memory } from "@/components/scenes";
-
-/** Log-in and sign-up: the form beside a picture of what practice does. */
+/** Log-in and sign-up: the form on a plain panel over the moving background. */
 export default function AuthShell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="grid lg:grid-cols-2 lg:min-h-[calc(100svh-4rem)]">
-      <div className="hidden lg:flex flex-col justify-center bg-navy-50 px-16"><Memory className="w-full max-w-lg mx-auto" /><p className="title-mid max-w-lg mx-auto w-full mt-6">A little practice, often, keeps it in your head.</p></div>
-      <div className="self-center">{children}</div>
-    </div>
-  );
+  return <div className="px-5 py-12 lg:py-20 min-h-[calc(100svh-4rem)]"><div className="max-w-lg mx-auto bg-white border border-navy-200 [&>div]:py-10 sm:[&>div]:py-12">{children}</div></div>;
 }

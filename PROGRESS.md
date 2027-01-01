@@ -8,14 +8,19 @@ Work is on the local branch `build/mastermind-solutions`. Pushed for preview onl
 |---|---|
 | Upgrade: Next.js 14.2.5 to 16.5.3, React 19 | Done |
 | 1. Routes, redirects, shared menu and footer | Done |
-| 2. Solutions landing page at `/` | Second design built, waiting for the owner's reaction |
-| 3. ScaleUp placeholder | Full page with a form, saved to `contact_messages` until the leads table exists (step 4) |
-| 5. Learning | Tutorials section done: join link, courses, lessons, files, videos. Enquiry form and emailed invites wait for step 4 |
-| 4, 6 to 10 | Not started |
+| 2. Solutions landing page at `/` | Done, design approved by the owner |
+| 3. ScaleUp and Simulation pages | Done as full pages, not placeholders |
+| 4. Enquiries | Saved with a reference and sorted. Email sending is written but not connected or tried: no Resend or service role key yet |
+| 5. Learning | Done: join links, courses, files, videos, timetable with calendar files, progress, notes, quizzes, questions, announcements. Emailed invites wait for Resend |
+| 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added |
+| 7. Simulation Mastery | Done. Beam and first mesh layer calculators added |
+| 8. Design pass | Same look on every page, with a moving background for each part of the site |
+| 9. Security pass | Headers done. `SECURITY-STATUS.md`, Upstash limits and `launch-check.mjs` still to do |
+| 10. Handover | README rewritten. Final pass still to do |
 
 ## Next action
 
-Get the owner's reaction to the redesign, then bring the tutorial, login and dashboard screens to the same look, then step 4.
+Step 9. Then connect email when the owner sends the keys.
 
 ## Decisions
 
@@ -37,6 +42,13 @@ Confirmed by the owner:
 - The fashion case study is not confirmed, so it stays a labelled EXAMPLE.
 
 Made during the build:
+
+- Third design (2027-01-01): photos, plain wording and a moving background (`components/backdrop`), approved for the homepage and carried to all pages. It rests for reduced motion, can be paused in the footer, and stops when the tab is hidden. This replaces the two earlier designs described below; `components/scenes`, `components/live`, `Magnetic` and `Story` are gone.
+- Enquiries go in through the database function `submit_lead`, because there is no service role key. It limits each address to 5 an hour and the whole site to 200 an hour. Queued emails hold only the kind of email, so nobody can queue their own text.
+- Migrations 004, 005 and 008 are applied to the live project. 006 and 007 are kept free for Document 2.
+- Students never receive quiz answers before marking: the column cannot be read, and the database does the marking.
+- `npm run test:portal` uses a stand-in database (`e2e-portal/local-supabase.mjs`). It does not cover file uploads or real email.
+- The content security policy allows inline scripts, because Next.js needs them without per-request nonces.
 
 - Second design (2027-01-01), after the owner rejected the first two: light pages, Schibsted Grotesk headings, one bronze accent (`#9F5116`), and a picture for each section that plays when reached (`components/scenes`). Pictures show their finished state without scripts.
 - From the playbook: `Magnetic`, `Story` and `SmoothScroll`, the `rise` scroll effect, unequal card grid, fluid type, and shared-picture page transitions.
@@ -69,6 +81,5 @@ Made during the build:
 - Sign-up does not confirm email addresses. Turn that on once SMTP is connected.
 - The owner login has no second factor (Launch Shield A5): open.
 - Supabase advises tidying `handle_new_user` (search_path and execute rights): step 9.
-- The homepage testimonials and the "250+" and "70%" figures on `/learning` are unconfirmed.
-- The contact form has not been submitted on the live database since the fix; the database
-  rule is covered by a test.
+- No enquiry has been sent through the live database yet. The same path is tested on the stand-in.
+- A person could still send enquiries from many email addresses. An address limit by network needs Upstash (step 9).

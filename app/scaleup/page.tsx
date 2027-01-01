@@ -1,90 +1,64 @@
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
-import LeadForm from "@/components/LeadForm";
-import OrderRun from "@/components/live/OrderRun";
-import Magnetic from "@/components/motion/Magnetic";
-import Story from "@/components/motion/Story";
-import { Intake, Orders, Payment, Schedule, Stuck, Untangle, Updates } from "@/components/scenes";
+import Link from "next/link";
+import Enquire from "@/components/Enquire";
+import PageHero from "@/components/PageHero";
+import Rows from "@/components/Rows";
+import photo from "@/public/photos/packing-orders.jpg";
 
 export const metadata: Metadata = {
-  title: "ScaleUp: automation for growing businesses | Mastermind Solutions",
-  description: "Mastermind ScaleUp builds order, payment, scheduling and customer-messaging systems for small and mid-size businesses.",
+  title: "Order, payment and delivery systems for small businesses | Mastermind ScaleUp",
+  description: "Mastermind ScaleUp sets up order, payment, scheduling and customer-messaging systems for small and mid-size businesses.",
+  alternates: { canonical: "/scaleup" },
 };
 
-const JOBS = [
-  ["Fewer missed orders", "WhatsApp, Instagram and walk-in orders go into one list.", Intake, "lg:col-span-7"],
-  ["Payments that match", "Each transfer is joined to its order. Odd ones are flagged for you.", Payment, "lg:col-span-5"],
-  ["A week you can keep", "Every job gets a day. When a day is full, the next job moves on.", Schedule, "lg:col-span-5"],
-  ["Customers who come back", "They hear from you at every stage, and again when there is a reason to return.", Updates, "lg:col-span-7"],
-] as const;
 const CHANGES = [
-  ["Orders", "Spread across chats and a notebook", "One list, written down by itself"],
-  ["Delivery dates", "Guessed, then missed", "Worked out from the week’s workload"],
+  ["Orders", "Spread across chats and a notebook", "One list, filled in as orders arrive"],
+  ["Delivery dates", "Guessed, then missed", "Worked out from the work already booked"],
   ["“Is it ready?”", "The owner stops work to answer", "The customer is told at each stage"],
 ];
 
 export default function ScaleUpPage() {
   return (
     <>
-      <section className="bg-[#F6E6D6]">
-        <div className="wrap grid lg:grid-cols-2 gap-10 lg:gap-16 items-center pt-10 pb-16 lg:py-20">
-          <div className="enter">
-            <p className="tag">Mastermind ScaleUp</p>
-            <h1 className="title-hero">More customers, less chaos.</h1>
-            <p className="lead mt-5 max-w-[34rem]">We build the systems that let a small business take on more customers without falling apart.</p>
-            <div className="mt-8"><Magnetic><a href="#enquire" className="btn focus-ring">Tell us about your business</a></Magnetic></div>
-          </div>
-          <ViewTransition name="picture-scaleup" share="morph" default="none"><div><Orders className="w-full" /></div></ViewTransition>
+      <PageHero name="Mastermind ScaleUp" title="Order, payment and delivery systems for small businesses" text="We set up the software that records your orders, matches the payments, plans the work and keeps customers informed." photo={photo} alt="Two people loading boxes into a delivery van">
+        <a href="#enquire" className="btn btn-navy focus-ring">Tell us about your business</a><Link href="/scaleup/check" className="btn btn-plain focus-ring">Take the free check</Link>
+      </PageHero>
+
+      <Rows title="What we set up" items={[
+        ["Orders", "WhatsApp, Instagram and walk-in orders go into one list."],
+        ["Payments", "Each transfer is joined to its order. Anything that doesn’t match is shown to you."],
+        ["Scheduling", "Every job gets a day. When a day is full, the next job moves to the day after."],
+        ["Customer updates", "Customers hear from you when an order is received, in progress and ready."],
+      ]} />
+
+      <Rows title="Free tools" text="Use them now. No account needed." items={[
+        ["Business check", "Eight questions about orders, money, delivery and customers. You see what to fix first and how to start.", "/scaleup/check"],
+        ["Delivery date calculator", "Enter your team and your waiting orders. You see the date you can promise a new customer.", "/scaleup/delivery-dates"],
+      ]} />
+
+      <Rows title="How a project runs" text="There is no fixed price list. We quote after the first step." items={[
+        ["1. Follow one order", "We trace a real order from the first message to delivery and write down every delay."],
+        ["2. Build the first part", "We start with the delay that costs you most and try it on real orders."],
+        ["3. Open it slowly", "A few customers first, then everyone. Your old way stays ready until you trust the new one."],
+        ["4. Review", "We count late orders, reply times and returning customers, then choose what to do next."],
+      ]} />
+
+      <section className="wrap py-14 lg:py-20">
+        <div className="panel">
+          <p className="font-semibold text-navy-700">EXAMPLE, not a real client</p>
+          <h2 className="title-mid mt-1 mb-6">A made-to-order clothing shop, before and after</h2>
+          <div className="hidden sm:grid grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 py-3 font-semibold" aria-hidden="true"><span /><span>Before</span><span>After</span></div>
+          {CHANGES.map(([what, before, after]) => (
+            <div key={what} className="grid sm:grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 gap-y-1 py-5 border-t border-navy-200 text-lg">
+              <h3 className="font-semibold">{what}</h3><p className="text-navy-700"><span className="sm:sr-only font-semibold">Before: </span>{before}</p><p><span className="sm:sr-only font-semibold">After: </span>{after}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section>
-        <div className="wrap section">
-          <h2 className="title-big max-w-[24ch] mb-10 lg:mb-14">What we build for you</h2>
-          <div className="grid lg:grid-cols-12 gap-5">
-            {JOBS.map(([name, text, Picture, span]) => (
-              <div key={name} className={`card rise bg-navy-50 ${span}`}><div className="p-5 sm:p-8 pb-0 w-full max-w-[520px] mx-auto"><Picture /></div><div className="p-6 sm:p-8 mt-auto"><h3 className="title-mid">{name}</h3><p className="text-navy-700 text-lg mt-1.5">{text}</p></div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-navy-900 text-white">
-        <div className="wrap section"><h2 className="title-big max-w-[24ch]">Try it: send an order at midnight</h2><p className="text-navy-100 text-lg mt-4 mb-12 max-w-[40rem]">Press the button and watch what the owner no longer has to do.</p><OrderRun /></div>
-      </section>
-
-      <section>
-        <div className="wrap section grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20">
-          <div className="lg:sticky lg:top-28 self-start"><h2 className="title-big">How we work with you</h2><p className="lead mt-4 max-w-[28rem]">You see results on real orders early, before the whole system is finished.</p></div>
-          <Story steps={[
-            ["Find the problem", "We follow one real order from first message to delivery and write down every delay."],
-            ["Prove people want it", "While we build, we test that new customers are really coming."],
-            ["Open it slowly", "A few customers first, then everyone. The old way stays ready until you trust the new one."],
-            ["Review and grow", "We count missed orders, reply times and returning customers, then fix the next problem."],
-          ]} />
-        </div>
-      </section>
-
-      <section className="bg-navy-50">
-        <div className="wrap section">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"><div><p className="tag">EXAMPLE, not a real client</p><h2 className="title-big">A made-to-order fashion shop, before and after</h2></div><Untangle /></div>
-          <div className="mt-10 border-t-2 border-navy-950">
-            <div className="hidden sm:grid grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 py-3 border-b border-navy-200 font-semibold"><span /><span className="text-navy-600">Before</span><span className="text-accent">After</span></div>
-            {CHANGES.map(([what, before, after]) => (
-              <div key={what} className="rise grid sm:grid-cols-[1fr_1.4fr_1.4fr] gap-x-8 gap-y-2 py-6 border-b border-navy-200 text-lg">
-                <h3 className="title-small">{what}</h3><p className="text-navy-600"><span className="sm:hidden font-semibold">Before: </span>{before}</p><p className="font-semibold"><span className="sm:hidden">After: </span>{after}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="enquire" className="scroll-mt-16">
-        <div className="wrap section grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20">
-          <div><h2 className="title-big">Where does your business get stuck?</h2><p className="lead mt-4 max-w-[30rem]">A few lines are enough. We’ll read them and tell you what we would fix first.</p><Stuck className="mt-10 max-w-md" /></div>
-          <LeadForm kind="business" />
-        </div>
-      </section>
+      <Enquire kind="business" title="Tell us about your business" text="A few lines are enough. We’ll tell you what we would fix first.">
+        <p className="text-navy-800 mt-6 max-w-[28rem]">This form is a small example of our work. When you press send, your message is saved, given a reference number and sorted for the right team.</p>
+      </Enquire>
     </>
   );
 }

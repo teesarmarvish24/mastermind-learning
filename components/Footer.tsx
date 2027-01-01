@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PauseButton from "@/components/backdrop/PauseButton";
 import { ANSYS_LMS_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site-config";
 import { VERTICALS } from "@/lib/verticals";
 
@@ -6,6 +7,7 @@ const SITE_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 const SOCIALS = [
@@ -110,8 +112,9 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-navy-400">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-navy-300">
           <p>&copy; {new Date().getFullYear()} Mastermind Solutions. All rights reserved.</p>
+          <PauseButton />
         </div>
       </div>
     </footer>

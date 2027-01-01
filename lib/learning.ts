@@ -22,10 +22,30 @@ export async function requireOwner(path = "/tutorials/manage") {
   return visitor;
 }
 
+export type Supabase = Awaited<ReturnType<typeof createClient>>;
+export type LiveClass = { id: string; title: string; starts_at: string; minutes: number; join_url: string; cancelled: boolean; course_id: string };
+
+/** Classes that have not finished yet, soonest first. The database leaves out courses this person may not see. */
+export async function loadClasses(supabase: Supabase, course?: string) {
+  // The longest class is eight hours, so anything that started earlier is over.
+  let ask = supabase.from("live_classes").select("id, title, starts_at, minutes, join_url, cancelled, course_id").gt("starts_at", new Date(Date.now() - 8 * 3_600_000).toISOString()).order("starts_at").limit(50);
+  if (course) ask = ask.eq("course_id", course);
+  const { data, error } = await ask;
+  if (error) throw new Error("Could not load the timetable", { cause: error });
+  return (data as LiveClass[]).filter((c) => Date.parse(c.starts_at) + c.minutes * 60_000 > Date.now());
+}
+
+/** The lessons this person has marked as finished. */
+export async function loadDone(supabase: Supabase, user: string) {
+  const { data, error } = await supabase.from("lesson_progress").select("lesson_id").eq("user_id", user);
+  if (error) throw new Error("Could not load progress", { cause: error });
+  return new Set(data.map((d) => d.lesson_id as string));
+}
+
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
 /** A course with its lessons, or "not found". The database decides what this person may see. */
-export async function loadCourse(supabase: Awaited<ReturnType<typeof createClient>>, id: string) {
+export async function loadCourse(supabase: Supabase, id: string) {
   if (!UUID.test(id)) notFound();
   const { data, error } = await supabase
     .from("courses")

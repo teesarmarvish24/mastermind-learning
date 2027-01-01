@@ -75,7 +75,7 @@ function SignupForm() {
         <h1 className="font-display text-2xl font-semibold text-navy-950 mb-3">
           Check your email
         </h1>
-        <p className="text-navy-500">
+        <p className="text-navy-700">
           We&rsquo;ve sent a confirmation link to <strong>{email}</strong>. Confirm your
           email to carry on.
         </p>
@@ -94,7 +94,7 @@ function SignupForm() {
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
         Create your account
       </h1>
-      <p className="text-navy-500 mb-8">
+      <p className="text-navy-700 mb-8">
         One account for your Mastermind Learning tutorials and courses.
       </p>
 
@@ -109,7 +109,7 @@ function SignupForm() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-100 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-300"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
             placeholder="Your name"
           />
         </div>
@@ -123,7 +123,7 @@ function SignupForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-100 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-300"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
             placeholder="you@example.com"
           />
         </div>
@@ -138,7 +138,7 @@ function SignupForm() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-100 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-300"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
             placeholder="At least 6 characters"
           />
         </div>
@@ -159,7 +159,7 @@ function SignupForm() {
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-navy-500 text-center">
+      <p className="mt-6 text-sm text-navy-700 text-center">
         Already have an account?{" "}
         <Link href={loginHref} className="link-fade text-navy-800 font-semibold">
           Log in

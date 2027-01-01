@@ -51,7 +51,7 @@ function LoginForm() {
       <h1 className="font-display text-3xl font-semibold text-navy-950 mb-2">
         Welcome back
       </h1>
-      <p className="text-navy-500 mb-8">Log in to Mastermind Learning.</p>
+      <p className="text-navy-700 mb-8">Log in to Mastermind Learning.</p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
@@ -64,7 +64,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-100 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-300"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
             placeholder="you@example.com"
           />
         </div>
@@ -78,7 +78,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input-focus w-full rounded-md border-[1.5px] border-navy-100 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-300"
+            className="input-focus w-full rounded-md border-[1.5px] border-navy-300 px-3.5 py-2.5 text-navy-900 placeholder:text-navy-500"
             placeholder="Your password"
           />
         </div>
@@ -99,7 +99,7 @@ function LoginForm() {
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-navy-500 text-center">
+      <p className="mt-6 text-sm text-navy-700 text-center">
         Don&rsquo;t have an account?{" "}
         <Link href={redirectedFrom ? `/signup?redirectedFrom=${encodeURIComponent(redirectTo)}` : "/signup"} className="link-fade text-navy-800 font-semibold">
           Sign up

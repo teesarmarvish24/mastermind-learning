@@ -111,3 +111,77 @@ export async function closeJoinLink(_: FormState, form: FormData): Promise<FormS
   revalidatePath("/tutorials/manage");
   return { saved: true };
 }
+
+const https = z.string().trim().max(500, "That link is too long.").regex(/^https:\/\/[^\s]+$/, "Paste the full meeting link, starting with https://");
+
+export async function addClass(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const input = z.object({
+    course_id: z.uuid("Choose a course."), title: title(160), join_url: https,
+    // The browser sends local time without a zone. Classes are always set in Lagos time.
+    starts_at: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Choose a date and time.").transform((v) => new Date(`${v}:00+01:00`)).refine((d) => d.getTime() > Date.now(), "That time has already passed."),
+    minutes: z.coerce.number("Enter the length in minutes.").int("Use whole minutes.").min(10, "A class is at least 10 minutes.").max(480, "A class is at most 8 hours."),
+  }).safeParse(Object.fromEntries(form));
+  if (!input.success) return firstProblem(input.error);
+  const { error } = await supabase.from("live_classes").insert({ ...input.data, starts_at: input.data.starts_at.toISOString() });
+  if (error) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}
+
+export async function cancelClass(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const id = z.uuid().safeParse(form.get("id"));
+  if (!id.success) return FAILED;
+  const { data, error } = await supabase.from("live_classes").update({ cancelled: true }).eq("id", id.data).select("id");
+  if (error || !data.length) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}
+
+export async function addAnnouncement(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const input = z.object({ title: title(160), body: z.string().trim().max(2000, "Keep it under 2,000 characters.") }).safeParse(Object.fromEntries(form));
+  if (!input.success) return firstProblem(input.error);
+  const { error } = await supabase.from("announcements").insert(input.data);
+  if (error) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}
+
+async function removeFrom(table: "announcements" | "quiz_questions", form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const id = z.uuid().safeParse(form.get("id"));
+  if (!id.success) return FAILED;
+  const { data, error } = await supabase.from(table).delete().eq("id", id.data).select("id");
+  if (error || !data.length) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}
+export async function removeAnnouncement(_: FormState, form: FormData) { return removeFrom("announcements", form); }
+export async function removeQuizQuestion(_: FormState, form: FormData) { return removeFrom("quiz_questions", form); }
+
+export async function addQuizQuestion(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const input = z.object({
+    lesson_id: z.uuid(), prompt: z.string().trim().min(1, "Write the question.").max(1000, "Keep the question under 1,000 characters."),
+    options: z.string().transform((v) => v.split("\n").map((o) => o.trim()).filter(Boolean)).pipe(z.array(z.string().max(300, "Keep each answer under 300 characters.")).min(2, "Write at least two answers, one on each line.").max(6, "Write at most six answers.")),
+    correct: z.coerce.number("Say which answer is right.").int("Say which answer is right, as a whole number.").min(1, "Count the answers from 1."),
+    explanation: z.string().trim().max(1000, "Keep the explanation under 1,000 characters."),
+  }).refine((q) => q.correct <= q.options.length, "There is no answer with that number.").safeParse(Object.fromEntries(form));
+  if (!input.success) return firstProblem(input.error);
+  const { error } = await supabase.from("quiz_questions").insert(input.data);
+  if (error) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}
+
+export async function answerQuestion(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireOwner();
+  const input = z.object({ id: z.uuid(), answer: z.string().trim().min(1, "Write your answer.").max(4000, "Keep the answer under 4,000 characters.") }).safeParse(Object.fromEntries(form));
+  if (!input.success) return firstProblem(input.error);
+  const { data, error } = await supabase.from("lesson_questions").update({ answer: input.data.answer, answered_at: new Date().toISOString() }).eq("id", input.data.id).select("id");
+  if (error || !data.length) return FAILED;
+  revalidatePath("/tutorials", "layout");
+  return { saved: true };
+}

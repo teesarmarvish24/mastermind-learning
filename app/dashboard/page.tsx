@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { learningVisitor } from "@/lib/learning";
+import ProgressBar from "@/components/ProgressBar";
+import Timetable from "@/components/Timetable";
+import { learningVisitor, loadClasses, loadDone } from "@/lib/learning";
 import { PERRIO } from "@/lib/site-config";
 import { modules } from "@/lib/modules-data";
 
@@ -7,9 +9,11 @@ export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const { supabase, user, role } = await learningVisitor("/dashboard");
-  const [{ data: progress }, { data, error }] = await Promise.all([
+  const [{ data: progress }, { data, error }, classes, done] = await Promise.all([
     supabase.from("user_progress").select("module_slug, completed, completed_at").eq("user_id", user.id),
-    supabase.from("courses").select("id, title").eq("published", true).order("created_at"),
+    supabase.from("courses").select("id, title, course_lessons(id)").eq("published", true).order("created_at"),
+    role ? loadClasses(supabase) : [],
+    role ? loadDone(supabase, user.id) : new Set<string>(),
   ]);
   if (error) throw new Error("Could not load courses", { cause: error });
   const courses = data ?? [];
@@ -31,24 +35,20 @@ export default async function DashboardPage() {
   const firstName = (user.user_metadata?.full_name as string)?.split(" ")[0] || "there";
 
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12">
-      <p className="text-navy-600 font-semibold text-sm uppercase tracking-wide mb-1">
-        Dashboard
-      </p>
-      <h1 className="font-display text-3xl font-semibold text-navy-950 mb-8">
-        Welcome back, {firstName}
-      </h1>
+    <div className="wrap py-10 lg:py-14">
+      <h1 className="title-big mb-8">Welcome back, {firstName}</h1>
+      {role && <section className="panel mb-8"><h2 className="title-mid mb-5">Live classes</h2><Timetable classes={classes} /></section>}
 
-      <section className="mb-14">
+      <section className="panel mb-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-          <h2 className="font-display text-2xl font-semibold text-navy-950">Tutorials</h2>
+          <h2 className="title-mid">Tutorials</h2>
           {role === "owner" && <Link href="/tutorials/manage" className="focus-ring text-navy-800 font-semibold underline">Manage tutorials</Link>}
         </div>
         {courses.length ? (
-          <ul className="divide-y divide-navy-100 border-y border-navy-100">
+          <ul className="divide-y divide-navy-200">
             {courses.map((c) => (
               <li key={c.id}>
-                <Link href={`/tutorials/${c.id}`} className="focus-ring block py-4 font-semibold text-navy-900 break-words">{c.title}</Link>
+                <Link href={`/tutorials/${c.id}`} className="focus-ring grid sm:grid-cols-[1fr_16rem] gap-x-8 gap-y-2 py-5"><span className="font-semibold text-lg break-words min-w-0">{c.title}</span><ProgressBar done={c.course_lessons.filter((l) => done.has(l.id)).length} total={c.course_lessons.length} /></Link>
               </li>
             ))}
           </ul>
@@ -62,10 +62,15 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <section>
-        <h2 className="font-display text-2xl font-semibold text-navy-950 mb-4">{PERRIO.title}</h2>
+      <section className="panel mb-8">
+        <h2 className="title-mid mb-3">Study tools</h2>
+        <p><Link href="/learning/planner" className="focus-ring plain-link inline-block py-2 mr-6">Study planner</Link><Link href="/learning/grades" className="focus-ring plain-link inline-block py-2">Grade calculator</Link></p>
+      </section>
+
+      <section className="panel">
+        <h2 className="title-mid mb-3">{PERRIO.title}</h2>
         {!PERRIO.open ? (
-          <p className="text-navy-700 max-w-xl">Coming soon. A practice-first course on how to study, built around the PERRIO method.</p>
+          <p className="text-navy-700 max-w-xl">Coming soon. A course on how to study.</p>
         ) : (
           <>
           <div className="grid sm:grid-cols-3 gap-5 mb-10">

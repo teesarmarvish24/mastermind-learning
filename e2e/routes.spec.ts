@@ -15,7 +15,7 @@ for (const path of ["/dashboard", "/modules", "/modules/encoding", "/tutorials",
   });
 }
 
-for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/login", "/signup", "/join/not-a-real-code"]) {
+for (const path of ["/", "/learning", "/scaleup", "/simulation-mastery", "/about", "/contact", "/privacy", "/learning/planner", "/learning/grades", "/scaleup/check", "/scaleup/delivery-dates", "/simulation-mastery/beam", "/simulation-mastery/first-layer", "/login", "/signup", "/join/not-a-real-code"]) {
   test(`${path} loads, fits the screen and has no dead links`, async ({ page, request }, info) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -45,4 +45,16 @@ test("the menu reaches all three practices", async ({ page, isMobile }, info) =>
     await expect(page).toHaveURL(path);
     await expect(page.locator("header").getByText(label, { exact: true }).locator("visible=true").first()).toBeVisible();
   }
+});
+
+test("unknown pages say so, and the search files are right", async ({ page, request }) => {
+  expect((await page.goto("/no-such-page"))?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "We can’t find that page" })).toBeVisible();
+  const map = await (await request.get("/sitemap.xml")).text();
+  expect(map).toContain("/learning/planner<");
+  expect(map).not.toMatch(/dashboard|modules|tutorials/);
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /tutorials");
+  const headers = (await request.get("/")).headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
 });

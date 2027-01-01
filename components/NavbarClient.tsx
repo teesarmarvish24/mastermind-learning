@@ -82,14 +82,14 @@ export default function NavbarClient({
             <span className="block font-display font-bold text-navy-950 text-[1.05rem] tracking-tight leading-none">
               Mastermind Solutions
             </span>
-            {vertical && <span className="block text-accent font-semibold text-xs mt-1">{vertical.label}</span>}
+            {vertical && <span className="block text-navy-700 font-semibold text-xs mt-1">{vertical.label}</span>}
           </span>
         </Link>
 
         {/* Desktop nav */}
         <div className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={`${linkCls} aria-[current=page]:text-accent`}>
+            <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={`${linkCls} aria-[current=page]:underline underline-offset-8 decoration-2`}>
               {l.label}
             </Link>
           ))}
@@ -103,7 +103,7 @@ export default function NavbarClient({
                 <Link href="/tutorials" className={`${linkCls} hidden xl:block`}>
                   Tutorials
                 </Link>
-                <LogoutButton variant="dark" />
+                <LogoutButton variant="light" />
               </>
             ) : (
               <div className="relative group">
@@ -173,18 +173,18 @@ export default function NavbarClient({
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="focus-ring btn"
+                  className="focus-ring btn btn-navy"
                 >
                   Go to dashboard
                 </Link>
-                <LogoutButton variant="dark-block" />
+                <LogoutButton variant="block" />
               </>
             ) : (
               <>
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="focus-ring btn"
+                  className="focus-ring btn btn-navy"
                 >
                   Log in to Learning
                 </Link>
