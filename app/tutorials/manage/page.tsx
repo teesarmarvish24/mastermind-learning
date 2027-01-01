@@ -16,7 +16,7 @@ export default async function ManagePage() {
   const { supabase } = await requireOwner();
   const now = new Date().toISOString();
   const [courses, links, students, questions, news, classes, requests] = await Promise.all([
-    supabase.from("courses").select("id, title, published, programme, course_lessons(count)").order("created_at", { ascending: false }),
+    supabase.from("courses").select("id, title, published, programme, course_lessons(id)").order("created_at", { ascending: false }),
     supabase.from("learning_join_links").select("id, code, uses, max_uses, expires_at, programme, plan").eq("active", true).gt("expires_at", now).order("created_at", { ascending: false }),
     supabase.rpc("list_student_progress"),
     supabase.rpc("list_open_questions"),
@@ -115,7 +115,7 @@ export default async function ManagePage() {
             <li key={c.id}>
               <Link href={`/tutorials/manage/${c.id}`} className="focus-ring flex justify-between gap-4 py-4">
                 <span className="min-w-0 break-words"><span className="font-semibold">{c.title}</span> <span className="text-sm text-navy-700">{PROGRAMME_NAMES[c.programme as Programme]}</span></span>
-                <span className="text-sm text-navy-600 shrink-0">{c.course_lessons[0].count} {c.course_lessons[0].count === 1 ? "lesson" : "lessons"}, {c.published ? "published" : "draft"}</span>
+                <span className="text-sm text-navy-600 shrink-0">{c.course_lessons.length} {c.course_lessons.length === 1 ? "lesson" : "lessons"}, {c.published ? "published" : "draft"}</span>
               </Link>
             </li>
           ))}

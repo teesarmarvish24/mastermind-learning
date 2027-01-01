@@ -39,7 +39,8 @@ function columns(table, select, url) {
     const [, child, inside] = nested, [parent, key] = PARENT[child];
     if (parent !== table) throw new Error(`no link from ${table} to ${child}`);
     const from = `from public.${name(child)} where ${name(child)}.${name(key)} = ${name(table)}.id`;
-    return inside === "count" ? `(select json_build_array(json_build_object('count', count(*))) ${from}) as ${name(child)}`
+    // Like the real service, counting needs the right to read the whole row.
+    return inside === "count" ? `(select json_build_array(json_build_object('count', count(${name(child)}))) ${from}) as ${name(child)}`
       : `(select coalesce(json_agg(r), '[]') from (select ${columns(child, inside, url)} ${from}${order(url.searchParams.get(`${child}.order`), name(child))}) r) as ${name(child)}`;
   }).join(", ");
 }
