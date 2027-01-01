@@ -9,7 +9,8 @@ describe("where an enquiry goes", () => {
   it.each([["Learning", "learning"], ["ScaleUp", "scaleup"], ["Simulation Mastery", "simulation_mastery"], ["Not sure yet", "solutions"]])("%s goes to %s", (practice, vertical) =>
     expect(route({ form: "general", practice })).toMatchObject({ vertical, email: "test@example.com", phone: null, meta: {} }));
   it("tutoring keeps the year and leaves out what was not filled in", () => expect(route({ form: "tutoring", year: "300 level", subject: "" })).toMatchObject({ vertical: "learning", meta: { school_year: "300 level" } }));
-  it("a business keeps its name, trade and score", () => expect(route({ form: "business", business: "Shop", businessType: "Bags", score: "50%" }).meta).toEqual({ business_name: "Shop", business_type: "Bags", check_score: "50%" }));
+  it("training goes to Simulation Mastery", () => expect(route({ form: "training", module: "Fluids (CFD)", work: "" })).toMatchObject({ vertical: "simulation_mastery", meta: { module: "Fluids (CFD)" } }));
+  it("a business keeps its name and trade", () => expect(route({ form: "business", business: "Shop", businessType: "Bags" }).meta).toEqual({ business_name: "Shop", business_type: "Bags" }));
 });
 
 describe("what is refused", () => {

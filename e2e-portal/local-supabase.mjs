@@ -60,7 +60,8 @@ async function rest(req, url, body) {
     const table = name(first), values = [], where = [];
     for (const [key, v] of url.searchParams) {
       if (["select", "order", "limit", "columns", "on_conflict"].includes(key) || key.includes(".")) continue;
-      const [, op, value] = v.match(/^(eq|gt)\.(.*)$/s);
+      const [, op, value] = v.match(/^(eq|gt|is)\.(.*)$/s);
+      if (op === "is") { if (value !== "null") throw new Error(`is.${value}`); where.push(`${table}.${name(key)} is null`); continue; }
       values.push(value);
       where.push(`${table}.${name(key)} ${op === "eq" ? "=" : ">"} $${values.length}`);
     }
@@ -68,9 +69,9 @@ async function rest(req, url, body) {
     const back = select ? ` returning ${columns(first, select, url)}` : "";
     if (req.method === "GET") return (await tx.query(`select ${columns(first, select ?? "*", url)} from public.${table}${filter}${order(url.searchParams.get("order"), table)} limit ${Number(url.searchParams.get("limit")) || 1000}`, values)).rows;
     if (req.method === "DELETE") return (await tx.query(`delete from public.${table}${filter}${back}`, values)).rows;
-    const given = Object.keys(body).map(name);
-    values.push(body);
-    const record = `jsonb_populate_record(null::public.${table}, $${values.length}) r`;
+    const many = Array.isArray(body), given = Object.keys(many ? body[0] : body).map(name);
+    values.push(many ? JSON.stringify(body) : body);
+    const record = `jsonb_populate_record${many ? "set" : ""}(null::public.${table}, $${values.length}) r`;
     if (req.method === "POST") return (await tx.query(`insert into public.${table} (${given}) select ${given.map((g) => `r.${g}`)} from ${record}${back}`, values)).rows;
     return (await tx.query(`update public.${table} set ${given.map((g) => `${g} = r.${g}`)} from ${record}${filter}${back}`, values)).rows;
   });

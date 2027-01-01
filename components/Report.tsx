@@ -1,5 +1,5 @@
-import { addTask } from "@/app/business/actions";
-import ActionForm from "@/app/tutorials/manage/ActionForm";
+import { addTask } from "@/app/scaleup/portal/actions";
+import ActionForm from "@/components/ActionForm";
 import { diagnose, QUESTIONS, type Answer } from "@/lib/diagnosis";
 
 /** What the ten answers say: the limit on growth, what to fix first, then every answer. */
@@ -9,7 +9,7 @@ export default function Report({ answers, business, tasks }: { answers: Answer[]
   return (
     <div className="space-y-8">
       <section className="on-navy rounded-xl p-6 sm:p-10 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
-        <div><p className="text-navy-100 text-lg">What limits you now</p><h2 className="title-big mt-1"><em>{result.limit.name}</em></h2><p className="text-lg mt-4 max-w-[40rem]">{result.limit.text}</p></div>
+        <div><p className="text-navy-100 text-lg">What limits you now</p><h2 className="title-big mt-1">{result.limit.name}</h2><p className="text-lg mt-4 max-w-[40rem]">{result.limit.text}</p></div>
         <p className="text-navy-100">Score<span className="block font-display text-6xl text-white leading-none mt-1">{result.score}<span className="text-2xl"> of 100</span></span></p>
       </section>
       <section className="panel">

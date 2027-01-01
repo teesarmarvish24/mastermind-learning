@@ -3,13 +3,15 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { find, PLACES } from "@/lib/find";
+import { find, placesFor } from "@/lib/find";
+import { SITES, type Site } from "@/lib/sites";
 
-/** Search for anything on the site. Opens with the button, with / or with Ctrl K. */
-export default function Finder() {
+/** Search inside one organisation. Opens with the button, with / or with Ctrl K. */
+export default function Finder({ site }: { site: Site }) {
+  const places = placesFor(site);
   const box = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null);
   const [typed, setTyped] = useState(""), [at, setAt] = useState(0);
-  const found = find(typed, typed ? PLACES : PLACES.slice(0, 7));
+  const found = find(typed, typed ? places : places.slice(0, 7));
   const open = () => { setTyped(""); setAt(0); box.current?.showModal(); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -40,7 +42,7 @@ export default function Finder() {
             </li>
           ))}
         </ul>
-        {!found.length && <p role="status" className="px-5 pb-6 pt-3 text-lg">Nothing matches that. <Link href="/contact" onClick={() => box.current?.close()} className="plain-link">Ask us instead</Link></p>}
+        {!found.length && <p role="status" className="px-5 pb-6 pt-3 text-lg">Nothing matches that. <Link href={`${SITES[site].home}#enquire`} onClick={() => box.current?.close()} className="plain-link">Ask us instead</Link></p>}
       </dialog>
     </>
   );

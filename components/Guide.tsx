@@ -3,24 +3,25 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { PERRIO } from "@/lib/site-config";
 
 type Answer = { need: string; say: string; go: [label: string, href: string][] };
 const PEOPLE: { who: string; needs: Answer[] }[] = [
   { who: "a student", needs: [
-    { need: "help with a course", say: "Join live tutorials for 300 to 500 level. Each class is kept in your account afterwards.", go: [["Ask about tutorials", "/learning#tutoring"], ["See how they work", "/learning"]] },
+    { need: "help with a course", say: "Join live tutorials for 300 to 500 level. Each class is kept in your account afterwards.", go: [["See how they work", "/learning"], ["Ask about tutorials", "/learning#enquire"]] },
     { need: "a plan before my exams", say: "Enter your exam dates and topics. The planner spreads them out and brings each one back before you forget it.", go: [["Open the study planner", "/learning/planner"]] },
     { need: "to know what grade I can still get", say: "Enter your results so far. You see your GPA and the average you need from here.", go: [["Open the grade calculator", "/learning/grades"]] },
-    { need: "to study better", say: PERRIO.open ? "We have a course on how to study. It is open now." : "We are preparing a course on how to study. It is not open yet, but you can read what is in it.", go: [["See the course", "/learning#study-course"]] },
+    { need: "to remember what I read", say: "Paste your notes as questions and answers. The cards come back just before you would forget them.", go: [["Open the flashcards", "/learning/flashcards"]] },
   ] },
   { who: "a business owner", needs: [
-    { need: "to stop losing orders", say: "Orders from WhatsApp, Instagram and the shop can go into one list. Try it with a message of your own.", go: [["Try it", "/scaleup#try"], ["Tell us about your business", "/scaleup#enquire"]] },
+
     { need: "to deliver on time", say: "Enter your team and the orders waiting. You see the date you can honestly promise.", go: [["Work out my date", "/scaleup/delivery-dates"]] },
-    { need: "to know what to fix first", say: "Answer eight questions. You get a score for orders, money, delivery and customers, and a first step.", go: [["Take the business check", "/scaleup/check"]] },
+    { need: "to set the right price", say: "Add up materials, time and running costs. You see the least you can charge and still make a profit.", go: [["Work out my price", "/scaleup/price"]] },
+    { need: "to know what to fix first", say: "Ten questions find the one thing that limits your business. You get a report straight away, free.", go: [["Start the diagnosis", "/scaleup/signup?redirectedFrom=/scaleup/portal/diagnosis"]] },
   ] },
   { who: "an engineer", needs: [
     { need: "to learn Ansys", say: "Live online classes in structures, fluids and advanced FEA. The first module starts from the beginning.", go: [["See the three modules", "/simulation-mastery#modules"]] },
     { need: "to check a beam", say: "Six common cases, with deflection, stress and safety factor.", go: [["Open the beam calculator", "/simulation-mastery/beam"]] },
+    { need: "to know my mesh is fine enough", say: "Put in one result from three meshes. You see how far the finest may be from the true value.", go: [["Open the mesh check", "/simulation-mastery/mesh-check"]] },
     { need: "to set up a CFD mesh", say: "Get the first layer height for your target y+, and how many layers to use.", go: [["Open the mesh calculator", "/simulation-mastery/first-layer"]] },
   ] },
 ];

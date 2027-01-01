@@ -7,7 +7,7 @@ export default function ToolPage({ back, title, text, how, children }: { back: [
   const stage = ({ "/learning": "book", "/scaleup": "stairs" } as const)[back[0]] ?? "truss";
   return (
     <>
-      <div className="on-navy relative overflow-hidden">
+      <div className={`on-navy relative overflow-hidden ${back[0] === "/scaleup" ? "print:hidden" : ""}`}>
         <div aria-hidden="true" className="glow absolute inset-0 print:hidden" />
         <div className="wrap relative grid lg:grid-cols-[7fr_5fr] items-center">
           <div className="enter py-10 lg:py-16">
@@ -18,7 +18,7 @@ export default function ToolPage({ back, title, text, how, children }: { back: [
           <Stage name={stage} className="hidden lg:block h-[23rem] print:!hidden" />
         </div>
       </div>
-      <div className="wrap py-8 lg:py-12">
+      <div className="wrap py-8 lg:py-12 print:p-0">
         {children}
         <section className="mt-12 max-w-[52rem] print:hidden">
           <h2 className="title-mid">How this works</h2>

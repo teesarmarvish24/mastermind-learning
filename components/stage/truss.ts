@@ -1,8 +1,9 @@
 import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, Quaternion, SphereGeometry, Vector3, type WebGLRenderer } from "three";
 import { BARS, JOINTS, pull, TRUSS } from "@/lib/truss";
-import { BLUE, clay, DEEP, ORANGE, set, solid, WHITE, type Act } from "./kit";
+import { BLUE, clay, ORANGE, set, solid, WHITE, type Act } from "./kit";
 import type { Lab } from "./lab";
 
+const WALL = "#2A353B", CYAN = "#3CCBEA"; // the colours of Simulation Mastery
 const DEPTH = 0.5, LOOKS = 34; // bending is drawn 34 times larger than it is
 
 /** The loaded truss from the logo. Its shape and colours come from a real calculation. */
@@ -11,10 +12,10 @@ export async function build(renderer: WebGLRenderer, lab?: Lab): Promise<Act> {
   const ties = JOINTS.length + TRUSS.bays, count = BARS.length * 2 + ties;
   const bars = solid(new InstancedMesh(new CylinderGeometry(0.052, 0.052, 1, 14), clay("#ffffff"), count)), balls = solid(new InstancedMesh(new SphereGeometry(0.088, 20, 14), clay(WHITE), JOINTS.length * 2));
   bars.frustumCulled = balls.frustumCulled = false;
-  const wall = solid(new Mesh(new BoxGeometry(0.5, 3.4, 2.4), clay(DEEP, { roughness: 0.8 })));
+  const wall = solid(new Mesh(new BoxGeometry(0.5, 3.4, 2.4), clay(WALL, { roughness: 0.8 })));
   wall.position.set(-0.27, 0.5, 0);
-  const arrow = new Group(), orange = clay(ORANGE, { roughness: 0.3 });
-  const tip = solid(new Mesh(new ConeGeometry(0.2, 0.4, 32), orange)), shaft = solid(new Mesh(new CylinderGeometry(0.07, 0.07, 1, 20), orange));
+  const arrow = new Group(), cyan = clay(CYAN, { roughness: 0.3 });
+  const tip = solid(new Mesh(new ConeGeometry(0.2, 0.4, 32), cyan)), shaft = solid(new Mesh(new CylinderGeometry(0.07, 0.07, 1, 20), cyan));
   tip.rotation.x = Math.PI; tip.position.y = 0.2; arrow.add(tip, shaft);
   all.add(bars, balls, wall, arrow); scene.add(all);
   all.position.set(-3, -0.35, 0);

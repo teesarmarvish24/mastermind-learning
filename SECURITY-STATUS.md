@@ -1,6 +1,6 @@
 # Security status
 
-Checked on 2027-01-01 against `docs/Launch-Shield.md`. This repository is public, so this file says what is done and what is left, and nothing more.
+Checked on 2027-01-02 against `docs/Launch-Shield.md`. This repository is public, so this file says what is done and what is left, and nothing more.
 
 States: **Done**, **Owner** (only the owner can do it, in an account setting), **Waiting** (starts when something else is connected), **Not needed**.
 
@@ -27,12 +27,14 @@ States: **Done**, **Owner** (only the owner can do it, in an account setting), *
 | H8 Previews hidden from Google | Done by Vercel | Vercel marks preview addresses `noindex`. Password protection: Owner |
 | L1 Limits on forms | Done | One form endpoint. Ten tries an hour for each network address, counted in the server's memory (ten rather than five because many phones share one address). The database also limits each email to 5 an hour and the whole site to 200 |
 | L2 Address cannot be faked | Done | Uses the header Vercel sets itself |
-| L3 Cap on email sending | Waiting | Set in Resend when it is connected |
+| L3 Cap on email sending | Done | 20 emails a run, 4 tries each. A business can send 20 messages an hour and the enquiry limits are above. Gmail stops at about 500 a day |
 | L5 No endless lists | Done | No public endpoint returns a list |
 | Who can read what | Done | Row level security is on for every table. `tests/*-access.test.ts` try each table as a visitor, a stranger, a student and the tutor |
-| Packages | Done | `npm audit --omit=dev`: 0 known problems. Two unused packages removed |
+| One organisation cannot see another’s | Done | `tests/sites-access.test.ts`: a student of one school gets nothing from the other, a business sees only its own messages and meetings, and a meeting link is shown only to the business that booked it |
+| Admin pages | Done | `e2e-portal/journey.spec.ts`: students and businesses get “not found” on every admin page. The database checks again |
+| Packages | Done | `npm audit --omit=dev`: 0 known problems. `resend` was replaced by `nodemailer` 11 |
 | G4 to G8 | Done | `e2e/routes.spec.ts` |
-| Privacy and terms | Done | `/privacy`, `/terms` |
+| Privacy and terms | Done | `/privacy`, `/terms`, and one of each for every organisation |
 | Backups | Owner | Check in Supabase whether the plan includes them. Free projects may not |
 | Leaked-password check | Owner | Supabase, Authentication, Passwords. May need a paid plan |
 

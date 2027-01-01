@@ -3,13 +3,14 @@ import type { Lead } from "./schema";
 export type Vertical = "solutions" | "learning" | "scaleup" | "simulation_mastery";
 const NAMES: Record<Vertical, string> = { solutions: "Mastermind Solutions", learning: "Mastermind Learning", scaleup: "Mastermind ScaleUp", simulation_mastery: "Simulation Mastery" };
 const CHOICES = { Learning: "learning", ScaleUp: "scaleup", "Simulation Mastery": "simulation_mastery", "Not sure yet": "solutions" } as const;
-const LABELS: Record<string, string> = { school_year: "Year", subject: "Subject", preferred_days: "Good days", business_name: "Business", business_type: "Sells or does", check_score: "Business check" };
+export const LABELS: Record<string, string> = { school_year: "Year", subject: "Subject", preferred_days: "Good days", business_name: "Business", business_type: "Sells or does", module: "Module", work: "Studies or does" };
 
 /** What a submission becomes: which practice it belongs to and which extra answers are kept. No database, no network. */
 export function routeLead(lead: Lead) {
-  const vertical: Vertical = lead.form === "general" ? CHOICES[lead.practice] : lead.form === "tutoring" ? "learning" : "scaleup";
+  const vertical: Vertical = lead.form === "general" ? CHOICES[lead.practice] : ({ tutoring: "learning", business: "scaleup", training: "simulation_mastery" } as const)[lead.form];
   const meta = lead.form === "tutoring" ? { school_year: lead.year, subject: lead.subject, preferred_days: lead.days }
-    : lead.form === "business" ? { business_name: lead.business, business_type: lead.businessType, check_score: lead.score } : {};
+    : lead.form === "business" ? { business_name: lead.business, business_type: lead.businessType }
+    : lead.form === "training" ? { module: lead.module, work: lead.work } : {};
   return { vertical, name: lead.name, email: lead.email.toLowerCase(), phone: lead.phone ?? null, message: lead.message, source_page: lead.page, meta: Object.fromEntries(Object.entries(meta).filter(([, v]) => v)) as Record<string, string> };
 }
 

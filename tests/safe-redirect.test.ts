@@ -7,6 +7,6 @@ describe("safeRedirect", () => {
   });
   it.each([null, undefined, "", "//evil.example", "/\\evil.example", "/\t/evil.example", "/.//evil.example", "https://evil.example", "javascript:alert(1)"])(
     "refuses %j",
-    (target) => expect(safeRedirect(target)).toBe("/dashboard")
+    (target) => expect(safeRedirect(target)).toBe("/")
   );
 });

@@ -22,9 +22,9 @@ export default function TrussLab() {
   }, [lab]);
   const answer = pull(force * 1000, at), stress = Math.max(...answer.stress.map(Math.abs)) / 1e6, drop = -answer.moves[13].y * 1000, limit = TRUSS.yield / 1e6;
   return (
-    <div id="truss" className="scroll-mt-20">
-      <div className="relative">
-        <Stage name="truss" lab={lab} className="h-[19rem] sm:h-[26rem] lg:h-[33rem]" />
+    <div id="truss" className="scroll-mt-20 grid lg:grid-cols-[minmax(0,1fr)_19rem] border border-navy-600 bg-navy-950 mt-9">
+      <div className="relative min-w-0">
+        <Stage name="truss" lab={lab} className="h-[19rem] sm:h-[26rem] lg:h-[29rem]" />
         <button ref={grip} type="button" aria-label="Pull the load" style={{ visibility: "hidden" }}
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); start.current = { x: e.clientX, y: e.clientY, force, at }; lab.ask({ held: true }); change(force, at); }}
           onPointerMove={(e) => { if (lab.held) change(start.current.force + (e.clientY - start.current.y) / 3, start.current.at + (e.clientX - start.current.x) / 85); }}
@@ -32,11 +32,11 @@ export default function TrussLab() {
           onKeyDown={(e) => { const d = { ArrowDown: [3, 0], ArrowUp: [-3, 0], ArrowLeft: [0, -0.5], ArrowRight: [0, 0.5] }[e.key]; if (d) { e.preventDefault(); change(force + d[0], at + d[1]); } }}
           className="focus-ring absolute -ml-8 -mt-14 w-16 h-16 rounded-full grid place-items-center bg-flame text-navy-950 touch-none cursor-grab active:cursor-grabbing transition-[scale] duration-150 active:scale-90"><MoveVertical aria-hidden="true" size={28} /></button>
       </div>
-      <div className="grid sm:grid-cols-[1fr_auto] gap-x-10 gap-y-3 items-center">
-        <label className="font-semibold">Load on the beam: {force} kN<input type="range" min={0} max={MOST} value={force} onChange={(e) => change(Number(e.target.value), at)} className="focus-ring pull-range" /></label>
-        <dl className="flex gap-8 tabular-nums"><div><dt className="text-navy-200">End drops</dt><dd className="title-mid">{drop.toFixed(1)} mm</dd></div><div><dt className="text-navy-200">Highest stress</dt><dd className="title-mid">{stress.toFixed(0)} MPa</dd></div></dl>
+      <div className="p-5 sm:p-6 border-t lg:border-t-0 lg:border-l border-navy-600 flex flex-col gap-6">
+        <label className="font-semibold">Load on the truss: {force} kN<input type="range" min={0} max={MOST} value={force} onChange={(e) => change(Number(e.target.value), at)} className="focus-ring pull-range" /></label>
+        <dl className="flex lg:flex-col gap-x-10 gap-y-5 tabular-nums"><div><dt className="text-navy-200">End drops</dt><dd className="title-mid">{drop.toFixed(1)} mm</dd></div><div><dt className="text-navy-200">Highest stress</dt><dd className="title-mid">{stress.toFixed(0)} MPa</dd></div></dl>
+      <p role="status" className={`lg:mt-auto lg:min-h-[7.5rem] ${stress > limit ? "text-flame font-bold" : "text-navy-200"}`}>{stress > limit ? `Over the ${limit} MPa limit of this steel. The truss would bend for good.` : touched ? "Orange bars are stretched and blue bars are squeezed. The bend is drawn 34 times larger than it is." : "Pull the round handle down. This is a 6 m steel truss, worked out as you move it."}</p>
       </div>
-      <p role="status" className={`mt-3 ${stress > limit ? "text-flame font-bold" : "text-navy-200"}`}>{stress > limit ? `Over the ${limit} MPa limit of this steel. The beam would bend for good.` : touched ? "Orange bars are stretched and blue bars are squeezed. The bend is drawn 34 times larger than it is." : "Pull the orange handle. It is a 6 m steel truss, worked out as you move it."}</p>
     </div>
   );
 }

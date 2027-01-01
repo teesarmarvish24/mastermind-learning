@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PRACTICES, YEARS } from "../practices";
+import { MODULES, PRACTICES, YEARS } from "../practices";
 
 const line = (what: string, max: number) => z.string(`${what} is required.`).trim().min(1, `${what} is required.`).max(max, `${what} is too long.`).regex(/^[^\r\n]*$/, `${what} must be on one line.`);
 const optional = (max: number) => z.string().trim().max(max, "That answer is too long.").optional().transform((v) => v || undefined);
@@ -17,6 +17,7 @@ const person = {
 export const leadSchema = z.discriminatedUnion("form", [
   z.strictObject({ form: z.literal("general"), ...person, practice: z.enum(PRACTICES) }),
   z.strictObject({ form: z.literal("tutoring"), ...person, year: z.enum(YEARS, "Choose your year."), subject: optional(120), days: optional(120) }),
-  z.strictObject({ form: z.literal("business"), ...person, business: line("Business name", 120), businessType: line("What you sell or do", 120), score: z.string().regex(/^[\w :,%]{0,120}$/).optional().transform((v) => v || undefined) }),
+  z.strictObject({ form: z.literal("business"), ...person, business: line("Business name", 120), businessType: line("What you sell or do", 120) }),
+  z.strictObject({ form: z.literal("training"), ...person, module: z.enum(MODULES, "Choose a module."), work: optional(120) }),
 ]);
 export type Lead = z.output<typeof leadSchema>;

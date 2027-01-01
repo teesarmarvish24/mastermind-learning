@@ -17,7 +17,7 @@ export default function OrderDemo() {
     <section id="try" className="on-navy scroll-mt-20">
       <div className="wrap py-20 lg:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20">
         <div>
-          <h2 className="title-big">Turn a message <em>into an order</em></h2>
+          <h2 className="title-big">Turn a message into an order</h2>
           <p className="text-xl text-navy-100 mt-5 max-w-[32rem]">Type an order the way your customers write to you. Everything here happens on this page and nothing is sent.</p>
           <label className="block mt-9 font-semibold">Customer’s message<textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={300} rows={3} className="field !text-xl" /></label>
           <div className="flex flex-wrap gap-x-6 mt-4">{EXAMPLES.map((e, i) => <button key={e} type="button" onClick={() => setText(e)} className="focus-ring plain-link py-2">Example {i + 1}</button>)}</div>

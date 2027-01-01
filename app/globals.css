@@ -2,22 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One set of colours and corners for each organisation. “navy” runs from darkest (950) to lightest (50), all with the same lightness steps */
+:root, [data-tint="solutions"] {
+  --navy-50: 244 246 251; --navy-100: 230 235 246; --navy-200: 207 216 236; --navy-300: 169 184 220; --navy-400: 129 151 203; --navy-500: 88 115 180; --navy-600: 58 84 150; --navy-700: 38 60 120; --navy-800: 20 38 86; --navy-900: 10 21 51; --navy-950: 3 11 32; --flame-rgb: 240 89 42; --accent-rgb: 184 64 15;
+  --round: 0.375rem; --round-field: 0.5rem; --round-panel: 0.75rem;
+}
+/* Learning: a chalkboard and a highlighter */
+:is([data-tint="learning"], :root:has([data-site="learning"])) {
+  --navy-50: 243 247 245; --navy-100: 229 237 232; --navy-200: 205 220 211; --navy-300: 165 192 175; --navy-400: 122 163 138; --navy-500: 76 131 100; --navy-600: 42 101 70; --navy-700: 18 76 49; --navy-800: 13 60 38; --navy-900: 10 38 23; --navy-950: 5 24 14; --flame-rgb: 244 196 48; --accent-rgb: 122 91 0;
+  --round: 0.9rem; --round-field: 0.8rem; --round-panel: 1.5rem;
+}
+/* ScaleUp: a bound ledger */
+:is([data-tint="scaleup"], :root:has([data-site="scaleup"])) {
+  --navy-50: 250 244 245; --navy-100: 245 231 233; --navy-200: 233 209 212; --navy-300: 215 171 178; --navy-400: 194 132 143; --navy-500: 167 91 106; --navy-600: 136 59 76; --navy-700: 107 37 54; --navy-800: 78 21 36; --navy-900: 47 12 20; --navy-950: 30 5 11; --flame-rgb: 255 138 61; --accent-rgb: 166 60 12;
+  --round: 0.15rem; --round-field: 0.15rem; --round-panel: 0.25rem;
+}
+/* Simulation Mastery: a solver screen */
+:is([data-tint="simulation-mastery"], :root:has([data-site="simulation-mastery"])) {
+  --navy-50: 245 246 247; --navy-100: 233 235 237; --navy-200: 213 216 219; --navy-300: 179 185 190; --navy-400: 144 154 160; --navy-500: 107 120 127; --navy-600: 77 90 98; --navy-700: 55 66 73; --navy-800: 39 48 54; --navy-900: 23 29 32; --navy-950: 13 17 20; --flame-rgb: 60 203 234; --accent-rgb: 10 106 130;
+  --round: 0; --round-field: 0; --round-panel: 0;
+}
 :root {
   /* Movement: names, never loose numbers */
   --quick: 150ms;
   --normal: 280ms;
   --settle: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --flame: #F0592A;
   /* The slope of the orange stroke in the logo. Every slanted thing on the site uses it */
   --slope: -22deg;
 }
-html { scroll-behavior: smooth; background: #030B20; }
+html { scroll-behavior: smooth; background: rgb(var(--navy-950)); }
 html.lenis { scroll-behavior: auto; }
-body { background-color: #F4F6FB; color: #0A1533; }
-::selection { background: var(--flame); color: #030B20; }
+body { background-color: rgb(var(--navy-950)); color: rgb(var(--navy-900)); }
+::selection { background: rgb(var(--flame-rgb)); color: rgb(var(--navy-950)); }
 
 .focus-ring { outline: none; }
-.focus-ring:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.focus-ring:focus-visible { outline: 3px solid rgb(var(--flame-rgb)); outline-offset: 3px; }
 
 @layer components {
   .wrap { @apply max-w-[1320px] mx-auto px-5 sm:px-8; }
@@ -27,38 +46,45 @@ body { background-color: #F4F6FB; color: #0A1533; }
   .title-big { font-size: clamp(2.3rem, 1.6rem + 2.7vw, 3.9rem); line-height: 1.03; letter-spacing: -0.02em; }
   .title-mid { font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.5rem); line-height: 1.1; letter-spacing: -0.014em; }
   .title-small { font-size: 1.55rem; line-height: 1.2; letter-spacing: -0.008em; }
+  /* Simulation Mastery speaks in the plain face, heavier and tighter */
+  [data-site="simulation-mastery"] { --font-display: var(--font-body); }
+  [data-site="simulation-mastery"] :is(.title-hero, .title-page, .title-big, .title-mid, .title-small) { font-weight: 700; letter-spacing: -0.035em; }
+  [data-site="simulation-mastery"] .title-hero { font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5rem); }
+  [data-site="simulation-mastery"] .title-small { font-size: 1.35rem; }
+  [data-site="simulation-mastery"] em { font-style: normal; }
   .on-navy { @apply bg-navy-950 text-white; }
-  .on-navy em { color: var(--flame); }
+  .on-navy em { color: rgb(var(--flame-rgb)); }
 
   /* Buttons: a slanted sheet of the second colour slides across, at the slope of the logo’s stroke */
-  .btn { @apply relative isolate overflow-hidden inline-flex items-center justify-center gap-2 min-h-[3.25rem] px-7 rounded-md font-bold; --floor: var(--flame); --word: #030B20; --flood: #fff; --flood-word: #030B20; background: var(--floor); color: var(--word); transition: color var(--normal), transform var(--quick) var(--settle), box-shadow var(--normal); }
+  .btn { @apply relative isolate overflow-hidden inline-flex items-center justify-center gap-2 min-h-[3.25rem] px-7 rounded-md font-bold; --floor: rgb(var(--flame-rgb)); --word: rgb(var(--navy-950)); --flood: #fff; --flood-word: rgb(var(--navy-950)); background: var(--floor); color: var(--word); transition: color var(--normal), transform var(--quick) var(--settle), box-shadow var(--normal); }
   .btn::before { content: ""; position: absolute; inset: 0 -30%; z-index: -1; background: var(--flood); transform: translateX(-112%) skewX(var(--slope)); transition: transform 380ms var(--settle); }
   .btn:active { transform: scale(0.96); }
-  .btn-navy { --floor: #142656; --word: #fff; --flood: var(--flame); --flood-word: #030B20; }
-  .btn-plain { --floor: transparent; --word: #0A1533; --flood: #142656; --flood-word: #fff; box-shadow: inset 0 0 0 2px #A9B8DC; }
-  .on-navy .btn-plain { --word: #fff; --flood: #fff; --flood-word: #030B20; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
+  .btn-navy { --floor: rgb(var(--navy-800)); --word: #fff; --flood: rgb(var(--flame-rgb)); --flood-word: rgb(var(--navy-950)); }
+  .btn-plain { --floor: transparent; --word: rgb(var(--navy-900)); --flood: rgb(var(--navy-800)); --flood-word: #fff; box-shadow: inset 0 0 0 2px rgb(var(--navy-300)); }
+  .on-navy .btn-plain { --word: #fff; --flood: #fff; --flood-word: rgb(var(--navy-950)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
 
-  .on-navy .bg-white .btn-plain { --word: #0A1533; --flood: #142656; --flood-word: #fff; box-shadow: inset 0 0 0 2px #A9B8DC; }
+  .on-navy .bg-white .btn-plain { --word: rgb(var(--navy-900)); --flood: rgb(var(--navy-800)); --flood-word: #fff; box-shadow: inset 0 0 0 2px rgb(var(--navy-300)); }
   .panel { @apply bg-white rounded-xl border border-navy-200 p-5 sm:p-9; }
   .plain-link { @apply font-semibold underline underline-offset-4 decoration-2 decoration-accent hover:decoration-navy-950; }
-  .on-navy .plain-link { text-decoration-color: var(--flame); }
+  .on-navy .plain-link { text-decoration-color: rgb(var(--flame-rgb)); }
   .label { @apply block font-semibold; }
-  .field { @apply block mt-2 w-full min-h-[3.25rem] text-navy-950 rounded-lg px-4 py-3 font-normal; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(#8197CB, #8197CB) border-box; transition: border-color var(--quick); }
-  .field:focus { outline: 2px solid #263C78; outline-offset: 2px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #142656, var(--flame), #3E66D8, var(--flame), #142656) 0 0 / 300% 100% border-box; }
-  .choice { @apply relative inline-flex items-center min-h-[2.75rem] px-4 rounded-md cursor-pointer; box-shadow: inset 0 0 0 2px #A9B8DC; transition: background-color var(--quick), color var(--quick), box-shadow var(--quick), transform var(--quick) var(--settle); }
-  .choice:hover { box-shadow: inset 0 0 0 2px #142656; }
+  .field { @apply block mt-2 w-full min-h-[3.25rem] text-navy-950 rounded-lg px-4 py-3 font-normal; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(rgb(var(--navy-400)), rgb(var(--navy-400))) border-box; transition: border-color var(--quick); }
+  .field:focus { outline: 2px solid rgb(var(--navy-700)); outline-offset: 2px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, rgb(var(--navy-800)), rgb(var(--flame-rgb)), rgb(var(--navy-500)), rgb(var(--flame-rgb)), rgb(var(--navy-800))) 0 0 / 300% 100% border-box; }
+  .field::placeholder { color: rgb(var(--navy-600)); opacity: 1; }
+  .choice { @apply relative inline-flex items-center min-h-[2.75rem] px-4 rounded-md cursor-pointer; box-shadow: inset 0 0 0 2px rgb(var(--navy-300)); transition: background-color var(--quick), color var(--quick), box-shadow var(--quick), transform var(--quick) var(--settle); }
+  .choice:hover { box-shadow: inset 0 0 0 2px rgb(var(--navy-800)); }
   .choice:active { transform: scale(0.95); }
   .choice:has(:checked) { @apply bg-navy-800 text-white; box-shadow: none; }
-  .choice:has(:focus-visible) { outline: 3px solid var(--flame); outline-offset: 2px; }
+  .choice:has(:focus-visible) { outline: 3px solid rgb(var(--flame-rgb)); outline-offset: 2px; }
 
   /* A line of a list that opens something: the orange stroke slides in and the words make room */
   .row-link { @apply relative block overflow-hidden; }
-  .row-link::before { content: ""; position: absolute; left: 0.35rem; top: 18%; bottom: 18%; width: 5px; background: var(--flame); transform: translateY(130%) skewX(var(--slope)); transition: transform var(--normal) var(--settle); }
+  .row-link::before { content: ""; position: absolute; left: 0.35rem; top: 18%; bottom: 18%; width: 5px; background: rgb(var(--flame-rgb)); transform: translateY(130%) skewX(var(--slope)); transition: transform var(--normal) var(--settle); }
   .row-link > * { transition: transform var(--normal) var(--settle); }
 
   .hover-lift { transition: box-shadow var(--normal); }
-  .hover-lift:hover { box-shadow: 0 0 0 2px #142656; }
-  .row-hover:hover { background: #F4F6FB; }
+  .hover-lift:hover { box-shadow: 0 0 0 2px rgb(var(--navy-800)); }
+  .row-hover:hover { background: rgb(var(--navy-50)); }
 }
 @media (hover: hover) {
   .btn:not(:disabled):hover { color: var(--flood-word); }
@@ -74,15 +100,16 @@ body { background-color: #F4F6FB; color: #0A1533; }
 .stage > img { object-fit: contain; transition: opacity 500ms 120ms; }
 .stage[data-ready] > img { opacity: 0; }
 /* Light falling behind the object */
-.glow { background: radial-gradient(60% 62% at 72% 44%, #1D3677 0%, rgba(20, 38, 86, 0.55) 45%, rgba(3, 11, 32, 0) 78%); }
+.glow { background: radial-gradient(60% 62% at 72% 44%, rgb(var(--navy-700)) 0%, rgb(var(--navy-800) / 0.55) 45%, rgb(var(--navy-950) / 0) 78%); }
 
 /* Three tall photos. The one you point at opens wider */
 .doors > * { flex: 1 1 0; }
-.door { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; border-radius: 0.9rem; min-height: 23rem; background: #0A1533; }
+.door { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; border-radius: var(--round-panel); min-height: 23rem; background: rgb(var(--navy-900)); }
 .door > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.door::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #030B20 4%, rgba(3, 11, 32, 0.86) 34%, rgba(3, 11, 32, 0.12) 72%); }
+.door::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(var(--navy-950)) 12%, rgb(var(--navy-950) / 0.88) 62%, rgb(var(--navy-950) / 0.1) 100%); }
 @media (min-width: 1024px) {
   .door { min-height: 39rem; }
+  .door::before { background: linear-gradient(to top, rgb(var(--navy-950)) 4%, rgb(var(--navy-950) / 0.86) 34%, rgb(var(--navy-950) / 0.12) 72%); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .doors > * { transition: flex-grow 600ms var(--settle); }
     .doors > :hover, .doors > :focus-within { flex-grow: 1.7; }
@@ -91,13 +118,21 @@ body { background-color: #F4F6FB; color: #0A1533; }
   }
 }
 
+/* The five growth stages: each step stands higher than the one before */
+.stair { height: calc(5.5rem + var(--step) * 1.5rem); }
+@media (min-width: 1024px) { .stair { height: calc(6.5rem + var(--step) * 3.6rem); } }
+
 /* Full-screen steps that slide over each other */
-.step { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0A1533; }
-.step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #030B20, rgba(3, 11, 32, 0.72) 38%, rgba(3, 11, 32, 0.05) 78%); }
+.step { position: sticky; top: 0; height: 100svh; overflow: hidden; background: rgb(var(--navy-900)); }
+.step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--navy-950)), rgb(var(--navy-950) / 0.72) 38%, rgb(var(--navy-950) / 0.05) 78%); }
 .step > div { z-index: 1; }
 
 /* The change of page: the orange stroke crosses the screen with navy behind it */
-.turn { position: fixed; inset: -2% -45%; z-index: 90; pointer-events: none; visibility: hidden; transform: translateX(-130%) skewX(var(--slope)); background: #030B20; border: solid var(--flame); border-width: 0 1.4rem; }
+.turn { position: fixed; inset: -2% -45%; z-index: 90; pointer-events: none; visibility: hidden; transform: translateX(-130%) skewX(var(--slope)); background: rgb(var(--navy-950)); border: solid rgb(var(--flame-rgb)); border-width: 0 1.4rem; }
+
+/* Drawing paper behind Simulation Mastery’s dark panels, and chalk lines behind Learning’s */
+.grid-lines { background-image: linear-gradient(rgb(var(--navy-700) / 0.5) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--navy-700) / 0.5) 1px, transparent 1px); background-size: 3.5rem 3.5rem; }
+.chalk-lines { background-image: repeating-linear-gradient(rgb(var(--navy-700) / 0.55) 0 1px, transparent 1px 3.25rem); }
 
 @keyframes up { from { opacity: 0; transform: translateY(22px); } }
 @keyframes answer { from { opacity: 0; transform: translateY(10px); } }
@@ -121,10 +156,10 @@ body { background-color: #F4F6FB; color: #0A1533; }
 }
 .bar { transform-box: fill-box; transform-origin: bottom; transition: transform 0.6s var(--settle), fill 0.3s; }
 
-dialog.finder::backdrop { background: rgba(3, 11, 32, 0.72); }
-.pull-range { appearance: none; height: 44px; width: 100%; background: linear-gradient(#5873B4, #5873B4) center / 100% 4px no-repeat; cursor: pointer; }
-.pull-range::-webkit-slider-thumb { appearance: none; width: 26px; height: 30px; border-radius: 4px; background: var(--flame); transform: skewX(-14deg); }
-.pull-range::-moz-range-thumb { width: 26px; height: 30px; border: 0; border-radius: 4px; background: var(--flame); transform: skewX(-14deg); }
+dialog.finder::backdrop { background: rgb(var(--navy-950) / 0.72); }
+.pull-range { appearance: none; height: 44px; width: 100%; background: linear-gradient(rgb(var(--navy-500)), rgb(var(--navy-500))) center / 100% 4px no-repeat; cursor: pointer; }
+.pull-range::-webkit-slider-thumb { appearance: none; width: 26px; height: 30px; border-radius: 4px; background: rgb(var(--flame-rgb)); transform: skewX(-14deg); }
+.pull-range::-moz-range-thumb { width: 26px; height: 30px; border: 0; border-radius: 4px; background: rgb(var(--flame-rgb)); transform: skewX(-14deg); }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
@@ -133,7 +168,7 @@ dialog.finder::backdrop { background: rgba(3, 11, 32, 0.72); }
 
 /* Log-in photo: its edge follows the orange stroke of the logo */
 .auth-photo::before, .auth-photo > div { --cut: 0 0, 100% 0, 100% 78%, 0 100%; }
-.auth-photo::before { content: ""; position: absolute; inset: 0 0 -0.7rem; background: var(--flame); clip-path: polygon(var(--cut)); }
+.auth-photo::before { content: ""; position: absolute; inset: 0 0 -0.7rem; background: rgb(var(--flame-rgb)); clip-path: polygon(var(--cut)); }
 .auth-photo > div { clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
 @media (min-width: 1024px) {
   .auth-photo::before { inset: 0 0 0 -1.3rem; clip-path: polygon(40.4svh 0, 100% 0, 100% 100%, 0 100%); }

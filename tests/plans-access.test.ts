@@ -65,7 +65,7 @@ describe("plans for students", () => {
     for (const who of ["free", "basic", "shop"]) {
       for (const sql of [`insert into course_access values ('${ids[who]}','learning','premium')`, "update course_access set plan = 'premium'", "update businesses set plan = 'premium'", `insert into businesses (name, sells, plan) values ('x','y','premium')`, "update plan_requests set status = 'approved'", "insert into plan_requests (programme, plan, status) values ('learning','premium','approved')"]) await refused(who, sql);
       expect(await values(who, `select set_plan('${ids[who]}','learning','premium')`)).toEqual([false]);
-      for (const f of ["list_plan_requests()", "list_businesses()", "list_student_progress()"]) expect(await rows(who, `select * from ${f}`), f).toEqual([]);
+      for (const f of ["list_plan_requests()", "list_clients()", "list_people('learning')"]) expect(await rows(who, `select * from ${f}`), f).toEqual([]);
     }
   });
   it("a request is approved by the owner only, and opens the content", async () => {
@@ -130,7 +130,7 @@ describe("business accounts", () => {
       for (const t of ["business_diagnoses", "business_tasks"]) expect((await tx.query(`select * from ${t}`)).rows).toEqual([]);
       expect((await tx.query("select name from businesses")).rows).toEqual([{ name: "rival" }]);
       await tx.query("select set_config('request.jwt.claim.sub', $1, true)", [ids.owner]);
-      expect((await tx.query("select diagnoses from list_businesses() where name = 'shop'")).rows).toEqual([{ diagnoses: 1 }]);
+      expect((await tx.query("select stage from list_clients() where name = 'shop'")).rows).toEqual([{ stage: "diagnose" }]);
       expect((await tx.query("select * from business_diagnoses")).rows).toHaveLength(1);
     });
     await expect(rows("shop", "insert into business_diagnoses (answers) values ('[]')")).rejects.toThrow(/check constraint/);

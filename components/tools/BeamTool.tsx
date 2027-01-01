@@ -27,14 +27,14 @@ function Drawing({ support, load, points, length }: { support: Support; load: Lo
   const rest = (x: number) => <path d={`M${x} 86l-9 15h18z`} fill="#fff" />;
   return (
     <svg viewBox={`0 0 ${W} 320`} role="img" aria-label={`The bent beam, and a diagram of its bending moment. The largest moment is ${figure(Math.abs(peak.moment))} newton metres.`} className="w-full h-auto">
-      <g fill="none" stroke="#142656" strokeWidth="2">
+      <g fill="none" stroke="rgb(var(--navy-800))" strokeWidth="2">
         {support !== "simple" && wall(PAD, -1)}{support === "fixed" && wall(W - PAD, 1)}{support === "simple" && <>{rest(PAD)}{rest(W - PAD)}</>}
         <path d={`M${PAD} 80H${W - PAD}`} stroke="#A9B8DC" strokeDasharray="5 5" />
         <path d={bent} strokeWidth="6" strokeLinejoin="round" />
         {arrows.map((x) => { const p = points.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a)), y = Y(p.drop) - 6; return <path key={x} stroke="#B8400F" d={`M${X(x)} ${y - 36}V${y}m-5 -8l5 8l5 -8`} />; })}
         <path d={shade} fill="#E6EBF6" strokeWidth="1.5" /><path d={`M${PAD} 240H${W - PAD}`} />
       </g>
-      <g fontSize="15" fill="#0A1533" fontFamily="inherit"><text x={PAD} y="168">Bending moment</text>
+      <g fontSize="15" fill="rgb(var(--navy-900))" fontFamily="inherit"><text x={PAD} y="168">Bending moment</text>
         <text x={Math.min(W - 130, Math.max(PAD + 6, X(peak.x) - 40))} y={peak.moment > 0 ? 310 : 184} fontWeight="700">{figure(Math.abs(peak.moment))} N·m</text></g>
     </svg>
   );

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const LESSON = /\/tutorials\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/;
+const LESSON = /\/learning\/portal\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/;
 const fits = async (p: Page) => expect(await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 
 test("a tutor sets up a course and a student works through it", async ({ browser }, info) => {
@@ -15,15 +15,15 @@ test("a tutor sets up a course and a student works through it", async ({ browser
 
   // The tutor logs in and builds a course.
   const tutor = await open(1280);
-  await tutor.goto("/login");
+  await tutor.goto("/learning/login");
   await tutor.getByLabel("Email").fill("tutor@example.test");
   await tutor.getByLabel("Password").fill("anything");
   await tutor.getByRole("button", { name: "Log in" }).click();
-  await tutor.waitForURL("**/dashboard");
-  await tutor.goto("/tutorials/manage");
+  await tutor.waitForURL("**/learning/portal");
+  await tutor.goto("/learning/manage/courses");
   await tutor.getByLabel("New course title").fill("Thermodynamics");
   await tutor.getByRole("button", { name: "Create course" }).click();
-  await tutor.waitForURL(/manage\/[0-9a-f-]{36}$/);
+  await tutor.waitForURL(/learning\/manage\/courses\/[0-9a-f-]{36}$/);
   await tutor.getByLabel("Summary").fill("Heat, work and entropy.");
   await tutor.getByLabel("Show this course to students").check();
   await tutor.getByRole("button", { name: "Save course" }).click();
@@ -51,7 +51,7 @@ test("a tutor sets up a course and a student works through it", async ({ browser
   await shot(tutor, "edit-course");
 
   // A class, an announcement and a join link.
-  await tutor.goto("/tutorials/manage");
+  await tutor.goto("/learning/manage/classes");
   const lagos = new Date(Date.now() + 27 * 3_600_000).toISOString().slice(0, 16);
   await tutor.getByLabel("Class title").fill("Live: first law");
   await tutor.getByLabel("Starts (Lagos time)").fill(lagos);
@@ -59,8 +59,9 @@ test("a tutor sets up a course and a student works through it", async ({ browser
   await tutor.getByRole("button", { name: "Add class" }).click();
   await expect(tutor.getByText("Live: first law")).toBeVisible();
   await tutor.getByLabel("Title", { exact: true }).fill("Welcome");
-  await tutor.getByRole("button", { name: "Post to everyone" }).click();
+  await tutor.getByRole("button", { name: "Post to all students" }).click();
   await expect(tutor.getByText("Welcome")).toBeVisible();
+  await tutor.goto("/learning/manage/people");
   await tutor.getByRole("button", { name: "Create join link" }).click();
   await expect(tutor.getByText("0 of 30 places used")).toBeVisible();
   await tutor.getByRole("button", { name: /Copy/ }).click();
@@ -75,7 +76,7 @@ test("a tutor sets up a course and a student works through it", async ({ browser
   await student.getByLabel("Password").fill("anything");
   await student.getByRole("button", { name: "Create account" }).click();
   await student.waitForURL("**/join/**");
-  await student.goto("/tutorials");
+  await student.goto("/learning/portal");
   await expect(student.getByText("opens these lessons.")).toBeVisible(); // Free sees the course, with its lessons locked
   await student.getByRole("link", { name: "Thermodynamics" }).click();
   await student.getByRole("link", { name: /First law/ }).click();
@@ -84,17 +85,15 @@ test("a tutor sets up a course and a student works through it", async ({ browser
   await shot(student, "locked-lesson");
   await student.goto(link);
   await student.locator("main").getByRole("button").click();
-  await student.waitForURL("**/tutorials");
+  await student.waitForURL("**/learning/portal");
   await expect(student.getByText("Live: first law")).toBeVisible();
   await expect(student.getByText("Welcome")).toBeVisible();
   await fits(student);
   await shot(student, "student-tutorials");
-  const file = await student.evaluate(async () => (await fetch(document.querySelector<HTMLAnchorElement>('a[href^="/tutorials/class/"]')!.href)).text());
+  const file = await student.evaluate(async () => (await fetch(document.querySelector<HTMLAnchorElement>('a[href^="/learning/portal/class/"]')!.href)).text());
   expect(file).toContain(`DTSTART:${new Date(`${lagos}:00+01:00`).toISOString().replace(/[-:]|\.\d+/g, "")}`);
 
   // The lesson: quiz, notes, a question, finished.
-  await student.getByLabel("Find a lesson").fill("second");
-  await expect(student.getByRole("link", { name: "Second law Thermodynamics" })).toBeVisible();
   await student.getByRole("link", { name: "Start: First law" }).click();
   await student.waitForURL(LESSON);
   expect(await student.content()).not.toContain("Energy in equals");
@@ -123,27 +122,37 @@ test("a tutor sets up a course and a student works through it", async ({ browser
   await shot(student, "lesson");
 
   // The tutor answers and sees the progress.
-  await tutor.reload();
+  await tutor.goto("/learning/manage");
   await tutor.getByLabel("Your answer").fill("No. It depends on the path.");
   await tutor.getByRole("button", { name: "Send answer" }).click();
   await expect(tutor.getByText("No questions are waiting.")).toBeVisible();
-  await expect(tutor.getByText(/1 lesson finished, 50% in quizzes/)).toBeVisible();
   await shot(tutor, "manage");
+  await tutor.goto("/learning/manage/people");
+  await expect(tutor.getByText(/1 lesson finished, 50% in quizzes/)).toBeVisible();
+  await shot(tutor, "people");
   await student.reload();
   await expect(student.getByText("No. It depends on the path.")).toBeVisible();
-  await student.goto("/dashboard");
-  await expect(student.getByText("1 of 2 lessons finished")).toBeVisible();
+  await student.goto("/learning/portal");
+  await expect(student.getByText("1 of 2", { exact: true })).toBeVisible();
+  await expect(student.getByRole("link", { name: /Is heat a property/ })).toContainText("Answered");
   await fits(student);
   await shot(student, "dashboard");
 
   // Students stay out of the tutor's pages, and a cancelled class says so.
-  expect((await student.goto("/tutorials/manage"))?.status()).toBe(404);
+  for (const path of ["/learning/manage", "/learning/manage/people", "/scaleup/manage", "/scaleup/manage/meetings", "/admin"]) expect((await student.goto(path))?.status(), path).toBe(404);
+  // Simulation Mastery has its own courses, news and people
+  await student.goto("/simulation-mastery/portal");
+  await expect(student.getByRole("heading", { name: "Test’s training" })).toBeVisible();
+  for (const other of ["Thermodynamics", "Welcome", "Live: first law"]) await expect(student.getByText(other)).toHaveCount(0);
+  await fits(student);
+  await shot(student, "training");
+  await tutor.goto("/learning/manage/classes");
   await tutor.getByRole("button", { name: "Cancel class" }).click();
   await expect(tutor.getByText("Cancelled", { exact: true })).toBeVisible();
-  await tutor.goto("/tutorials");
+  await tutor.goto("/learning/portal");
   await shot(tutor, "tutorials-wide");
   await tutor.getByRole("link", { name: "Thermodynamics", exact: true }).click();
-  await tutor.waitForURL(/tutorials\/[0-9a-f-]{36}$/);
+  await tutor.waitForURL(/portal\/[0-9a-f-]{36}$/);
   await shot(tutor, "course-wide");
   expect(problems).toEqual([]);
 });
@@ -164,18 +173,18 @@ test("an enquiry is saved with a reference, and the sixth in an hour is stopped"
 });
 
 /** Logs in through the form. */
-async function enter(page: Page, email: string, base = "") {
+async function enter(page: Page, email: string, base: string) {
   await page.goto(`${base}/login`);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill("anything");
   await page.getByRole("button", { name: "Log in" }).click();
-  await page.waitForURL(base ? "**/business" : "**/dashboard");
+  await page.waitForURL(`**${base}/portal`);
 }
 
 test("a student asks for a plan, the tutor approves it, and an assessment is taken and marked", async ({ browser }, info) => {
   const tutor = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage(), student = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage();
-  await enter(tutor, "tutor@example.test");
-  await tutor.goto("/tutorials/manage");
+  await enter(tutor, "tutor@example.test", "/simulation-mastery");
+  await tutor.goto("/simulation-mastery/manage/courses");
   await tutor.getByRole("link", { name: /^FEA: Finite/ }).click();
   await tutor.getByLabel("New assessment title").fill("Module test");
   await tutor.getByRole("button", { name: "Create assessment" }).click();
@@ -196,23 +205,28 @@ test("a student asks for a plan, the tutor approves it, and an assessment is tak
   await tutor.getByRole("button", { name: "Add question" }).click();
   await expect(tutor.getByText("Written answer, marked by you.")).toBeVisible();
 
-  await student.goto("/signup?redirectedFrom=/plans/simulation");
+  await student.goto("/simulation-mastery/signup?redirectedFrom=/simulation-mastery/plans");
   await student.getByLabel("Full name").fill("Ansys Student");
   await student.getByLabel("Email").fill("ansys@example.test");
   await student.getByLabel("Password", { exact: true }).fill("anything");
   await student.getByRole("button", { name: "Create account" }).click();
-  await student.waitForURL("**/plans/simulation");
+  await student.waitForURL("**/simulation-mastery/plans");
   await student.locator("label.choice", { hasText: "Basic" }).click();
   await student.getByLabel(/Your university or company/).fill("UNILAG, mechanical");
   await student.getByRole("button", { name: "Send request" }).click();
   await expect(student.getByText(/We have your request for/)).toBeVisible();
   await fits(student);
   await student.screenshot({ path: info.outputPath("plans.png"), fullPage: true });
-  await student.goto("/tutorials");
+  await student.goto("/simulation-mastery/portal");
   await expect(student.getByText("Module test")).toHaveCount(0);
 
-  await tutor.goto("/tutorials/manage");
-  await expect(tutor.getByText(/Ansys Student: Basic, Ansys training/)).toBeVisible();
+  await tutor.goto("/learning/manage");
+  await expect(tutor.locator("main").getByText("No requests are waiting.")).toBeVisible(); // it is not Learning's
+  await tutor.goto("/admin");
+  await expect(tutor.getByText("1 plan request")).toBeVisible();
+  await tutor.screenshot({ path: info.outputPath("admin.png"), fullPage: true });
+  await tutor.goto("/simulation-mastery/manage");
+  await expect(tutor.getByText("Ansys Student: Basic")).toBeVisible();
   await tutor.screenshot({ path: info.outputPath("requests.png") });
   await tutor.getByRole("button", { name: "Approve" }).click();
   await expect(tutor.locator("main").getByText("No requests are waiting.")).toBeVisible();
@@ -229,7 +243,9 @@ test("a student asks for a plan, the tutor approves it, and an assessment is tak
   await student.getByRole("button", { name: "Yes, send my answers" }).click();
   await expect(student.getByText("Sent. Your tutor is marking it")).toBeVisible();
 
-  await tutor.goto("/tutorials/manage");
+  await student.goto("/simulation-mastery/portal");
+  await student.screenshot({ path: info.outputPath("bench.png"), fullPage: true });
+  await tutor.goto("/simulation-mastery/manage/courses");
   await tutor.getByRole("link", { name: /^FEA: Finite/ }).click();
   await tutor.getByRole("link", { name: /Module test/ }).click();
   await tutor.getByText("Ansys Student").click();
@@ -237,24 +253,25 @@ test("a student asks for a plan, the tutor approves it, and an assessment is tak
   await tutor.getByRole("button", { name: "Save mark" }).click();
   await expect(tutor.getByText(/5 of 6/)).toBeVisible();
   await tutor.screenshot({ path: info.outputPath("marking.png"), fullPage: true });
-  await student.reload();
+  await student.goto("/simulation-mastery/portal");
   await expect(student.getByText("You scored 5 of 6")).toBeVisible();
 });
 
-test("a business is diagnosed on Free, then gets orders, numbers and advice as its plan rises", async ({ browser }, info) => {
+test("a business is diagnosed, asks a question, books a meeting and moves up a stage", async ({ browser }, info) => {
   const owner = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage(), staff = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   const shot = async (p: Page, name: string) => { await fits(p); await p.waitForTimeout(500); await p.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true }); };
-  await owner.goto("/business/signup");
+  await owner.goto("/scaleup/signup");
   await owner.getByLabel("Full name").fill("Shop Owner");
   await owner.getByLabel("Email").fill("shop@example.test");
   await owner.getByLabel("Password", { exact: true }).fill("anything");
   await owner.getByRole("button", { name: "Create account" }).click();
-  await owner.waitForURL("**/business");
+  await owner.waitForURL("**/scaleup/portal");
   await owner.getByLabel("Business name").fill("Ade Bags");
   await owner.getByLabel("What do you sell or do?").fill("Leather bags");
   await owner.getByRole("button", { name: "Continue" }).click();
+  await expect(owner.getByText("Read the report and agree on what to fix first")).toBeVisible();
   await owner.getByRole("link", { name: "Start the diagnosis" }).click();
-  await owner.waitForURL("**/business/diagnosis");
+  await owner.waitForURL("**/scaleup/portal/diagnosis");
   const answer = async (p: Page) => {
     for (let i = 1; i <= 10; i++) {
       await expect(p.getByText(`Question ${i} of 10`)).toBeVisible();
@@ -271,46 +288,66 @@ test("a business is diagnosed on Free, then gets orders, numbers and advice as i
   await owner.getByRole("button", { name: "Add to the to-do list" }).first().click();
   await expect(owner.getByText("On the to-do list")).toBeVisible();
   await shot(owner, "report");
-  await owner.goto("/business/orders");
-  await expect(owner.getByRole("link", { name: "Ask for Basic" })).toBeVisible();
-  expect((await owner.request.get("/business/export")).status()).toBe(403);
+  await owner.goto("/scaleup/portal/questions");
+  await owner.getByLabel("Your question").fill("How do I stop late orders?");
+  await owner.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(owner.getByRole("listitem").filter({ hasText: "How do I stop late orders?" })).toBeVisible();
+  await owner.goto("/scaleup/portal/meetings");
+  await expect(owner.getByText("No times are open right now.", { exact: false })).toBeVisible();
 
-  // ScaleUp opens the account, raises the plan, asks the questions itself and writes advice.
-  await enter(staff, "tutor@example.test", "/business");
-  await staff.goto("/business/manage");
+  // ScaleUp opens two times, replies, and moves the business to the next stage
+  await enter(staff, "tutor@example.test", "/scaleup");
+  await staff.goto("/scaleup/manage/meetings");
+  await staff.getByLabel("Day").fill(new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10));
+  await staff.getByLabel(/First meeting starts/).fill("14:00");
+  await staff.getByLabel("How many, one after another").fill("2");
+  await staff.getByLabel(/Meeting link/).fill("https://meet.example.com/scale");
+  await staff.getByRole("button", { name: "Open these times" }).click();
+  await expect(staff.getByRole("heading", { name: "Open times (2)" })).toBeVisible();
+  await staff.goto("/scaleup/manage");
+  await expect(staff.getByText("1 is waiting for your reply.")).toBeVisible();
   await staff.getByRole("link", { name: /Ade Bags/ }).click();
-  await expect(staff.getByText("The three telling questions")).toBeVisible();
+  await staff.getByLabel("Your reply").fill("Promise a later day first.");
+  await staff.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(staff.getByRole("listitem").filter({ hasText: "Promise a later day first." })).toBeVisible();
+  await staff.getByRole("combobox", { name: "Stage" }).selectOption("organise");
+  await staff.getByRole("button", { name: "Move to this stage" }).click();
+  await expect(staff.getByText("Keep every order in one list")).toBeVisible();
   await staff.getByRole("combobox", { name: "Plan" }).selectOption("premium");
   await staff.getByRole("button", { name: "Save plan" }).click();
   await expect(staff.getByText("Saved.")).toBeVisible();
   await staff.getByLabel("What you would do next").fill("Teach someone else to cut leather.");
-  await staff.getByRole("button", { name: "Send advice" }).click();
+  await staff.getByRole("button", { name: "Send plan" }).click();
   await expect(staff.getByText("Teach someone else to cut leather.")).toBeVisible();
   await shot(staff, "manage-business");
   await staff.getByRole("link", { name: "Diagnose this business" }).click();
   await answer(staff);
 
-  await owner.goto("/business/orders");
-  await owner.getByLabel(/Paste the customer/).fill("I want 3 bags delivered to Yaba by tomorrow");
-  await owner.getByRole("button", { name: "Fill in the order" }).click();
-  await expect(owner.getByLabel("Item")).toHaveValue("bags");
-  await expect(owner.getByLabel("Quantity")).toHaveValue("3");
-  await owner.getByLabel("Customer", { exact: true }).fill("Ada");
-  await owner.getByLabel(/Total price/).fill("45000");
-  await owner.getByRole("button", { name: "Add order" }).click();
-  await expect(owner.getByText("3 × bags, ₦45,000")).toBeVisible();
-  await owner.locator("label.choice", { hasText: "Not paid" }).click();
-  await expect(owner.locator("label.choice", { hasText: /^Paid$/ })).toBeVisible();
-  await shot(owner, "orders");
-  await owner.getByLabel("Stage of Ada’s order").selectOption("delivered");
-  await expect(owner.getByText("No orders here.")).toBeVisible();
-  await owner.goto("/business/numbers");
-  await expect(owner.getByText("100%")).toBeVisible();
-  await shot(owner, "numbers");
-  expect(await (await owner.request.get("/business/export")).text()).toContain('"Ada","","bags","3","45000"');
-  await owner.goto("/business");
+  // The business sees the reply, books, and finds its new stage
+  await owner.goto("/scaleup/portal/questions");
+  await expect(owner.getByText("Promise a later day first.")).toBeVisible();
+  await shot(owner, "questions");
+  await owner.goto("/scaleup/portal/meetings");
+  expect(await owner.content()).not.toContain("meet.example.com"); // the link is only for the one who books
+  await owner.locator("label.choice", { hasText: "14:30" }).click();
+  await owner.getByLabel(/What should we talk about/).fill("Late orders");
+  await shot(owner, "choose-time");
+  await owner.getByRole("button", { name: "Book this time" }).click();
+  await expect(owner.getByRole("link", { name: "Join the meeting" })).toHaveAttribute("href", "https://meet.example.com/scale");
+  expect(await owner.evaluate(async () => (await fetch(document.querySelector<HTMLAnchorElement>('a[href*="/meetings/"]')!.href)).text())).toContain("SUMMARY:Meeting with Mastermind ScaleUp");
+  await shot(owner, "meetings");
+  await staff.goto("/scaleup/manage/meetings");
+  await expect(staff.getByRole("heading", { name: "Booked (1)" })).toBeVisible();
+  await shot(staff, "manage-meetings");
+  await staff.getByRole("button", { name: "Cancel and tell them" }).click();
+  await expect(staff.getByRole("heading", { name: "Booked (0)" })).toBeVisible();
+  await owner.reload();
+  await expect(owner.getByText("We had to cancel the meeting", { exact: false })).toBeVisible();
+  await owner.goto("/scaleup/portal");
+  await expect(owner.getByRole("heading", { name: "Organise" })).toBeVisible();
   await expect(owner.getByText("Teach someone else to cut leather.")).toBeVisible();
   await shot(owner, "business");
-  await staff.goto("/business");
-  expect((await owner.goto("/business/manage"))?.status()).toBe(404);
+  await owner.setViewportSize({ width: 1280, height: 800 });
+  await shot(owner, "business-wide");
+  for (const path of ["/scaleup/manage", "/scaleup/manage/meetings", "/admin"]) expect((await owner.goto(path))?.status(), path).toBe(404);
 });

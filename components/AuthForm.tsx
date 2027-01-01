@@ -2,17 +2,21 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useSyncExternalStore } from "react";
+import type { Org } from "@/lib/sites";
 import { safeRedirect } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
-const SIDES = {
-  learning: { base: "", home: "/dashboard", login: "Your classes, notes and quizzes are where you left them.", signup: "One free account for the tutorials and the Ansys training.", other: ["Logging in for a business?", "/business/login", "Business log in"] },
-  business: { base: "/business", home: "/business", login: "Your diagnosis, orders and numbers are inside.", signup: "Free to start. Answer ten questions and see what to fix first.", other: ["Are you a student?", "/login", "Student log in"] },
-} as const;
-type Side = keyof typeof SIDES;
-type Props = { mode: "login" | "signup"; side?: Side };
+const WORDS: Record<Org, { login: string; signup: string }> = {
+  learning: { login: "Your classes, notes and quizzes are where you left them.", signup: "Free to start. See every course, then move up when you want the full lessons." },
+  scaleup: { login: "Your growth plan, questions and meetings are inside.", signup: "Free to start. Answer ten questions and see what to fix first." },
+  "simulation-mastery": { login: "Your modules, recordings and assessments are inside.", signup: "Free to start. Look through all three modules before you pay anything." },
+};
+// Read from the address after loading, so the whole form can be part of the ready-made page
+const still = () => () => {};
+const askedFor = () => new URLSearchParams(location.search).get("redirectedFrom");
+type Props = { mode: "login" | "signup"; site: Org };
 
 /** Says what went wrong in plain words. */
 function explain(message: string) {
@@ -37,9 +41,9 @@ export function PasswordField({ value, onChange, isNew, label = "Password" }: { 
   );
 }
 
-function Form({ mode, side = "learning" }: Props) {
-  const router = useRouter(), asked = useSearchParams().get("redirectedFrom"), part = SIDES[side], isNew = mode === "signup";
-  const next = safeRedirect(asked, part.home), keep = asked ? `?redirectedFrom=${encodeURIComponent(next)}` : "";
+export default function AuthForm({ mode, site }: Props) {
+  const router = useRouter(), asked = useSyncExternalStore(still, askedFor, () => null), base = `/${site}`, isNew = mode === "signup";
+  const next = safeRedirect(asked, `${base}/portal`), keep = asked ? `?redirectedFrom=${encodeURIComponent(next)}` : "";
   const [name, setName] = useState(""), [email, setEmail] = useState(""), [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false), [problem, setProblem] = useState(""), [sent, setSent] = useState(false);
 
@@ -55,11 +59,11 @@ function Form({ mode, side = "learning" }: Props) {
     router.push(next); router.refresh();
   }
 
-  if (sent) return <><h1 className="title-page">Check your email</h1><p className="text-lg mt-5 break-words">We sent a link to <strong>{email}</strong>. Open it to finish making your account.</p><p className="mt-6"><Link href={`${part.base}/login${keep}`} className="focus-ring plain-link">Go to log in</Link></p></>;
+  if (sent) return <><h1 className="title-page">Check your email</h1><p className="text-lg mt-5 break-words">We sent a link to <strong>{email}</strong>. Open it to finish making your account.</p><p className="mt-6"><Link href={`${base}/login${keep}`} className="focus-ring plain-link">Go to log in</Link></p></>;
   return (
     <>
       <h1 className="title-page">{isNew ? "Create your account" : "Welcome back"}</h1>
-      <p className="text-lg text-navy-100 mt-4">{isNew ? part.signup : part.login}</p>
+      <p className="text-lg text-navy-100 mt-4">{WORDS[site][mode]}</p>
       <form onSubmit={submit} className="space-y-5 mt-8">
         {isNew && <div><label htmlFor="name" className="label">Full name</label><input id="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="field" /></div>}
         <div><label htmlFor="email" className="label">Email</label><input id="email" type="email" required maxLength={200} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" /></div>
@@ -68,11 +72,9 @@ function Form({ mode, side = "learning" }: Props) {
         <button disabled={busy} className="btn focus-ring w-full disabled:opacity-60">{busy ? "One moment…" : isNew ? "Create account" : "Log in"}</button>
       </form>
       <div className="mt-7 space-y-1">
-        {!isNew && <p><Link href="/forgot-password" className="focus-ring plain-link inline-block py-2">I forgot my password</Link></p>}
-        <p>{isNew ? "Already have an account?" : "New here?"} <Link href={`${part.base}/${isNew ? "login" : "signup"}${keep}`} className="focus-ring plain-link inline-block py-2">{isNew ? "Log in" : "Create a free account"}</Link></p>
-        <p className="text-navy-200">{part.other[0]} <Link href={part.other[1]} className="focus-ring plain-link inline-block py-2 text-white">{part.other[2]}</Link></p>
+        {!isNew && <p><Link href={`${base}/forgot-password`} className="focus-ring plain-link inline-block py-2">I forgot my password</Link></p>}
+        <p>{isNew ? "Already have an account?" : "New here?"} <Link href={`${base}/${isNew ? "login" : "signup"}${keep}`} className="focus-ring plain-link inline-block py-2">{isNew ? "Log in" : "Create a free account"}</Link></p>
       </div>
     </>
   );
 }
-export default function AuthForm(props: Props) { return <Suspense fallback={<h1 className="title-page">{props.mode === "login" ? "Welcome back" : "Create your account"}</h1>}><Form {...props} /></Suspense>; }

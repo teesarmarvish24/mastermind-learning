@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const QUIZ = [
@@ -13,15 +14,13 @@ export default function SampleQuiz() {
   const q = QUIZ[at], done = at >= QUIZ.length;
   const pick = (i: number) => { if (picked === null) { setPicked(i); if (i === q.right) setScore(score + 1); } };
   return (
-    <section id="quiz" className="wrap py-20 lg:py-28 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20 scroll-mt-20">
-      <div><h2 className="title-big">Try a quiz</h2><p className="text-xl text-navy-800 mt-5 max-w-[28rem]">Three engineering questions, marked as you go. Each lesson in your account can end with a test like this.</p></div>
-      <div className="panel lg:!p-12 min-h-[30rem]" aria-live="polite">
+    <section id="quiz" aria-label="Try a quiz" aria-live="polite" className="panel text-navy-950 lg:!p-10 min-h-[36rem] sm:min-h-[31rem] scroll-mt-20">
         {done ? (
-          <div className="answer"><p className="title-big">{score} out of {QUIZ.length}</p><p className="text-lg mt-4 max-w-[34rem]">{score === QUIZ.length ? "All correct." : "Go through the ones you missed once more. Trying again after a mistake is how it stays with you."}</p><div className="flex flex-wrap gap-3 mt-8"><a href="#tutoring" className="btn btn-navy focus-ring">Ask about tutorials</a><button type="button" onClick={() => { setAt(0); setPicked(null); setScore(0); }} className="btn btn-plain focus-ring">Try again</button></div></div>
+          <div className="answer"><p className="title-big">{score} out of {QUIZ.length}</p><p className="text-lg mt-4 max-w-[34rem]">{score === QUIZ.length ? "All correct." : "Go through the ones you missed once more. Trying again after a mistake is how it stays with you."}</p><div className="flex flex-wrap gap-3 mt-8"><Link href="/learning/signup" className="btn btn-navy focus-ring">Create a free account</Link><button type="button" onClick={() => { setAt(0); setPicked(null); setScore(0); }} className="btn btn-plain focus-ring">Try again</button></div></div>
         ) : (
           <div key={at} className="answer">
-            <p className="text-navy-700">Question {at + 1} of {QUIZ.length}</p>
-            <h3 className="title-mid mt-2 mb-7">{q.ask}</h3>
+            <p className="text-navy-700">Try one now: question {at + 1} of {QUIZ.length}</p>
+            <h2 className="title-small lg:!text-[1.75rem] mt-2 mb-7">{q.ask}</h2>
             <div className="grid gap-3">
               {q.options.map((o, i) => {
                 const shown = picked !== null, right = i === q.right;
@@ -31,7 +30,6 @@ export default function SampleQuiz() {
             {picked !== null && <div className="answer mt-6"><p className="text-lg">{q.why}</p><button type="button" onClick={() => { setAt(at + 1); setPicked(null); }} className="btn btn-navy focus-ring mt-6">{at + 1 < QUIZ.length ? "Next question" : "See my score"}</button></div>}
           </div>
         )}
-      </div>
     </section>
   );
 }

@@ -1,11 +1,9 @@
-/** The plans sold on each part of the site. The database enforces them; this file only describes them. */
+import type { Programme } from "./sites";
+
+/** The plans each organisation sells. The database enforces them; this file only describes them. */
 export const PLANS = ["free", "basic", "premium"] as const;
 export type Plan = (typeof PLANS)[number];
 export const PLAN_NAMES: Record<Plan, string> = { free: "Free", basic: "Basic", premium: "Premium Pro" };
-export const PROGRAMMES = ["learning", "simulation", "scaleup"] as const;
-export type Programme = (typeof PROGRAMMES)[number];
-export const PROGRAMME_NAMES: Record<Programme, string> = { learning: "Tutorials", simulation: "Ansys training", scaleup: "ScaleUp for business" };
-export const isProgramme = (v: unknown): v is Programme => PROGRAMMES.includes(v as Programme);
 /** Does a person on `mine` get what needs `need`? */
 export const includes = (mine: Plan, need: Plan) => PLANS.indexOf(mine) >= PLANS.indexOf(need);
 
@@ -14,7 +12,7 @@ const STUDENT: [string, Plan][] = [
   ["See every course and its lesson list", "free"],
   ["Notes and files marked Free", "free"],
   ["Quizzes on the lessons you can open", "free"],
-  ["Private notes, study planner and grade calculator", "free"],
+  ["Your own notes, study planner, flashcards and grades", "free"],
   ["Full lessons and their recordings", "basic"],
   ["Live classes and the timetable", "basic"],
   ["Ask your tutor under any lesson", "basic"],
@@ -26,16 +24,14 @@ const STUDENT: [string, Plan][] = [
 ];
 export const FEATURES: Record<Programme, [string, Plan][]> = {
   learning: STUDENT,
-  simulation: STUDENT.map(([what, plan]) => [what.replace("Private notes, study planner and grade calculator", "Private notes, beam and mesh calculators"), plan]),
+  simulation: STUDENT.map(([what, plan]) => [what.replace("Your own notes, study planner, flashcards and grades", "Your own notes, and the beam and mesh calculators"), plan]),
   scaleup: [
     ["The ten-question diagnosis, as often as you like", "free"],
     ["A report of what to fix first", "free"],
-    ["Your to-do list, shared with us", "free"],
-    ["Order list: customer, price, date and stage", "basic"],
-    ["Paste a customer’s message to fill in an order", "basic"],
-    ["See late orders and who still owes you", "basic"],
-    ["Monthly sales, on-time rate and returning customers", "premium"],
-    ["Download your orders as a spreadsheet", "premium"],
-    ["Written advice from ScaleUp on your results", "premium"],
+    ["Your growth stage, with its checklist", "free"],
+    ["Write to us from your account, and get a reply there", "free"],
+    ["One online meeting with us", "free"],
+    ["Meetings all the way through, one booked at a time", "basic"],
+    ["A written plan from us after each diagnosis", "premium"],
   ],
 };

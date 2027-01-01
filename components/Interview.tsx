@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { saveDiagnosis } from "@/app/business/actions";
+import { saveDiagnosis } from "@/app/scaleup/portal/actions";
 import { QUESTIONS, TEXT_MAX, type Answer } from "@/lib/diagnosis";
 import { useSaved } from "@/lib/use-saved";
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { find } from "@/lib/find";
+import { find, PLACES, placesFor } from "@/lib/find";
+import { ORGS } from "@/lib/sites";
 import { readOrder, replyTo } from "@/lib/order-text";
 import { BARS, JOINTS, pull, TRUSS } from "@/lib/truss";
 
@@ -41,9 +42,12 @@ describe("order reader", () => {
 
 describe("search", () => {
   it("finds pages by other words, and puts names first", () => {
-    expect(find("cgpa")[0].href).toBe("/learning/grades");
-    expect(find("beam")[0].name).toMatch(/beam/i);
-    expect(find("whatsapp order").map((p) => p.href)).toContain("/scaleup#try");
-    expect(find("zzz")).toEqual([]);
+    expect(find("cgpa", PLACES)[0].href).toBe("/learning/grades");
+    expect(find("beam", PLACES)[0].name).toMatch(/beam/i);
+    expect(find("whatsapp order", PLACES).map((p) => p.href)).toContain("/scaleup#try");
+    expect(find("zzz", PLACES)).toEqual([]);
+  });
+  it("one organisation never lists another's pages", () => {
+    for (const org of ORGS) for (const p of placesFor(org)) expect(p.href.startsWith(`/${org}`), p.href).toBe(true);
   });
 });

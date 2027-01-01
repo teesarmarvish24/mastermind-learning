@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useTransition } from "react";
 
 /** Addresses that give a file, so there is no page to open. */
-const FILES = /^\/(api|auth)\/|^\/tutorials\/class\/|^\/business\/export$/;
+const FILES = /^\/(api|auth)\/|\/portal\/(class|file|meetings)\/[^/]+$/;
 const AWAY = (x: number) => `translateX(${x}%) skewX(-22deg)`;
 
 /** The logo’s orange stroke crosses the screen between pages. Links, the address bar and Back work as they always do. */

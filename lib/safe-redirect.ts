@@ -1,7 +1,7 @@
 const BASE = "https://site.invalid";
 
 /** Returns a path on this site, or the fallback. Anything that could leave the site is refused. */
-export function safeRedirect(target: string | null | undefined, fallback = "/dashboard"): string {
+export function safeRedirect(target: string | null | undefined, fallback = "/"): string {
   if (!target || !target.startsWith("/")) return fallback;
   try {
     const url = new URL(target, BASE);

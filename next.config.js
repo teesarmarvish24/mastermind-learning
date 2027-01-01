@@ -31,9 +31,13 @@ const nextConfig = {
   }],
   // statusCode rather than permanent: Next.js would otherwise answer 308, and Launch Shield G7 asks for 301.
   redirects: async () => [
-    { source: "/mastermind", destination: "/learning", statusCode: 301 },
-    { source: "/ansys-simulation-mastery", destination: "/simulation-mastery", statusCode: 301 },
-  ],
+    ["/mastermind", "/learning"], ["/ansys-simulation-mastery", "/simulation-mastery"],
+    // Where things were before each organisation had its own address
+    ["/:page(login|signup|forgot-password|reset-password)", "/learning/:page"], ["/dashboard", "/learning/portal"], ["/modules/:rest*", "/learning/portal"], ["/join/:code", "/learning/join/:code"],
+    ["/tutorials/manage", "/learning/manage"], ["/tutorials/manage/assessment/:id", "/learning/manage/assessment/:id"], ["/tutorials/manage/:id", "/learning/manage/courses/:id"], ["/tutorials/:rest*", "/learning/portal/:rest*"],
+    ["/business/:page(login|signup)", "/scaleup/:page"], ["/business/manage/:rest*", "/scaleup/manage/:rest*"], ["/business/:page(orders|numbers|export)", "/scaleup/portal"], ["/business/:rest*", "/scaleup/portal/:rest*"],
+    ["/contact", "/#enquire"], ["/scaleup/check", "/scaleup"], ["/plans/simulation", "/simulation-mastery/plans"], ["/plans/:site(learning|scaleup)", "/:site/plans"],
+  ].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
 };
 
 module.exports = nextConfig;

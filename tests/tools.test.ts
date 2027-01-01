@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { at, section, solve, type Load, type Support } from "@/lib/beam";
 import { firstLayer, FLUIDS } from "@/lib/boundary-layer";
-import { AREAS, check, QUESTIONS } from "@/lib/business-check";
 import { capacity } from "@/lib/capacity";
 import { addDays, daysBetween, isDay, weekday } from "@/lib/days";
 import { degreeClass, gpa, needed, together } from "@/lib/gpa";
 import { calendar } from "@/lib/ics";
+import { invoiceTotal } from "@/lib/invoice";
 import { plan } from "@/lib/planner";
 
 describe("days", () => {
@@ -67,13 +67,11 @@ describe("delivery dates", () => {
   it("warns when more comes in than goes out", () => expect(capacity({ ...shop, newPerWeek: 24 }, "2027-01-04")).toMatchObject({ growth: 8, clearedInWeeks: null, peopleNeeded: 3, load: 1.5 }));
 });
 
-describe("business check", () => {
-  it("needs every answer", () => expect(check([0, 1])).toBeNull());
-  it("scores from 0 to 100 and puts the weakest first", () => {
-    expect(check(QUESTIONS.map(() => 0))!.total).toBe(0);
-    expect(check(QUESTIONS.map(() => 2))!.total).toBe(100);
-    expect(check(QUESTIONS.map((q) => (q.area === "Delivery" ? 0 : 2)))!.areas[0]).toMatchObject({ area: "Delivery", score: 0 });
-    for (const area of AREAS) expect(QUESTIONS.filter((q) => q.area === area)).toHaveLength(2);
+describe("invoice", () => {
+  it("adds up in kobo, and never goes below nothing", () => {
+    const lines = [{ what: "a", count: "3", each: "0.1" }, { what: "b", count: "2", each: "1500.5" }, { what: "c", count: "-1", each: "50" }, { what: "d", count: "x", each: "" }];
+    expect(invoiceTotal(lines, "1.3", "1000")).toEqual({ subtotal: 3001.3, discount: 1.3, total: 3000, paid: 1000, due: 2000 });
+    expect(invoiceTotal(lines, "99999", "5")).toMatchObject({ total: 0, paid: 0, due: 0 });
   });
 });
 

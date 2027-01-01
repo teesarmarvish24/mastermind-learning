@@ -2,29 +2,33 @@
 
 ## Where things stand
 
-`main` is what Vercel puts live at https://mastermind-learning.vercel.app. Work happens on `build/mastermind-solutions`.
+`main` is what Vercel puts live at https://mastermind-learning.vercel.app. All ten build steps are done. On 2027-01-02 the three organisations were fully separated at the owner’s request (branch `build/three-sites`).
 
-| Step | State |
+| Part | State |
 |---|---|
-| Upgrade: Next.js 14.2.5 to 16.5.3, React 19 | Done |
-| 1. Routes, redirects, shared menu and footer | Done |
-| 2. Solutions landing page at `/` | Done, in the fourth design |
-| 3. ScaleUp and Simulation pages | Done as full pages, not placeholders |
-| 4. Enquiries | Saved with a reference and sorted. Email sending is written but not connected or tried: no Resend or service role key yet |
-| 5. Learning | Done: join links, courses, files, videos, timetable with calendar files, progress, notes, quizzes, questions, announcements, plans (Free, Basic, Premium Pro), plan requests, assessments, time spent. Emailed invites wait for Resend |
-| 6. ScaleUp | Done except a real case study. Business check and delivery date calculator added. Business accounts: ten-question diagnosis, to-do list, orders, numbers, advice |
-| 7. Simulation Mastery | Done. Synced with the ANSYS-TUTORIAL-LMS repo and taken into this app. Beam and first mesh layer calculators added |
-| 8. Design pass | Real logos, serif type, and a 3D object from each logo. Waiting for the owner’s view |
-| 9. Security pass | Done. Results and what is left for the owner: `SECURITY-STATUS.md` |
-| 10. Handover | Done |
+| Solutions | The only place that shows all three. `/admin` switches between them |
+| Learning | Own site, log-in, account, admin. Free tools: planner, flashcards, grades |
+| ScaleUp | Own site, log-in, account, admin. Diagnosis, growth stages, questions, meetings. Free tools: delivery dates, price, invoice |
+| Simulation Mastery | Own site, log-in, account, admin. Free tools: beam, first layer, mesh check |
+| Email | Written for Gmail. Not connected, so never tried with a real email |
+| Security | `SECURITY-STATUS.md` |
 
 ## Next action
 
-Nothing until the owner has a domain (on hold for about two months from 2027-01-01, for cost). Then: set `NEXT_PUBLIC_SITE_URL`, connect Resend, turn on email confirmation, and set `CONTACT_EMAIL`. Prices and the WhatsApp link can come at any time.
+The owner connects Gmail (`README.md`). Then send one real enquiry and one real file upload as a test.
 
 ## Decisions
 
-Confirmed by the owner:
+Confirmed by the owner on 2027-01-02. These replace anything older below:
+
+- The three organisations are separate: own menu, log-in, dashboard and admin page. Others appear only as "Part of Mastermind Solutions" in the footer. One log-in works for the owner in all of them.
+- Simulation Mastery’s account lives here and will replace the old Ansys site.
+- ScaleUp accounts are for diagnosis, growth stages, questions and meetings. Order tracking, the numbers page and the eight-question check were removed. The `business_orders` table is still there, unused.
+- PERRIO is hidden. Its pages are kept in `app/learning/modules` and answer "not found" until `PERRIO.open` is true.
+- Emails go through the owner’s Gmail until there is a domain.
+- Migration 013 adds what this needs and keeps the old site working. 014 removes what the old site used, so it runs only after the new site is live.
+
+Confirmed by the owner earlier:
 
 - Same repo and same Supabase project (`xvrnnmyappgmfaoanodf`).
 - Upgrade to Next.js 16 before building.
